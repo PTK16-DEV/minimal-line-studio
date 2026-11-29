@@ -352,12 +352,11 @@ const DUREE_TRAVERSEE = 25;
       <path d="M726 735 Q760 740 794 735" stroke-width="0.7" opacity="0.7" />
     </g>
   </g>
-
     <!-- =========================================================
-         NAGEUSE BRUNE AU CARRÉ (100% AUTONOME SANS JAVASCRIPT)
+         NAGEUSE BRUNE AU CARRÉ (SYNCHRONISATION DISCRÈTE PARFAITE)
          ========================================================= -->
-    <g transform="translate(0, 574)">
-      <!-- Déplacement horizontal : avance vite de 480 à 770, s'arrête pour faire coucou, puis repart -->
+    <g transform="translate(480, 574)">
+      <!-- Déplacement horizontal : avance (0 -> 0.34), s'arrête (0.34 -> 0.82), repart (0.82 -> 1) -->
       <animateTransform attributeName="transform" type="translate"
         values="480,574; 770,574; 770,574; 910,574"
         keyTimes="0; 0.34; 0.82; 1"
@@ -368,9 +367,12 @@ const DUREE_TRAVERSEE = 25;
         <!-- Sillage d'écume derrière elle -->
         <path d="M-36 2 Q-18 4 -5 1" fill="none" stroke-width="0.6" opacity="0.65" stroke-dasharray="8 4" />
 
-        <!-- GROUPE CRAWL (Visible de 0% à 34% et de 82% à 100%) -->
-        <g>
-          <animate attributeName="display" values="inline; none; inline" keyTimes="0; 0.34; 0.82" dur="18s" repeatCount="indefinite" />
+        <!-- GROUPE CRAWL : Visible uniquement en nage (0->0.34 et 0.82->1) -->
+        <g display="inline">
+          <animate attributeName="display" calcMode="discrete"
+            values="inline; none; inline; inline"
+            keyTimes="0; 0.34; 0.82; 1"
+            dur="18s" repeatCount="indefinite" />
           
           <!-- Éclaboussures -->
           <g stroke-width="0.65">
@@ -381,27 +383,29 @@ const DUREE_TRAVERSEE = 25;
             <circle cx="13" cy="-9" r="0.8" fill="currentColor" stroke="none" />
           </g>
 
-                    <!-- Bras droit : sort à l'arrière, passe au-dessus en arc, replonge à l'avant et disparaît sous l'eau -->
+          <!-- Bras droit alterné (arc aérien puis plongeon sous l'eau) -->
           <g>
-            <animate attributeName="display" values="inline; inline; none; none" keyTimes="0; 0.48; 0.50; 1" dur="0.9s" repeatCount="indefinite" />
+            <animate attributeName="opacity" calcMode="discrete" values="1; 0; 1" keyTimes="0; 0.5; 1" dur="0.9s" repeatCount="indefinite" />
             <animateTransform attributeName="transform" type="rotate" values="-135 0 -1; 0 0 -1; 130 0 -1; 130 0 -1" keyTimes="0; 0.24; 0.48; 1" dur="0.9s" repeatCount="indefinite" />
             <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
             <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke-width="0.55" />
           </g>
 
-          <!-- Bras gauche : exactement en opposition (sort quand l'autre plonge) -->
+          <!-- Bras gauche alterné (en opposition) -->
           <g>
-            <animate attributeName="display" values="none; none; inline; inline" keyTimes="0; 0.48; 0.50; 1" dur="0.9s" repeatCount="indefinite" />
+            <animate attributeName="opacity" calcMode="discrete" values="0; 1; 0" keyTimes="0; 0.5; 1" dur="0.9s" repeatCount="indefinite" />
             <animateTransform attributeName="transform" type="rotate" values="-135 -2 -1; -135 -2 -1; 0 -2 -1; 130 -2 -1" keyTimes="0; 0.50; 0.74; 1" dur="0.9s" repeatCount="indefinite" />
             <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
             <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke-width="0.55" />
           </g>
-
         </g>
 
-               <!-- GROUPE CRAWL (Invisible quand elle fait coucou grâce à opacity) -->
-        <g>
-          <animate attributeName="opacity" values="1; 1; 0; 0; 1; 1" keyTimes="0; 0.33; 0.34; 0.81; 0.82; 1" dur="18s" repeatCount="indefinite" />
+        <!-- GROUPE COUCOU : Visible uniquement à l'arrêt (0.34->0.82) -->
+        <g display="none">
+          <animate attributeName="display" calcMode="discrete"
+            values="none; inline; none; none"
+            keyTimes="0; 0.34; 0.82; 1"
+            dur="18s" repeatCount="indefinite" />
           <g>
             <animateTransform attributeName="transform" type="rotate" values="-14 -3 -1; 16 -3 -1; -14 -3 -1" dur="0.75s" repeatCount="indefinite" />
             <path d="M-3 -1 Q-7 -11 -4 -19" fill="none" stroke="#f3d2b3" stroke-width="1.7" />
@@ -426,6 +430,7 @@ const DUREE_TRAVERSEE = 25;
         <ellipse cx="-1" cy="2.5" rx="14" ry="2" fill="none" stroke-width="0.55" opacity="0.75" />
       </g>
     </g>
+
 
 
   <!-- 5. LA PLAGE DE SABLE DOUX (s'étire élégamment du pied de la falaise vers toute la droite) -->
