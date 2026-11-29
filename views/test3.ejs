@@ -834,25 +834,29 @@ const DUREE_TRAVERSEE = 25;
 
    
 
-           <!-- =========================================================
-         PAPILLON COLORÉ EN VOL LENT, AMPLE & POÉTIQUE
+          
+
+       
+
+             <!-- =========================================================
+         PETIT PAPILLON LÉGER DANS UN GRAND PAYSAGE (100% SVG NATIF)
          ========================================================= -->
     <g stroke-linecap="round" stroke-linejoin="round">
-      <!-- 1. Grande trajectoire lente à travers tout le tableau (cycle 34s) -->
+      <!-- 1. Déplacement très lent et paisible à travers tout le grand décor (cycle 58s) -->
       <animateTransform
         attributeName="transform"
         type="translate"
         values="1240,630; 1020,420; 760,340; 480,410; 260,520; 390,620; 680,550; 940,370; 1180,480; 980,650; 1240,630"
-        dur="34s"
+        dur="58s"
         repeatCount="indefinite" />
 
-      <!-- 2. Profondeur douce et subtile (sans effet loupe brutal - cycle 19s) -->
+      <!-- 2. Échelle petite et réaliste avec légère perspective (cycle 29s) -->
       <g>
         <animateTransform
           attributeName="transform"
           type="scale"
-          values="0.7; 1.15; 0.8; 1.05; 0.65; 0.95; 0.7"
-          dur="19s"
+          values="0.42; 0.72; 0.48; 0.65; 0.38; 0.58; 0.42"
+          dur="29s"
           repeatCount="indefinite" />
 
         <!-- Légère inclinaison naturelle du vol -->
@@ -862,9 +866,9 @@ const DUREE_TRAVERSEE = 25;
           <circle cx="0" cy="-5.8" r="1" fill="#1d2433" stroke="none" />
           <path d="M-0.4 -6.4 Q-2.8 -10.5 -4.5 -10 M0.4 -6.4 Q2.8 -10.5 4.5 -10" fill="none" stroke="#1d2433" stroke-width="0.55" />
 
-          <!-- Aile Gauche (battement lent et paresseux : 1.1s) -->
+          <!-- Aile Gauche (battement vif et léger : 0.42s) -->
           <g>
-            <animateTransform attributeName="transform" type="scale" values="1 1; 0.55 1.02; 1 1" dur="1.1s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.32 1.03; 1 1" dur="0.42s" repeatCount="indefinite" />
             <path d="M-0.6 -2.5 C-6 -12 -18 -13 -16 -3 C-15 1 -6 1.5 -0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
             <path d="M-0.6 0.2 C-7 0.5 -14 4 -11 10 C-8 13 -2 8 -0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
             <path d="M-3 -3.5 C-7 -8 -13 -8.5 -12 -3.5 C-11 -1 -5 -0.8 -3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
@@ -873,9 +877,9 @@ const DUREE_TRAVERSEE = 25;
             <circle cx="-13.5" cy="-2.2" r="0.65" fill="#fbf9f4" stroke="none" />
           </g>
 
-          <!-- Aile Droite (battement lent synchronisé : 1.1s) -->
+          <!-- Aile Droite (battement vif synchronisé : 0.42s) -->
           <g>
-            <animateTransform attributeName="transform" type="scale" values="1 1; 0.55 1.02; 1 1" dur="1.1s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.32 1.03; 1 1" dur="0.42s" repeatCount="indefinite" />
             <path d="M0.6 -2.5 C6 -12 18 -13 16 -3 C15 1 6 1.5 0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
             <path d="M0.6 0.2 C7 0.5 14 4 11 10 C8 13 2 8 0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
             <path d="M3 -3.5 C7 -8 13 -8.5 12 -3.5 C11 -1 5 -0.8 3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
@@ -886,6 +890,7 @@ const DUREE_TRAVERSEE = 25;
         </g>
       </g>
     </g>
+
 
 
           
