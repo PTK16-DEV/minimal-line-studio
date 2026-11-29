@@ -309,40 +309,53 @@ const DUREE_TRAVERSEE = 25;
     <rect x="239" y="386" width="6" height="8" stroke-width="0.7" />
   </g>
 
-    <!-- =========================================================
-         GROTTE MARINE SECRÈTE CREUSÉE AU PIED DE LA FALAISE (À GAUCHE)
+      <!-- =========================================================
+         CAVITÉ ROCHEUSE NATURELLE & BUCOLIQUE (ASYMÉTRIQUE ET DOUCE)
          ========================================================= -->
-    <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(25, 0)" stroke-linecap="round" stroke-linejoin="round">
       
-      <!-- 1. Profondeur sombre de la cavité (dégradé visuel par strates d'ombre) -->
-      <path d="M155 612 C155 548 188 518 232 518 C276 518 308 548 308 612 Z" fill="#464d5c" stroke="none" />
-      <path d="M172 612 C172 560 198 536 232 536 C266 536 292 560 292 612 Z" fill="#2d3340" stroke="none" />
+      <!-- 1. Fond d'ombre douce de la cavité (teintes pierre calcaire ombrée, sans trou noir dur) -->
+      <path d="M142 613 L156 574 L178 552 L208 538 L244 544 L268 564 L286 588 L294 613 Z" fill="#cbbda6" stroke="none" />
+      <!-- Creux plus profond, asymétrique et anguleux vers la gauche -->
+      <path d="M164 613 L174 580 L195 558 L224 553 L248 568 L256 613 Z" fill="#a89a84" stroke="none" />
+      <!-- Fente d'ombre tout au fond de la roche -->
+      <path d="M184 613 L192 586 L212 572 L226 584 L222 613 Z" fill="#877a66" stroke="none" />
 
-      <!-- 2. Eau calme de la mer qui pénètre à l'intérieur de la grotte -->
-      <path d="M152 596 L312 596 L312 615 L152 615 Z" fill="#cfd6d9" stroke="none" />
-      <!-- Reflets sombres et ridules d'eau sous la voûte -->
-      <path d="M168 601 Q200 599 232 601 Q264 603 296 601" fill="none" stroke-width="0.65" opacity="0.6" />
-      <path d="M182 608 Q232 605 282 608" fill="none" stroke-width="0.6" opacity="0.5" stroke-dasharray="14 6" />
+      <!-- 2. Pan rocheux en surplomb qui sculpte naturellement l'ouverture -->
+      <path d="M126 613 L138 568 L164 542 L198 526 L236 530 L272 548 L298 582 L308 613 L292 613 L282 584 L258 556 L228 542 L196 544 L170 564 L152 590 L146 613 Z" fill="#eae2d3" stroke-width="0.9" />
+      
+      <!-- Strates et fissures naturelles dans la paroi -->
+      <path d="M164 542 L182 550 M198 526 L204 541 M236 530 L230 543 M272 548 L256 558 M136 586 L150 589" fill="none" stroke-width="0.65" opacity="0.6" />
+      <!-- Relief rocheux doux sur le côté gauche -->
+      <path d="M114 613 L122 592 L134 588 L138 613 Z" fill="#e4dccb" stroke-width="0.75" />
 
-      <!-- 3. Arche rocheuse sculptée autour de l'entrée & stalactites -->
-      <path d="M138 612 C142 542 182 508 232 508 C282 508 322 542 326 612 L308 612 C308 548 276 518 232 518 C188 518 155 548 155 612 Z" fill="#e6decb" stroke-width="0.95" />
-      <!-- Fissures et strates rocheuses autour de la voûte -->
-      <path d="M155 535 L172 542 M205 510 L212 522 M268 512 L258 525 M302 542 L286 548" fill="none" stroke-width="0.7" opacity="0.7" />
-      <!-- Petites pointes rocheuses (stalactites) sous le haut de l'arche -->
-      <path d="M214 519 L217 528 L221 518 M234 518 L237 531 L241 518 M250 521 L252 527 L255 522" fill="#464d5c" stroke-width="0.65" />
+      <!-- 3. Petit filet d'eau claire & bassin paisible à l'entrée -->
+      <path d="M144 606 Q215 602 294 607 L300 614 L140 614 Z" fill="#dfe5e2" stroke="none" />
+      <!-- Source fine qui perle depuis la roche (à droite de la cavité) -->
+      <path d="M262 566 Q265 585 263 604" fill="none" stroke="#f8f4ec" stroke-width="0.9" opacity="0.85" />
+      <path d="M262 566 Q265 585 263 604" fill="none" stroke-width="0.45" opacity="0.55" stroke-dasharray="6 3" />
+      <!-- Ridules concentriques très douces là où l'eau tombe -->
+      <ellipse cx="263" cy="606" rx="7" ry="1.4" fill="none" stroke-width="0.55" opacity="0.6" />
+      <ellipse cx="263" cy="606" rx="13" ry="2.2" fill="none" stroke-width="0.45" opacity="0.4" />
+      <!-- Reflet calme dans la cavité -->
+      <path d="M174 609 Q205 607 236 609" fill="none" stroke-width="0.55" opacity="0.55" />
 
-      <!-- 4. Lierre / plantes retombantes au-dessus de l'entrée de la grotte -->
-      <path d="M188 514 Q184 526 187 536 M196 511 Q194 521 196 528 M268 513 Q272 525 269 535 M276 517 Q280 524 278 530" fill="none" stroke-width="0.75" opacity="0.8" />
-      <circle cx="187" cy="536" r="1.1" fill="#e6decb" stroke-width="0.5" />
-      <circle cx="269" cy="535" r="1.1" fill="#e6decb" stroke-width="0.5" />
-
-      <!-- 5. Petits rochers affleurants devant l'entrée de la grotte -->
-      <path d="M132 614 L142 604 L156 606 L162 614 Z" fill="#eae2d3" stroke-width="0.8" />
-      <path d="M306 614 L314 603 L328 605 L334 614 Z" fill="#eae2d3" stroke-width="0.8" />
-      <!-- Écume légère à l'entrée -->
-      <path class="ecume" d="M148 614 Q232 618 320 614" fill="none" stroke-width="0.7" opacity="0.75" />
+      <!-- 4. Détails bucoliques : touffe de maquis au-dessus, fougères et pierres moussues -->
+      <!-- Petit buisson sauvage accroché sur le replat rocheux en haut à gauche -->
+      <path d="M158 544 Q156 534 167 533 Q175 526 186 531 Q195 530 197 538 Q178 542 158 544 Z" fill="#e2d9c8" stroke-width="0.75" />
+      <!-- Fines herbes folles et lierre léger retombant sur l'arête -->
+      <path d="M214 539 Q211 547 213 554 M220 540 Q218 546 220 551 M184 544 Q182 550 184 555" fill="none" stroke-width="0.65" opacity="0.75" />
+      <!-- Touffe de fougères / herbes douces au bord de l'eau à gauche -->
+      <g transform="translate(132, 612)" stroke-width="0.7">
+        <path d="M0 0 Q-6 -9 -11 -11 M0 0 Q-2 -11 -3 -15 M0 0 Q3 -10 6 -13" fill="none" />
+      </g>
+      <!-- Galets ronds et pierre posée devant l'entrée -->
+      <path d="M286 613 Q292 604 303 605 Q311 607 313 613 Z" fill="#e6decb" stroke-width="0.75" />
+      <ellipse cx="278" cy="612" rx="4" ry="1.8" fill="#dfd6c5" stroke-width="0.6" />
 
     </g>
+
+
 
 
      <!-- =========================================================
