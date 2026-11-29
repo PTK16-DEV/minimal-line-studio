@@ -832,58 +832,63 @@ const DUREE_TRAVERSEE = 25;
 
     </g>
 
-    <!-- =========================================================
-         PAPILLON COLORÉ EN VOL AUTONOME (100% COMPATIBLE NAVIGATEURS)
+   
+
+           <!-- =========================================================
+         PAPILLON COLORÉ EN VOL LENT, AMPLE & POÉTIQUE
          ========================================================= -->
     <g stroke-linecap="round" stroke-linejoin="round">
-      <!-- 1. Déplacement souple à travers tout le tableau (cycle 23s) -->
+      <!-- 1. Grande trajectoire lente à travers tout le tableau (cycle 34s) -->
       <animateTransform
         attributeName="transform"
         type="translate"
-        values="1150,620; 980,440; 720,380; 540,480; 640,630; 880,580; 1080,460; 820,310; 580,350; 890,510; 1150,620"
-        dur="23s"
+        values="1240,630; 1020,420; 760,340; 480,410; 260,520; 390,620; 680,550; 940,370; 1180,480; 980,650; 1240,630"
+        dur="34s"
         repeatCount="indefinite" />
 
-      <!-- 2. Effet de profondeur 3D déphasé (grossit près de l'écran, rétrécit au loin - cycle 13s) -->
+      <!-- 2. Profondeur douce et subtile (sans effet loupe brutal - cycle 19s) -->
       <g>
         <animateTransform
           attributeName="transform"
           type="scale"
-          values="0.65; 1.85; 0.75; 1.55; 0.55; 1.35; 0.65"
-          dur="13s"
+          values="0.7; 1.15; 0.8; 1.05; 0.65; 0.95; 0.7"
+          dur="19s"
           repeatCount="indefinite" />
 
         <!-- Légère inclinaison naturelle du vol -->
-        <g transform="rotate(-18)">
+        <g transform="rotate(-15)">
           <!-- Corps fin & antennes -->
-          <path d="M0 -5 L0 6" stroke="#1d2433" stroke-width="1.4" />
-          <circle cx="0" cy="-5.8" r="1.1" fill="#1d2433" stroke="none" />
-          <path d="M-0.4 -6.4 Q-2.8 -10.5 -4.5 -10 M0.4 -6.4 Q2.8 -10.5 4.5 -10" fill="none" stroke="#1d2433" stroke-width="0.6" />
+          <path d="M0 -5 L0 6" stroke="#1d2433" stroke-width="1.2" />
+          <circle cx="0" cy="-5.8" r="1" fill="#1d2433" stroke="none" />
+          <path d="M-0.4 -6.4 Q-2.8 -10.5 -4.5 -10 M0.4 -6.4 Q2.8 -10.5 4.5 -10" fill="none" stroke="#1d2433" stroke-width="0.55" />
 
-          <!-- Aile Gauche (battement rapide) -->
+          <!-- Aile Gauche (battement lent et paresseux : 1.1s) -->
           <g>
-            <animateTransform attributeName="transform" type="scale" values="1 1; 0.25 1.04; 1 1" dur="0.34s" repeatCount="indefinite" />
-            <path d="M-0.6 -2.5 C-6 -12 -18 -13 -16 -3 C-15 1 -6 1.5 -0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.7" />
-            <path d="M-0.6 0.2 C-7 0.5 -14 4 -11 10 C-8 13 -2 8 -0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.7" />
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.55 1.02; 1 1" dur="1.1s" repeatCount="indefinite" />
+            <path d="M-0.6 -2.5 C-6 -12 -18 -13 -16 -3 C-15 1 -6 1.5 -0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M-0.6 0.2 C-7 0.5 -14 4 -11 10 C-8 13 -2 8 -0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
             <path d="M-3 -3.5 C-7 -8 -13 -8.5 -12 -3.5 C-11 -1 -5 -0.8 -3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
-            <circle cx="-12.5" cy="-5.5" r="1.3" fill="#5aa9c4" stroke="none" />
-            <circle cx="-8.5" cy="7.5" r="1.4" fill="#5aa9c4" stroke="none" />
-            <circle cx="-13.5" cy="-2.2" r="0.7" fill="#fbf9f4" stroke="none" />
+            <circle cx="-12.5" cy="-5.5" r="1.2" fill="#5aa9c4" stroke="none" />
+            <circle cx="-8.5" cy="7.5" r="1.3" fill="#5aa9c4" stroke="none" />
+            <circle cx="-13.5" cy="-2.2" r="0.65" fill="#fbf9f4" stroke="none" />
           </g>
 
-          <!-- Aile Droite (battement synchronisé) -->
+          <!-- Aile Droite (battement lent synchronisé : 1.1s) -->
           <g>
-            <animateTransform attributeName="transform" type="scale" values="1 1; 0.25 1.04; 1 1" dur="0.34s" repeatCount="indefinite" />
-            <path d="M0.6 -2.5 C6 -12 18 -13 16 -3 C15 1 6 1.5 0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.7" />
-            <path d="M0.6 0.2 C7 0.5 14 4 11 10 C8 13 2 8 0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.7" />
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.55 1.02; 1 1" dur="1.1s" repeatCount="indefinite" />
+            <path d="M0.6 -2.5 C6 -12 18 -13 16 -3 C15 1 6 1.5 0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M0.6 0.2 C7 0.5 14 4 11 10 C8 13 2 8 0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
             <path d="M3 -3.5 C7 -8 13 -8.5 12 -3.5 C11 -1 5 -0.8 3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
-            <circle cx="12.5" cy="-5.5" r="1.3" fill="#5aa9c4" stroke="none" />
-            <circle cx="8.5" cy="7.5" r="1.4" fill="#5aa9c4" stroke="none" />
-            <circle cx="13.5" cy="-2.2" r="0.7" fill="#fbf9f4" stroke="none" />
+            <circle cx="12.5" cy="-5.5" r="1.2" fill="#5aa9c4" stroke="none" />
+            <circle cx="8.5" cy="7.5" r="1.3" fill="#5aa9c4" stroke="none" />
+            <circle cx="13.5" cy="-2.2" r="0.65" fill="#fbf9f4" stroke="none" />
           </g>
         </g>
       </g>
     </g>
+
+
+          
 
       
 </svg>
