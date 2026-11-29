@@ -399,9 +399,9 @@ const DUREE_TRAVERSEE = 25;
 
         </g>
 
-        <!-- GROUPE COUCOU (Visible uniquement quand elle est arrêtée, de 34% à 82%) -->
-        <g display="none">
-          <animate attributeName="display" values="none; inline; none" keyTimes="0; 0.34; 0.82" dur="18s" repeatCount="indefinite" />
+               <!-- GROUPE CRAWL (Invisible quand elle fait coucou grâce à opacity) -->
+        <g>
+          <animate attributeName="opacity" values="1; 1; 0; 0; 1; 1" keyTimes="0; 0.33; 0.34; 0.81; 0.82; 1" dur="18s" repeatCount="indefinite" />
           <g>
             <animateTransform attributeName="transform" type="rotate" values="-14 -3 -1; 16 -3 -1; -14 -3 -1" dur="0.75s" repeatCount="indefinite" />
             <path d="M-3 -1 Q-7 -11 -4 -19" fill="none" stroke="#f3d2b3" stroke-width="1.7" />
