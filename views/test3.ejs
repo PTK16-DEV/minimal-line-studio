@@ -834,104 +834,99 @@ const DUREE_TRAVERSEE = 25;
 
     </g>
 
-       <!-- =========================================================
-         MOUETTE AU PREMIER PLAN À GAUCHE (TOILETTE, REGARD, CRI & PICORAGE)
+       
+       
+       
+       
+         <!-- =========================================================
+         BELLE MOUETTE AU PREMIER PLAN À GAUCHE (COURBES SOUPLES & FLUIDES)
          ========================================================= -->
-    <g transform="translate(330, 712) scale(1.38)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(320, 714) scale(2.15)" stroke-linecap="round" stroke-linejoin="round">
       
-      <!-- 1. Ombre portée douce sur le sable (orientée à gauche comme tout le décor) -->
-      <ellipse cx="-6" cy="1.5" rx="18" ry="3.2" fill="#dfd6c5" stroke="none" />
-      <!-- Petites empreintes de pattes palmées derrière elle dans le sable -->
-      <path d="M-22 1 L-25 0 M-22 1 L-25 2 M-15 2.5 L-18 1.5 M-15 2.5 L-18 3.5" fill="none" stroke-width="0.45" opacity="0.45" />
+      <!-- 1. Ombre portée douce sur le sable (orientée à gauche) -->
+      <ellipse cx="-6" cy="1.2" rx="18" ry="2.8" fill="#dfd6c5" stroke="none" />
+      <!-- Petites empreintes de pattes palmées dans le sable -->
+      <path d="M-21 0.8 L-24 0 M-21 0.8 L-24 1.6 M-14 2 L-17 1.2 M-14 2 L-17 2.8" fill="none" stroke-width="0.32" opacity="0.45" />
 
       <!-- 2. Pattes fines orange corail posées sur le sable -->
-      <g stroke="#d97b5c" stroke-width="0.95" fill="none">
+      <g stroke="#e07a5f" stroke-width="0.75" fill="none">
         <!-- Patte arrière -->
-        <path d="M-2 -10 L-3 -1 L-6 0.5 M-3 -1 L0 0.5" />
+        <path d="M-2.5 -9.5 L-3.5 -0.8 L-6.2 0.4 M-3.5 -0.8 L-0.8 0.4" />
         <!-- Patte avant -->
-        <path d="M2 -10 L3 0.5 L0 1.8 M3 0.5 L6.5 1.8" />
+        <path d="M2 -9.5 L2.8 0.4 L0.2 1.5 M2.8 0.4 L5.8 1.5" />
       </g>
 
-      <!-- 3. Corps & plumage (s'incline vers le bas quand elle picore le sable entre 56% et 82%) -->
+      <!-- 3. Silhouette complète galbée d'un seul tenant (pivot fluide sur les hanches 0, -10) -->
       <g>
         <animateTransform
           attributeName="transform"
           type="rotate"
-          values="0 0 -10; 0 0 -10; 28 0 -10; 18 0 -10; 28 0 -10; 0 0 -10; 0 0 -10"
-          keyTimes="0; 0.56; 0.62; 0.68; 0.74; 0.82; 1"
-          dur="16s"
+          calcMode="spline"
+          keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+          values="0 0 -10; -6 0 -10; -6 0 -10; 34 0 -10; 24 0 -10; 35 0 -10; 0 0 -10; 0 0 -10"
+          keyTimes="0; 0.18; 0.42; 0.52; 0.58; 0.64; 0.76; 1"
+          dur="14s"
           repeatCount="indefinite" />
 
-        <!-- Queue blanche avec pointe gris ardoise -->
-        <path d="M-11 -14 L-23 -17 L-21 -12 L-11 -11 Z" fill="#fbf9f4" stroke-width="0.6" />
-        <path d="M-19 -16 L-23 -17 L-21 -12 L-18 -13 Z" fill="#6b7b8c" stroke="none" />
+        <!-- Queue élégante blanc crème avec liseré gris ardoise -->
+        <path d="M-11 -13.5 L-23 -16.5 L-20.5 -11.5 L-11 -10.5 Z" fill="#fbf9f4" stroke-width="0.42" />
+        <path d="M-18.5 -15.4 L-23 -16.5 L-20.5 -11.5 L-17.5 -12.3 Z" fill="#7c8d9e" stroke="none" />
 
-        <!-- Ventre & poitrine blanc crème lumineux -->
-        <path d="M-12 -13 Q-6 -7 6 -8 Q13 -9 12 -16 Q6 -21 -4 -19 Q-10 -18 -12 -13 Z" fill="#fbf9f4" stroke-width="0.65" />
+        <!-- Corps, poitrine bombée, cou et tête dessinés d'un seul galbe continu (sans cassure) -->
+        <path d="M-12.5 -12.5 C-11 -6.5 -2 -6.5 6.5 -8.5 C12.5 -10 13.5 -15 11.5 -19.5 C10 -22.5 11.8 -25 11.8 -27.5 C11.8 -30.5 9.2 -32.2 6.5 -31.8 C3.8 -31.4 2.8 -29.2 3.2 -26.8 C3.5 -24.5 1.8 -21.5 -2.5 -19.5 C-7.5 -17.5 -11.5 -16 -12.5 -12.5 Z" fill="#fbf9f4" stroke-width="0.45" />
 
-        <!-- Aile pliée gris perle / bleu ardoise doux avec bout noir et blanc -->
+        <!-- Capuchon doux gris-bleu perle sur le sommet de la tête (mouette rieuse) -->
+        <path d="M3.4 -28.2 C3.6 -30.6 5.6 -32.1 8.2 -31.8 C10.4 -31.5 11.7 -29.8 11.7 -27.8 C9.2 -28.4 6.2 -28.5 3.4 -28.2 Z" fill="#9fb0c0" stroke="none" opacity="0.65" />
+
+        <!-- Aile pliée aux courbes douces et plumage en dégradé gris-bleu perle -->
         <g>
-          <!-- Petit frémissement de l'aile pendant la toilette (0% à 32%) -->
+          <!-- Léger gonflement/frémissement doux de l'aile quand elle crie -->
           <animateTransform
             attributeName="transform"
             type="rotate"
-            values="0 -4 -16; -6 -4 -16; 0 -4 -16; -5 -4 -16; 0 -4 -16; 0 -4 -16"
-            keyTimes="0; 0.08; 0.16; 0.24; 0.32; 1"
-            dur="16s"
+            calcMode="spline"
+            keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+            values="0 -4 -16; -4 -4 -16; 0 -4 -16; 0 -4 -16"
+            keyTimes="0; 0.26; 0.38; 1"
+            dur="14s"
             repeatCount="indefinite" />
-          <path d="M-8 -17 Q1 -20 9 -15 Q2 -11 -16 -13 Q-13 -16 -8 -17 Z" fill="#aebbc7" stroke-width="0.6" />
-          <!-- Extrémité sombre et pointe blanche de l'aile -->
-          <path d="M-11 -14.5 L-17 -13.2 L-14 -12.2 L-9 -13.2 Z" fill="#2b3642" stroke="none" />
-          <path d="M-6 -16.5 Q0 -17.2 5 -15" fill="none" stroke="#fbf9f4" stroke-width="0.5" opacity="0.8" />
+          <path d="M-9.5 -16.2 C-3 -19.5 4.5 -18.5 8 -14.2 C3 -10.5 -8 -11 -16.5 -12.8 C-14.5 -14.8 -12 -15.5 -9.5 -16.2 Z" fill="#b8c6d4" stroke-width="0.42" />
+          <!-- Rémiges sombres et pointe blanche à l'arrière de l'aile -->
+          <path d="M-11.5 -13.8 L-16.5 -12.8 L-13.5 -11.8 L-9 -12.6 Z" fill="#2d3846" stroke="none" />
+          <path d="M-7 -15.8 Q-1 -16.8 4.5 -14.5" fill="none" stroke="#fbf9f4" stroke-width="0.38" opacity="0.85" />
         </g>
 
-        <!-- 4. Cou & Tête articulés (Toilette -> Redressement -> Coup d'œil -> Cri -> Picorage) -->
+        <!-- Œil expressif doux avec éclat de lumière & petite joue rosée -->
+        <circle cx="8.6" cy="-28.6" r="0.6" fill="#1d2433" stroke="none" />
+        <circle cx="8.8" cy="-28.8" r="0.2" fill="#fbf9f4" stroke="none" />
+        <circle cx="7.4" cy="-27.4" r="0.75" fill="#e89c80" stroke="none" opacity="0.35" />
+
+        <!-- Bec fin orange corail légèrement recourbé au bout -->
         <g>
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            values="-48 7 -15; -38 7 -15; -48 7 -15; 0 7 -15; -14 7 -15; -14 7 -15; 18 7 -15; 10 7 -15; 18 7 -15; 0 7 -15; 0 7 -15"
-            keyTimes="0; 0.12; 0.26; 0.34; 0.40; 0.54; 0.62; 0.68; 0.74; 0.82; 1"
-            dur="16s"
-            repeatCount="indefinite" />
-
-          <!-- Cou souple -->
-          <path d="M4 -15 Q6 -23 8 -27 L12 -26 Q12 -20 11 -14 Z" fill="#fbf9f4" stroke-width="0.6" />
-
-          <!-- Tête blanche & capuchon gris-brun léger de mouette rieuse d'été -->
-          <circle cx="10.5" cy="-28.5" r="3.6" fill="#fbf9f4" stroke-width="0.6" />
-          <path d="M7.2 -29.2 Q9.5 -32.6 13.4 -30.5 Q11.5 -28.5 7.2 -29.2 Z" fill="#8b99a6" stroke="none" opacity="0.7" />
-
-          <!-- Œil vif & curieux -->
-          <circle cx="11.6" cy="-28.8" r="0.65" fill="#1d2433" stroke="none" />
-          <circle cx="11.8" cy="-29" r="0.22" fill="#fbf9f4" stroke="none" />
-
-          <!-- Bec orange corail articulé (s'ouvre entre 42% et 52% comme pour crier) -->
+          <!-- Mandibule supérieure -->
+          <path d="M11.6 -28.4 Q15.5 -28.2 18.2 -27.1 Q15 -26.9 11.6 -27.1 Z" fill="#e07a5f" stroke-width="0.36" />
+          <!-- Mandibule inférieure qui s'ouvre doucement entre 22% et 36% -->
           <g>
-            <!-- Mandibule supérieure -->
-            <path d="M13.8 -28.6 L20.5 -27.4 L13.8 -27.2 Z" fill="#e07a5f" stroke-width="0.5" />
-            <!-- Mandibule inférieure qui s'ouvre -->
-            <g>
-              <animateTransform
-                attributeName="transform"
-                type="rotate"
-                values="0 13.8 -27.2; 0 13.8 -27.2; 16 13.8 -27.2; 4 13.8 -27.2; 15 13.8 -27.2; 0 13.8 -27.2; 0 13.8 -27.2"
-                keyTimes="0; 0.41; 0.44; 0.47; 0.50; 0.53; 1"
-                dur="16s"
-                repeatCount="indefinite" />
-              <path d="M13.8 -27.4 L19.8 -27.0 L13.6 -26.4 Z" fill="#c9654b" stroke-width="0.5" />
-            </g>
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              calcMode="spline"
+              keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+              values="0 11.6 -27.1; 0 11.6 -27.1; 14 11.6 -27.1; 4 11.6 -27.1; 13 11.6 -27.1; 0 11.6 -27.1; 0 11.6 -27.1"
+              keyTimes="0; 0.21; 0.25; 0.29; 0.33; 0.38; 1"
+              dur="14s"
+              repeatCount="indefinite" />
+            <path d="M11.6 -27.2 L17.4 -26.8 L11.4 -26.3 Z" fill="#c9654b" stroke-width="0.36" />
           </g>
         </g>
-
       </g>
 
-      <!-- 5. Petits grains de sable soulevés quand elle picore (visible uniquement vers 62%-74%) -->
+      <!-- 4. Petits grains de sable soulevés quand elle picore (vers 52% et 64%) -->
       <g opacity="0" fill="#cbbda6" stroke="none">
-        <animate attributeName="opacity" values="0; 0; 0.9; 0; 0.9; 0; 0" keyTimes="0; 0.60; 0.63; 0.68; 0.75; 0.79; 1" dur="16s" repeatCount="indefinite" />
-        <circle cx="24" cy="-1" r="0.6" />
-        <circle cx="27" cy="-3" r="0.5" />
-        <circle cx="22" cy="-3.5" r="0.55" />
+        <animate attributeName="opacity" values="0; 0; 0.85; 0; 0.85; 0; 0" keyTimes="0; 0.50; 0.53; 0.58; 0.65; 0.69; 1" dur="14s" repeatCount="indefinite" />
+        <circle cx="21" cy="-0.8" r="0.45" />
+        <circle cx="23.5" cy="-2.2" r="0.38" />
+        <circle cx="19.5" cy="-2.6" r="0.4" />
       </g>
 
     </g>
