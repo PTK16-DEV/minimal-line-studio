@@ -119,7 +119,14 @@ const DUREE_TRAVERSEE = 25;
 </head>
 <body>
 <svg class="decor-mer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-  
+      <defs>
+      <linearGradient id="nuage-aquarelle" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="65%" stop-color="#f2f7fa" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#dbe9f2" stop-opacity="0.9" />
+      </linearGradient>
+    </defs>
+
     <!-- SOLEIL POÉTIQUE & CUMULUS DÉTAILLÉS (STYLE ANIME JAPONAIS) -->
 <g transform="translate(0, 60)">
   <g stroke-linecap="round" stroke-linejoin="round">
@@ -142,7 +149,7 @@ const DUREE_TRAVERSEE = 25;
     <!-- Grand Cumulus de gauche (sculpté avec volutes intérieures) -->
     <g class="nuage-lent" opacity="0.65">
       <!-- Silhouette principale -->
-      <path d="M130 148 Q125 134 142 130 Q152 108 182 112 Q204 92 236 104 Q262 98 278 118 Q298 122 296 142 Q294 150 280 150 L142 150 Q132 150 130 148 Z" fill="#fbf9f4" stroke-width="0.85" />
+      <path d="M130 148 Q125 134 142 130 Q152 108 182 112 Q204 92 236 104 Q262 98 278 118 Q298 122 296 142 Q294 150 280 150 L142 150 Q132 150 130 148 Z" fill="url(#nuage-aquarelle)" stroke-width="0.85" stroke="#8aa3b8" />
       <!-- Volutes internes et lignes d'ombre sous le nuage -->
       <path d="M168 126 Q184 116 202 124" fill="none" stroke-width="0.6" opacity="0.65" />
       <path d="M214 118 Q232 110 248 122" fill="none" stroke-width="0.6" opacity="0.65" />
@@ -151,14 +158,14 @@ const DUREE_TRAVERSEE = 25;
 
     <!-- Cumulus lointain à droite (près du soleil) -->
     <g class="nuage-lent" opacity="0.55">
-      <path d="M840 108 Q838 97 852 94 Q864 76 890 82 Q912 68 938 80 Q958 78 968 95 Q982 99 978 110 L848 110 Z" fill="#fbf9f4" stroke-width="0.8" />
+      <path d="M840 108 Q838 97 852 94 Q864 76 890 82 Q912 68 938 80 Q958 78 968 95 Q982 99 978 110 L848 110 Z" fill="url(#nuage-aquarelle)" stroke-width="0.8" stroke="#8aa3b8" />
       <path d="M876 92 Q892 84 908 92" fill="none" stroke-width="0.55" opacity="0.6" />
       <path d="M856 105 Q915 107 966 104" fill="none" stroke-width="0.5" opacity="0.45" />
     </g>
 
     <!-- Petit nuage étiré / cirrus léger au centre -->
     <g class="nuage-moyen" opacity="0.45">
-      <path d="M480 168 Q505 156 532 162 Q552 150 576 160 Q598 158 612 168 L475 168 Z" fill="#fbf9f4" stroke-width="0.7" />
+      <path d="M480 168 Q505 156 532 162 Q552 150 576 160 Q598 158 612 168 L475 168 Z" fill="url(#nuage-aquarelle)" stroke-width="0.7" stroke="#8aa3b8" />
       <path d="M518 164 Q545 165 588 164" fill="none" stroke-width="0.5" opacity="0.5" />
     </g>
 
