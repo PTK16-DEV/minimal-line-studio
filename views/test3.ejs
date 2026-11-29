@@ -381,19 +381,22 @@ const DUREE_TRAVERSEE = 25;
             <circle cx="13" cy="-9" r="0.8" fill="currentColor" stroke="none" />
           </g>
 
-          <!-- Bras droit en moulinet -->
+                    <!-- Bras droit : sort à l'arrière, passe au-dessus en arc, replonge à l'avant et disparaît sous l'eau -->
           <g>
-            <animateTransform attributeName="transform" type="rotate" from="0 0 -1" to="360 0 -1" dur="0.65s" repeatCount="indefinite" />
-            <path d="M0 -1 Q6 -10 11 -3" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
-            <path d="M0 -1 Q6 -10 11 -3" fill="none" stroke-width="0.55" />
+            <animate attributeName="display" values="inline; inline; none; none" keyTimes="0; 0.48; 0.50; 1" dur="0.9s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="rotate" values="-135 0 -1; 0 0 -1; 130 0 -1; 130 0 -1" keyTimes="0; 0.24; 0.48; 1" dur="0.9s" repeatCount="indefinite" />
+            <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
+            <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke-width="0.55" />
           </g>
 
-          <!-- Bras gauche en moulinet -->
+          <!-- Bras gauche : exactement en opposition (sort quand l'autre plonge) -->
           <g>
-            <animateTransform attributeName="transform" type="rotate" from="180 -2 -1" to="540 -2 -1" dur="0.65s" repeatCount="indefinite" />
-            <path d="M-2 -1 Q-8 -10 -12 -2" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
-            <path d="M-2 -1 Q-8 -10 -12 -2" fill="none" stroke-width="0.55" />
+            <animate attributeName="display" values="none; none; inline; inline" keyTimes="0; 0.48; 0.50; 1" dur="0.9s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="rotate" values="-135 -2 -1; -135 -2 -1; 0 -2 -1; 130 -2 -1" keyTimes="0; 0.50; 0.74; 1" dur="0.9s" repeatCount="indefinite" />
+            <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
+            <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke-width="0.55" />
           </g>
+
         </g>
 
         <!-- GROUPE COUCOU (Visible uniquement quand elle est arrêtée, de 34% à 82%) -->
