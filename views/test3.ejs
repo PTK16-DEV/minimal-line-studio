@@ -479,6 +479,35 @@ const DUREE_TRAVERSEE = 25;
       <ellipse cx="32" cy="8" rx="3.2" ry="1.5" fill="#e2d9c8" stroke-width="0.6" />
     </g>
 
+
+                      <!-- Parasol & grande serviette rectangulaire avec ombre portée -->
+      <g transform="translate(1245, 712) scale(5.6)">
+        <!-- Ombre fine de la serviette sur le sable -->
+        <polygon points="-28,1.5 -10,-2.5 11,2.8 -7,6.8" fill="#dfd6c5" stroke="none" />
+               <!-- Grande serviette rectangulaire (vue en perspective) -->
+        <polygon points="-28,1 -10,-3 11,2.3 -7,6.3" fill="#fbf9f4" stroke-width="0.14" />
+        
+        <!-- Rayures décoratives strictement parallèles aux bords courts (sans déborder) -->
+        <line x1="-24.1" y1="1.98" x2="-6.1" y2="-2.02" stroke-width="0.09" opacity="0.45" />
+        <line x1="7.1" y1="1.32" x2="-10.9" y2="5.32" stroke-width="0.09" opacity="0.45" />
+        
+        <!-- Franges alignées sur la trame aux deux extrémités -->
+        <line x1="-28" y1="1" x2="-29.3" y2="0.67" stroke-width="0.08" opacity="0.6" />
+        <line x1="-19" y1="-1" x2="-20.3" y2="-1.33" stroke-width="0.08" opacity="0.6" />
+        <line x1="-10" y1="-3" x2="-11.3" y2="-3.33" stroke-width="0.08" opacity="0.6" />
+        <line x1="11" y1="2.3" x2="12.3" y2="2.63" stroke-width="0.08" opacity="0.6" />
+        <line x1="2" y1="4.3" x2="3.3" y2="4.63" stroke-width="0.08" opacity="0.6" />
+        <line x1="-7" y1="6.3" x2="-5.7" y2="6.63" stroke-width="0.08" opacity="0.6" />
+
+
+        <!-- Ombre portée du parasol (passe PAR-DESSUS la serviette et le sable) -->
+        <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
+
+        <!-- Mât & toile du parasol -->
+        <line x1="0" y1="0" x2="-2" y2="-28" stroke-width="0.18" />
+        <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#f8f4ec" stroke-width="0.16" />
+        <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.6" />
+
         <!-- =========================================================
              AFFAIRES DE LA NAGEUSE EN PLEIN SOLEIL (HORS OMBRE DU PARASOL)
              ========================================================= -->
@@ -517,34 +546,6 @@ const DUREE_TRAVERSEE = 25;
 
         </g>
 
-
-                      <!-- Parasol & grande serviette rectangulaire avec ombre portée -->
-      <g transform="translate(1245, 712) scale(5.6)">
-        <!-- Ombre fine de la serviette sur le sable -->
-        <polygon points="-28,1.5 -10,-2.5 11,2.8 -7,6.8" fill="#dfd6c5" stroke="none" />
-               <!-- Grande serviette rectangulaire (vue en perspective) -->
-        <polygon points="-28,1 -10,-3 11,2.3 -7,6.3" fill="#fbf9f4" stroke-width="0.14" />
-        
-        <!-- Rayures décoratives strictement parallèles aux bords courts (sans déborder) -->
-        <line x1="-24.1" y1="1.98" x2="-6.1" y2="-2.02" stroke-width="0.09" opacity="0.45" />
-        <line x1="7.1" y1="1.32" x2="-10.9" y2="5.32" stroke-width="0.09" opacity="0.45" />
-        
-        <!-- Franges alignées sur la trame aux deux extrémités -->
-        <line x1="-28" y1="1" x2="-29.3" y2="0.67" stroke-width="0.08" opacity="0.6" />
-        <line x1="-19" y1="-1" x2="-20.3" y2="-1.33" stroke-width="0.08" opacity="0.6" />
-        <line x1="-10" y1="-3" x2="-11.3" y2="-3.33" stroke-width="0.08" opacity="0.6" />
-        <line x1="11" y1="2.3" x2="12.3" y2="2.63" stroke-width="0.08" opacity="0.6" />
-        <line x1="2" y1="4.3" x2="3.3" y2="4.63" stroke-width="0.08" opacity="0.6" />
-        <line x1="-7" y1="6.3" x2="-5.7" y2="6.63" stroke-width="0.08" opacity="0.6" />
-
-
-        <!-- Ombre portée du parasol (passe PAR-DESSUS la serviette et le sable) -->
-        <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
-
-        <!-- Mât & toile du parasol -->
-        <line x1="0" y1="0" x2="-2" y2="-28" stroke-width="0.18" />
-        <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#f8f4ec" stroke-width="0.16" />
-        <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.6" />
       </g>
 
 
