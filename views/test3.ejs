@@ -508,41 +508,64 @@ const DUREE_TRAVERSEE = 25;
         <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#f8f4ec" stroke-width="0.16" />
         <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.6" />
 
-        <!-- =========================================================
-             AFFAIRES DE LA NAGEUSE EN PLEIN SOLEIL (HORS OMBRE DU PARASOL)
+                <!-- =========================================================
+             GRAND SAC DE PLAGE & LIVRE ANIMÉ PAR LA BRISE (AU SOLEIL)
              ========================================================= -->
-        <g transform="translate(14.5, 4.2)" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(15, 4.5)" stroke-linecap="round" stroke-linejoin="round">
           
-          <!-- 1. Ombre propre du sac et du livre sur le sable (orientée à gauche comme tout le décor) -->
-          <ellipse cx="-2.2" cy="1.8" rx="4.2" ry="1.1" fill="#dfd6c5" stroke="none" />
-          <ellipse cx="4.2" cy="2.6" rx="3.4" ry="0.9" fill="#dfd6c5" stroke="none" />
+          <!-- 1. Ombres propres du sac et du livre sur le sable (orientées à gauche) -->
+          <ellipse cx="-2.8" cy="2.6" rx="5.8" ry="1.4" fill="#dfd6c5" stroke="none" />
+          <ellipse cx="6.2" cy="3.6" rx="4.8" ry="1.2" fill="#dfd6c5" stroke="none" />
 
-          <!-- 2. Cabas de plage en paille tressée (avec bande bleu nuit assortie à son maillot) -->
-          <g>
+          <!-- 2. Grand cabas de plage en paille tressée -->
+          <g transform="scale(1.42)">
             <!-- Anses souples en corde -->
-            <path d="M-2.2 -3.2 Q-1.2 -6.2 0.2 -6.2 Q1.6 -6.2 2.4 -3.2" fill="none" stroke="#8c6d46" stroke-width="0.22" />
-            <path d="M-1.5 -3.1 Q-0.6 -5.5 0.6 -5.5 Q1.8 -5.5 2.7 -3.1" fill="none" stroke="#8c6d46" stroke-width="0.18" opacity="0.7" />
+            <path d="M-2.2 -3.2 Q-1.2 -6.4 0.2 -6.4 Q1.6 -6.4 2.4 -3.2" fill="none" stroke="#8c6d46" stroke-width="0.16" />
+            <path d="M-1.5 -3.1 Q-0.6 -5.7 0.6 -5.7 Q1.8 -5.7 2.7 -3.1" fill="none" stroke="#8c6d46" stroke-width="0.13" opacity="0.7" />
             
             <!-- Corps trapézoïdal du panier en osier -->
-            <path d="M-4.2 -3.2 L4.4 -3.2 L3.4 1.6 Q0 2.1 -3.2 1.6 Z" fill="#e6d5b8" stroke-width="0.15" />
-            <!-- Bande décorative bleu nuit (rappel du maillot de bain de la nageuse) -->
-            <path d="M-3.8 -1.2 L4 -1.2 L3.8 -0.2 L-3.6 -0.2 Z" fill="#2b4c7e" stroke="none" opacity="0.85" />
-            <!-- Fines lignes de tressage -->
-            <path d="M-3.9 -2.2 L4.1 -2.2 M-3.4 0.7 L3.6 0.7" fill="none" stroke="#a68b63" stroke-width="0.1" opacity="0.7" />
-            <!-- Petit foulard ou coin de paréo qui dépasse du sac -->
-            <path d="M1.8 -3.2 Q3.2 -4.5 4.2 -3.4 Q3.5 -2.4 2.6 -3.2 Z" fill="#f8f4ec" stroke-width="0.12" />
+            <path d="M-4.4 -3.2 L4.6 -3.2 L3.6 1.8 Q0 2.3 -3.4 1.8 Z" fill="#e6d5b8" stroke-width="0.11" />
+            <!-- Bordure tressée en haut du cabas -->
+            <path d="M-4.4 -3.2 L4.6 -3.2 L4.5 -2.6 L-4.3 -2.6 Z" fill="#d9c39e" stroke-width="0.09" />
+            <!-- Bande décorative bleu nuit (assortie au maillot de la nageuse) -->
+            <path d="M-4.0 -1.2 L4.2 -1.2 L4.0 -0.1 L-3.8 -0.1 Z" fill="#2b4c7e" stroke="none" opacity="0.85" />
+            <!-- Fines lignes de tressage horizontales et croisées -->
+            <path d="M-4.1 -2.0 L4.3 -2.0 M-3.6 0.8 L3.8 0.8" fill="none" stroke="#a68b63" stroke-width="0.07" opacity="0.75" />
+            <path d="M-2.4 -2.5 L-2.0 1.7 M0 -2.5 L0 1.9 M2.4 -2.5 L2.0 1.7" fill="none" stroke="#a68b63" stroke-width="0.06" opacity="0.45" />
+            <!-- Foulard / coin de paréo léger qui dépasse -->
+            <path d="M1.8 -3.2 Q3.3 -4.6 4.4 -3.4 Q3.6 -2.3 2.6 -3.2 Z" fill="#f8f4ec" stroke-width="0.09" />
           </g>
 
-          <!-- 3. Livre ouvert posé à plat sur le sable chaud à côté du sac -->
-          <g transform="translate(5.2, 1.8) rotate(-8)">
-            <!-- Couverture rigide -->
-            <path d="M-2.8 -0.4 L0 0.2 L2.8 -0.4 L2.6 1.3 L0 1.8 L-2.6 1.3 Z" fill="#d97b5c" stroke-width="0.12" />
-            <!-- Pages ouvertes légèrement bombées par la brise -->
-            <path d="M-2.5 -0.6 Q-1.2 -1.2 0 -0.1 Q1.2 -1.2 2.5 -0.6 L2.3 1.1 Q1.1 0.6 0 1.5 Q-1.1 0.6 -2.3 1.1 Z" fill="#fbf9f4" stroke-width="0.12" />
-            <!-- Pli central & fines lignes d'écriture -->
-            <line x1="0" y1="-0.1" x2="0" y2="1.5" stroke-width="0.1" opacity="0.6" />
-            <path d="M-1.9 -0.1 L-0.5 0.2 M-1.8 0.4 L-0.5 0.7 M0.5 0.2 L1.9 -0.1 M0.5 0.7 L1.8 0.4" fill="none" stroke-width="0.08" opacity="0.5" />
+          <!-- 3. Grand roman ouvert dont le vent fait voleter les pages -->
+          <g transform="translate(7.4, 2.5) rotate(-8) scale(1.48)">
+            <!-- Couverture rigide corail doux -->
+            <path d="M-3.0 -0.4 L0 0.2 L3.0 -0.4 L2.8 1.5 L0 2.0 L-2.8 1.5 Z" fill="#d97b5c" stroke-width="0.09" />
+            <!-- Épaisseur des tranches de pages sur les côtés -->
+            <path d="M-2.8 1.2 L0 1.7 L2.8 1.2 L2.7 1.5 L0 2.0 L-2.7 1.5 Z" fill="#e6decb" stroke="none" />
+            
+            <!-- Pages principales posées à plat -->
+            <path d="M-2.7 -0.6 Q-1.3 -1.2 0 -0.1 Q1.3 -1.2 2.7 -0.6 L2.5 1.2 Q1.2 0.7 0 1.6 Q-1.2 0.7 -2.5 1.2 Z" fill="#fbf9f4" stroke-width="0.09" />
+            
+            <!-- Page soulevée par le vent à droite (qui oscille doucement de droite à gauche) -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -28 0 0.7; -8 0 0.7; -34 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 -0.1 Q1.1 -1.8 2.4 -1.4 L2.2 0.5 Q1.0 0.1 0 1.5 Z" fill="#fbf9f4" stroke-width="0.08" />
+              <path d="M0.4 -0.3 L1.8 -0.8 M0.4 0.2 L1.7 -0.2" fill="none" stroke-width="0.06" opacity="0.45" />
+            </g>
+
+            <!-- Seconde page légère qui frémit juste derrière -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -14 0 0.7; -4 0 0.7; -18 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 -0.1 Q1.2 -1.4 2.5 -0.9 L2.3 0.9 Q1.1 0.5 0 1.5 Z" fill="#f5efe4" stroke-width="0.07" opacity="0.85" />
+            </g>
+
+            <!-- Pli central & fines lignes de texte sur la page gauche -->
+            <line x1="0" y1="-0.1" x2="0" y2="1.6" stroke-width="0.08" opacity="0.6" />
+            <path d="M-2.1 -0.1 L-0.5 0.2 M-2.0 0.4 L-0.5 0.7 M-1.9 0.9 L-0.6 1.1" fill="none" stroke-width="0.06" opacity="0.45" />
           </g>
+
+        </g>
+
 
         </g>
 
