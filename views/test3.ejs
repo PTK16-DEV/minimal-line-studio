@@ -400,14 +400,22 @@ const DUREE_TRAVERSEE = 25;
       <ellipse cx="32" cy="8" rx="3.2" ry="1.5" fill="#e2d9c8" stroke-width="0.6" />
     </g>
 
-          <!-- Parasol & serviette bien au sec sur le sable -->
-         <g transform="translate(1245, 712) scale(5.6)">
-        <ellipse cx="0" cy="0" rx="16" ry="3.5" fill="#e6decb" stroke="none" />
+                <!-- Parasol & serviette avec ombre portée cohérente -->
+      <g transform="translate(1245, 712) scale(5.6)">
+        <!-- Petite ombre propre de la serviette sur le sable -->
+        <path d="M-24 2.6 L-8 -0.4 L4 3.6 L-12 6.6 Z" fill="#dfd6c5" stroke="none" />
+        <!-- Serviette posée sur le sable -->
         <path d="M-24 2 L-8 -1 L4 3 L-12 6 Z" fill="#fbf9f4" stroke-width="0.14" />
+        
+        <!-- Ombre portée du parasol (projetée vers la gauche, passe PAR-DESSUS la serviette) -->
+        <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
+
+        <!-- Mât & toile du parasol -->
         <line x1="0" y1="0" x2="-2" y2="-28" stroke-width="0.18" />
         <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#f8f4ec" stroke-width="0.16" />
         <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.6" />
       </g>
+
 
   </g>
     <!-- COIN CRIQUE AU PREMIER PLAN (posé sur le sable, zéro coupure) -->
