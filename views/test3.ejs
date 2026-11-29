@@ -561,7 +561,7 @@ const DUREE_TRAVERSEE = 25;
     <!-- Silhouette principale (1.4) -->
     <g stroke-width="1.4">
       <path d="M722 74 L668 73.2 M596 71.5 L490 85 L487.5 88 L490 91 L552 98.5 C580 103 610 108 650 108 L722 106 Q748 106 748 90 Q748 74 722 74"/>
-      <path d="M668 73.2 C664 79 656 79.5 648 79.5 L614 79.5 C606 79.5 600 77 596 71.5"/>
+     
       <path d="M536 79.1 C524 70 510 60 498 56 L486 54.5 C485 62 486 74 488.3 85.2"/>
       <circle cx="703" cy="135" r="12"/>
     </g>
@@ -578,13 +578,22 @@ const DUREE_TRAVERSEE = 25;
     <!-- Aviateur -->
     <g transform="translate(0 -3)">
 
-      <!-- buste, bras, gant -->
+           <!-- buste, col blouson aviateur, bras, gant -->
       <g stroke-width="1.1">
-        <path d="M626.8 73.6 C625.2 77 623.2 80 621.8 82.6 M637 74 C638.6 76.6 640.8 78.6 643.4 80.4"/>
+        <!-- Col en peau lainée du blouson d'aviateur -->
+        <path fill="#efe6d5" stroke-width="0.95" d="M625.6 70.6 C624.2 71.8 624.8 74.6 627.8 75.2 C630.2 75.6 632.8 74.8 634.8 73.6 L633.2 71.2 C630.6 71.6 627.8 71.4 625.6 70.6 Z"/>
+        <path fill="#e3d5be" stroke-width="0.95" d="M635 71.2 C636.8 70.6 639.2 71.2 639.6 73.2 C639.8 74.6 637.6 75.6 635.2 75 C634 74.6 633.8 72.4 635 71.2 Z"/>
+        <!-- Revers du col en cuir & zip du blouson -->
+        <path fill="none" stroke-width="0.85" d="M627.8 75.2 L629.6 78.4 M635.2 75 L633.8 78.4"/>
+        <path fill="none" stroke-width="0.6" opacity="0.65" d="M626.8 72.8 Q629.5 73.6 632.5 72.8 M636 73.2 Q637.5 73.8 638.5 73"/>
+
+        <!-- Épaules, bras et gant -->
+        <path d="M626.8 74.8 C625.2 77.6 623.2 80 621.8 82.6 M637.4 74.8 C638.8 77 640.8 78.6 643.4 80.4"/>
         <path d="M636.6 75.6 C641 76.2 646 78.2 649.4 79.8 M634 78.6 C638 79.8 643 81.2 647 82.2"/>
         <path d="M648.4 79.4 C650.8 78.8 652.6 80 652.2 81.6 C651.8 83 649.6 83.2 648 82.4"/>
       </g>
       <path stroke-width="0.8" d="M647.2 79.4 L646.8 82.3 M629.4 77.4 C631 78.4 633 78.8 634.6 78.4"/>
+
 
 
       <!-- tête : casque, rabat d'oreille, lunettes -->
