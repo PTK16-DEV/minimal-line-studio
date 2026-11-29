@@ -114,6 +114,30 @@ const DUREE_TRAVERSEE = 25;
     50%      { transform: translateY(-4px) rotate(2.2deg); }
   }
 
+  /* Animation rapide des bras et des éclaboussures pendant le crawl */
+  .nageuse-crawl .bras-crawl-1 { animation: moulinetBras 0.7s linear infinite; transform-origin: 0px -3px; }
+  .nageuse-crawl .bras-crawl-2 { animation: moulinetBras 0.7s linear infinite -0.35s; transform-origin: 0px -3px; }
+  .nageuse-crawl .eclaboussure { animation: giclerEau 0.35s ease-out infinite alternate; }
+  .nageuse-crawl .coucou-bras   { display: none; }
+
+  /* Phase d'arrêt : elle s'arrête, lève la tête et fait coucou */
+  .nageuse-salut .bras-crawl-1,
+  .nageuse-salut .bras-crawl-2,
+  .nageuse-salut .eclaboussure  { display: none; }
+  .nageuse-salut .coucou-bras   { display: inline; animation: signeMainNageuse 0.8s ease-in-out infinite alternate; transform-origin: -2px -4px; }
+
+  @keyframes moulinetBras {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes giclerEau {
+    0%   { opacity: 0.3; transform: scale(0.85) translateY(0px); }
+    100% { opacity: 0.9; transform: scale(1.15) translateY(-2px); }
+  }
+  @keyframes signeMainNageuse {
+    0%   { transform: rotate(-12deg); }
+    100% { transform: rotate(14deg); }
+  }
 
 
 
@@ -330,6 +354,62 @@ const DUREE_TRAVERSEE = 25;
         <line x1="1046" y1="669" x2="1114" y2="669" stroke-width="0.6" opacity="0.6" />
       </g>
     </g>
+    <!-- =========================================================
+         NAGEUSE BRUNE AU CARRÉ (CRAWL RAPIDE PUIS COUCOU À L'AVION)
+         ========================================================= -->
+    <g id="nageuse" class="nageuse-crawl" transform="translate(490, 588)" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- Sillage d'écume derrière elle -->
+      <path d="M-38 2 Q-20 4 -6 1" fill="none" stroke-width="0.7" opacity="0.65" stroke-dasharray="10 4" />
+      <path d="M-28 5 Q-14 6 -4 4" fill="none" stroke-width="0.55" opacity="0.45" />
+
+      <!-- Éclaboussures vives autour des bras et des pieds (actives pendant le crawl) -->
+      <g class="eclaboussure" stroke-width="0.75">
+        <path d="M-22 0 L-26 -5 M-19 -1 L-21 -7 M-25 1 L-30 -2" />
+        <path d="M8 -1 L12 -7 M12 0 L17 -5 M5 -2 L7 -8" />
+        <circle cx="-24" cy="-7" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="14" cy="-8" r="0.9" fill="currentColor" stroke="none" />
+        <circle cx="9" cy="-10" r="0.7" fill="currentColor" stroke="none" />
+      </g>
+
+      <!-- Épaules & haut du buste (juste à fleur d'eau) -->
+      <path d="M-10 1 Q-3 -3 5 0 L7 2 L-11 2 Z" fill="#f3d2b3" stroke-width="0.75" />
+      <!-- Bretelle maillot de bain bleu nuit -->
+      <path d="M-6 1.5 L-4 -1.5 M1 1.5 L2 -1" stroke="#2b4c7e" stroke-width="1.2" />
+
+      <!-- Bras de crawl en moulinet rapide (visibles en nage) -->
+      <g class="bras-crawl-1">
+        <path d="M0 -1 Q6 -9 11 -3" fill="none" stroke="#f3d2b3" stroke-width="1.9" />
+        <path d="M0 -1 Q6 -9 11 -3" fill="none" stroke-width="0.65" />
+      </g>
+      <g class="bras-crawl-2">
+        <path d="M-2 -1 Q-8 -9 -12 -2" fill="none" stroke="#f3d2b3" stroke-width="1.9" />
+        <path d="M-2 -1 Q-8 -9 -12 -2" fill="none" stroke-width="0.65" />
+      </g>
+
+      <!-- Bras levé faisant coucou vers le ciel (visible à l'arrêt) -->
+      <g class="coucou-bras">
+        <path d="M-3 -1 Q-7 -10 -4 -18" fill="none" stroke="#f3d2b3" stroke-width="2" />
+        <path d="M-3 -1 Q-7 -10 -4 -18" fill="none" stroke-width="0.65" />
+        <!-- Petite main ouverte -->
+        <circle cx="-4" cy="-19" r="1.3" fill="#f3d2b3" stroke-width="0.55" />
+      </g>
+
+      <!-- Tête & cheveux bruns coupés au menton (carré court) -->
+      <g transform="translate(4, -4)">
+        <!-- Visage tourné vers le haut/avant -->
+        <circle cx="0" cy="0" r="3.4" fill="#f3d2b3" stroke-width="0.7" />
+        <!-- Petit sourire & œil levé -->
+        <circle cx="1.6" cy="-0.6" r="0.45" fill="currentColor" stroke="none" />
+        <path d="M0.8 1.2 Q1.7 1.8 2.4 1.1" fill="none" stroke-width="0.55" />
+        <!-- Carré brun à hauteur du menton (mèches souples) -->
+        <path d="M-3.8 2.8 Q-4.4 -3.8 0.2 -4.2 Q4.2 -3.8 3.6 1.5 Q2.6 -1.5 0.5 -1.8 Q-1.5 -1.5 -2.2 2.8 Z" fill="#3b261d" stroke-width="0.7" />
+      </g>
+
+      <!-- Ronds d'eau concentriques autour d'elle à la surface -->
+      <ellipse cx="-1" cy="2.5" rx="14" ry="2.2" fill="none" stroke-width="0.65" opacity="0.75" />
+      <ellipse cx="-1" cy="2.5" rx="20" ry="3.2" fill="none" stroke-width="0.45" opacity="0.45" stroke-dasharray="8 5" />
+    </g>
 
 
   <!-- 3. BARQUE & PÊCHEUR SOLITAIRE DANS LA CRIQUE (à gauche/centre sur l'eau) -->
@@ -448,69 +528,7 @@ const DUREE_TRAVERSEE = 25;
         <path d="M0 0 Q-5 -16 -7 -22 Q-1 -12 0 0" fill="#e6decb" />
         <path d="M0 0 Q4 -17 7 -23 Q6 -11 1 0" fill="#e6decb" />
         <path d="M0 0 Q11 -12 19 -13 Q10 -6 2 0" fill="#e6decb" />
-      </g>
-    <!-- =========================================================
-         RANDONNEUR ROUX DE DOS CONTEMPLANT L'AVION (AU PIED DE LA FALAISE)
-         ========================================================= -->
-            <g transform="translate(310, 712) scale(3.1)" stroke-linecap="round" stroke-linejoin="round">
-
-
-      
-      <!-- Ombre portée douce sur le sable (orientée vers la gauche comme le parasol) -->
-      <ellipse cx="-5" cy="0" rx="8" ry="1.8" fill="#dfd6c5" stroke="none" />
-
-      <!-- Chaussures de marche / baskets -->
-      <path d="M-4.2 -1.5 L-1.2 -1.5 L-1.2 0 L-4.8 0 Q-5 -1 -4.2 -1.5 Z" fill="#eae2d3" stroke-width="0.65" />
-      <path d="M1.2 -1.5 L4.2 -1.5 Q5 -1 4.8 0 L1.2 0 Z" fill="#eae2d3" stroke-width="0.65" />
-
-      <!-- Jambes / Pantalon chino sable foncé (silhouette grande et élancée) -->
-      <path d="M-4.3 -16 L-1.1 -16 L-1.4 -1.5 L-3.9 -1.5 Z" fill="#c7b99e" stroke-width="0.7" />
-      <path d="M1.1 -16 L4.3 -16 L3.9 -1.5 L1.4 -1.5 Z" fill="#c7b99e" stroke-width="0.7" />
-      <!-- Plis discrets à l'arrière des genoux -->
-      <path d="M-3.5 -9 L-1.8 -9.2 M1.8 -9.2 L3.5 -9" stroke-width="0.45" opacity="0.5" />
-
-      <!-- Bras & mains (bras gauche détendu, bras droit légèrement levé en signe discret ou main sur la bretelle) -->
-      <path d="M-4.8 -28 Q-6.8 -22 -5.8 -15.5" fill="none" stroke="#3b6e8c" stroke-width="2.1" />
-      <path d="M-4.8 -28 Q-6.8 -22 -5.8 -15.5" fill="none" stroke-width="0.65" />
-      <circle cx="-5.8" cy="-14.8" r="1" fill="#f3d2b3" stroke-width="0.5" />
-
-      <path d="M4.8 -28 Q6.8 -22 5.8 -15.5" fill="none" stroke="#3b6e8c" stroke-width="2.1" />
-      <path d="M4.8 -28 Q6.8 -22 5.8 -15.5" fill="none" stroke-width="0.65" />
-      <circle cx="5.8" cy="-14.8" r="1" fill="#f3d2b3" stroke-width="0.5" />
-
-      <!-- Buste / Veste légère bleu ardoise (assortie aux lunettes de la passagère) -->
-      <path d="M-5.2 -28.5 Q0 -29.5 5.2 -28.5 L4.5 -15.5 L-4.5 -15.5 Z" fill="#3b6e8c" stroke-width="0.75" />
-
-      <!-- Sac à dos de randonnée (porté sur le dos, teinte beige/toile) -->
-      <g>
-        <!-- Bretelles visibles sur les épaules -->
-        <path d="M-3.8 -28.5 L-4.4 -24 M3.8 -28.5 L4.4 -24" fill="none" stroke="#8c6d46" stroke-width="0.85" />
-        <!-- Corps du sac à dos -->
-        <rect x="-4.2" y="-27.5" width="8.4" height="10.5" rx="2.4" fill="#e6decb" stroke-width="0.75" />
-        <!-- Rabat supérieur du sac + boucles -->
-        <path d="M-4.2 -24.5 Q0 -23.5 4.2 -24.5" fill="none" stroke-width="0.65" />
-        <line x1="-2.2" y1="-25.2" x2="-2.2" y2="-22.8" stroke="#8c6d46" stroke-width="0.7" />
-        <line x1="2.2" y1="-25.2" x2="2.2" y2="-22.8" stroke="#8c6d46" stroke-width="0.7" />
-        <!-- Poche inférieure -->
-        <path d="M-3.2 -20 L3.2 -20" fill="none" stroke-width="0.55" opacity="0.65" />
-      </g>
-
-      <!-- Cou & nuque -->
-      <rect x="-1.4" y="-31.5" width="2.8" height="3.2" fill="#f3d2b3" stroke-width="0.6" />
-
-      <!-- Tête de dos légèrement levée vers l'avion & cheveux courts roux/orange -->
-      <g>
-        <!-- Base de la tête / oreilles discrètes -->
-        <circle cx="-3.1" cy="-34.2" r="0.75" fill="#f3d2b3" stroke-width="0.5" />
-        <circle cx="3.1" cy="-34.2" r="0.75" fill="#f3d2b3" stroke-width="0.5" />
-        <!-- Chevelure courte rousse / orange cuivré (vue de dos) -->
-        <path d="M-3.2 -33.2 Q-3.6 -37.8 0 -38.2 Q3.6 -37.8 3.2 -33.2 Q2.4 -31.4 0 -31.6 Q-2.4 -31.4 -3.2 -33.2 Z" fill="#d96b27" stroke-width="0.7" />
-        <!-- Petites mèches courtes texturées sur le dessus et la nuque -->
-        <path d="M-1.5 -37.8 Q0 -38.8 1.2 -37.9 M-1.8 -34.5 Q0 -35.2 1.8 -34.4" fill="none" stroke="#9e4310" stroke-width="0.5" opacity="0.75" />
-      </g>
-
     </g>
-
     </g>
 
       
