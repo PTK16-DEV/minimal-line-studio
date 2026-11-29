@@ -1143,22 +1143,19 @@ const DUREE_TRAVERSEE = 25;
         <path fill="none" stroke="currentColor" stroke-width="1.35" d="M591.5 73.8 C596 76.2 604 76.6 610.5 74.5" />
       </g>
 
-           <!-- Bras gauche posé au repos (visible avant et après le coucou) -->
-      <g>
-        <animate attributeName="opacity" calcMode="discrete" values="1; 0; 1; 1" keyTimes="0; 0.37; 0.67; 1" dur="28s" repeatCount="indefinite" />
-        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M594.6 72.4 C592.2 69.8 592.4 66.8 595.4 64.8" />
-      </g>
+                 <!-- Bras gauche posé -->
+      <path fill="none" stroke="currentColor" stroke-width="1.1" d="M594.6 72.4 C592.2 69.8 592.4 66.8 595.4 64.8" />
 
-      <!-- Bras qui fait coucou (synchronisé pile au centre de la traversée de 28s) -->
-      <g opacity="0">
-        <animate attributeName="opacity" calcMode="discrete" values="0; 1; 0; 0" keyTimes="0; 0.37; 0.67; 1" dur="28s" repeatCount="indefinite" />
+      <!-- bras qui fait coucou (IDs restaurés pour que le script fonctionne à 100%) -->
+      <g id="brasCoucou" opacity="0">
         <path fill="none" stroke="currentColor" stroke-width="1.1" d="M606.4 65.6 C609.4 63.4 610.8 60.2 610.9 56.8 C611 54.2 610.6 51.6 609.7 49.4"/>
-        <g>
+        <g id="mainCoucou">
           <path fill="none" stroke="currentColor" stroke-width="0.9" d="M608.4 48.2 C607.9 46.8 608.2 45.5 609.2 44.8 M610 47.8 C610 46.4 610.6 45.3 611.7 44.8 M611.6 48.4 C612 47.2 612.9 46.4 614 46.2 M608.9 49.8 C609.9 50.1 611 49.8 611.8 49"/>
           <path fill="none" stroke="currentColor" stroke-width="1.1" d="M609.7 49.4 C610.5 49.9 611.4 50 612.2 49.7"/>
-          <animateTransform attributeName="transform" type="rotate" values="0 610 49; -18 610 49; 14 610 49; -18 610 49; 14 610 49; -18 610 49; 14 610 49; 0 610 49" dur="2.6s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="rotate" begin="indefinite" dur="2.2s" repeatCount="1" calcMode="linear" values="0 610 49;-18 610 49;14 610 49;-18 610 49;14 610 49;0 610 49"/>
         </g>
       </g>
+
 
       <!-- foulard (nœud + queue flottante) -->
       <path fill="none" stroke="#e2574c" stroke-width="1.3" d="M598.2 65.8 C600.2 67.4 603.6 67.4 605.8 65.8"/>
