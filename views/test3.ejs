@@ -536,33 +536,44 @@ const DUREE_TRAVERSEE = 25;
             <path d="M1.8 -3.2 Q3.3 -4.6 4.4 -3.4 Q3.6 -2.3 2.6 -3.2 Z" fill="#f8f4ec" stroke-width="0.09" />
           </g>
 
-          <!-- 3. Grand roman ouvert dont le vent fait voleter les pages -->
+                 <!-- 3. Grand roman ouvert dont le vent soulève les pages PAR-DESSUS -->
           <g transform="translate(7.4, 2.5) rotate(-8) scale(1.48)">
             <!-- Couverture rigide corail doux -->
             <path d="M-3.0 -0.4 L0 0.2 L3.0 -0.4 L2.8 1.5 L0 2.0 L-2.8 1.5 Z" fill="#d97b5c" stroke-width="0.09" />
             <!-- Épaisseur des tranches de pages sur les côtés -->
             <path d="M-2.8 1.2 L0 1.7 L2.8 1.2 L2.7 1.5 L0 2.0 L-2.7 1.5 Z" fill="#e6decb" stroke="none" />
             
-            <!-- Pages principales posées à plat -->
-            <path d="M-2.7 -0.6 Q-1.3 -1.2 0 -0.1 Q1.3 -1.2 2.7 -0.6 L2.5 1.2 Q1.2 0.7 0 1.6 Q-1.2 0.7 -2.5 1.2 Z" fill="#fbf9f4" stroke-width="0.09" />
+            <!-- 1. Bloc de pages fixes au fond (tout en bas de la pile) -->
+            <path d="M-2.7 -0.6 Q-1.3 -1.2 0 -0.1 Q1.3 -1.2 2.7 -0.6 L2.5 1.2 Q1.2 0.7 0 1.6 Q-1.2 0.7 -2.5 1.2 Z" fill="#f3ede2" stroke-width="0.09" />
             
-            <!-- Page soulevée par le vent à droite (qui oscille doucement de droite à gauche) -->
-            <g>
-              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -28 0 0.7; -8 0 0.7; -34 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
-              <path d="M0 -0.1 Q1.1 -1.8 2.4 -1.4 L2.2 0.5 Q1.0 0.1 0 1.5 Z" fill="#fbf9f4" stroke-width="0.08" />
-              <path d="M0.4 -0.3 L1.8 -0.8 M0.4 0.2 L1.7 -0.2" fill="none" stroke-width="0.06" opacity="0.45" />
+            <!-- Lignes de texte sur la page fixe de gauche et de droite -->
+            <path d="M-2.1 -0.1 L-0.5 0.2 M-2.0 0.4 L-0.5 0.7 M-1.9 0.9 L-0.6 1.1" fill="none" stroke-width="0.06" opacity="0.45" />
+            <path d="M0.5 0.2 L2.1 -0.1 M0.5 0.7 L2.0 0.4 M0.6 1.1 L1.9 0.9" fill="none" stroke-width="0.06" opacity="0.4" />
+
+            <!-- 2. Ombre portée douce projetée par la page qui se soulève -->
+            <g opacity="0.22">
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -16 0 0.7; -4 0 0.7; -20 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 0.1 L2.3 -0.4 L2.1 1.1 L0 1.6 Z" fill="#8c7a65" stroke="none" />
             </g>
 
-            <!-- Seconde page légère qui frémit juste derrière -->
+            <!-- 3. Page intermédiaire qui frémit légèrement (au-dessus des pages fixes) -->
             <g>
               <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -14 0 0.7; -4 0 0.7; -18 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
-              <path d="M0 -0.1 Q1.2 -1.4 2.5 -0.9 L2.3 0.9 Q1.1 0.5 0 1.5 Z" fill="#f5efe4" stroke-width="0.07" opacity="0.85" />
+              <path d="M0 -0.1 Q1.2 -1.4 2.5 -0.9 L2.3 0.9 Q1.1 0.5 0 1.5 Z" fill="#f7f2e8" stroke-width="0.075" />
             </g>
 
-            <!-- Pli central & fines lignes de texte sur la page gauche -->
-            <line x1="0" y1="-0.1" x2="0" y2="1.6" stroke-width="0.08" opacity="0.6" />
-            <path d="M-2.1 -0.1 L-0.5 0.2 M-2.0 0.4 L-0.5 0.7 M-1.9 0.9 L-0.6 1.1" fill="none" stroke-width="0.06" opacity="0.45" />
+            <!-- 4. Page supérieure soulevée par le vent (tout au-dessus, en premier plan) -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -28 0 0.7; -8 0 0.7; -34 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 -0.1 Q1.1 -1.8 2.4 -1.4 L2.2 0.5 Q1.0 0.1 0 1.5 Z" fill="#fbf9f4" stroke-width="0.085" />
+              <!-- Petites lignes d'écriture sur la page qui vole -->
+              <path d="M0.4 -0.3 L1.8 -0.8 M0.4 0.2 L1.7 -0.2 M0.4 0.7 L1.5 0.3" fill="none" stroke-width="0.06" opacity="0.45" />
+            </g>
+
+            <!-- Pli central de la reliure par-dessus -->
+            <line x1="0" y1="-0.1" x2="0" y2="1.6" stroke-width="0.09" opacity="0.65" />
           </g>
+
 
         </g>
 
