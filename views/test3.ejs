@@ -547,11 +547,29 @@ const DUREE_TRAVERSEE = 25;
       <!-- Fissures calcaires douces et naturelles dans la paroi -->
       <path d="M172 542 Q182 546 189 550 M208 525 Q211 533 213 539 M246 531 Q240 538 236 544 M278 550 Q268 555 261 560 M286 576 Q293 577 299 579" fill="none" stroke-width="0.65" opacity="0.55" />
         
-<!-- Rocher côtier arrondi et poli à l'entrée gauche (remplace l'éboulis anguleux) -->
-      <path d="M118 613 Q120 598 130 593 Q139 590 144 598 Q147 605 146 613 Z" fill="#e4dccb" stroke-width="0.8" />
-      <path d="M127 596 Q133 599 136 605" fill="none" stroke-width="0.55" opacity="0.5" />
-      <!-- Petite touffe d'herbe fine entre le rocher arrondi et la paroi -->
-      <path d="M142 595 Q140 588 137 586 M144 596 Q145 589 147 587" fill="none" stroke-width="0.65" opacity="0.7" />
+      <!-- Pendant naturel du coin droit : buissons de maquis, rochers côtiers et agave à gauche -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Buissons de maquis nichés contre la paroi gauche de la grotte -->
+        <path d="M104 606 Q102 592 115 590 Q125 581 139 587 Q151 584 159 595 Q167 598 164 609 Q134 611 104 606 Z" fill="#e6decb" stroke-width="0.8" />
+        <path d="M116 600 Q128 594 141 600" fill="none" stroke-width="0.55" opacity="0.6" />
+
+        <!-- Rochers côtiers irréguliers (même écriture que ceux de droite) -->
+        <path d="M126 613 L134 601 L147 600 L156 609 L152 614 L124 614 Z" fill="#e4dccb" stroke-width="0.85" />
+        <path d="M138 601 L142 608 L140 613" fill="none" stroke-width="0.55" opacity="0.6" />
+        <path d="M112 613 L118 606 L127 607 L130 614 L111 614 Z" fill="#eae2d3" stroke-width="0.75" />
+
+        <!-- Petit agave méditerranéen au pied des rochers (à gauche) -->
+        <g transform="translate(105, 613) scale(0.85)" stroke-width="0.8">
+          <path d="M0 0 Q-10 -12 -18 -14 Q-9 -7 -3 0" fill="#e6decb" />
+          <path d="M0 0 Q-5 -16 -7 -22 Q-1 -12 0 0" fill="#e6decb" />
+          <path d="M0 0 Q4 -17 7 -23 Q6 -11 1 0" fill="#e6decb" />
+          <path d="M0 0 Q11 -12 19 -13 Q10 -6 2 0" fill="#e6decb" />
+        </g>
+
+        <!-- Touffe d'herbes côtières entre la roche et l'entrée de la grotte -->
+        <path d="M154 608 Q152 601 149 599 M156 609 Q157 602 160 600" fill="none" stroke-width="0.65" opacity="0.7" />
+      </g>
+
 
       <!-- 3. Petit bassin calme & filet d'eau douce qui ruisselle dans la grotte -->
       <path d="M150 606 Q220 602 294 607 L300 614 L146 614 Z" fill="#dfe5e2" stroke="none" />
