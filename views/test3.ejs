@@ -835,6 +835,45 @@ function banniereFrame(theta, texte) {
   }
   maj();
 })();
+  // Chorégraphie de la nageuse synchronisée avec l'avion
+  (function animerNageuse() {
+    const nageuse = document.getElementById('nageuse');
+    if (!nageuse) return;
+
+    const dureeCycle = (typeof DUREE_TRAVERSEE !== 'undefined' ? DUREE_TRAVERSEE : 18) * 1000;
+    const departX = 480;
+    const arriveeX = 760;
+    const posY = 588;
+
+    let debut = performance.now();
+
+    function boucle(maintenant) {
+      const t = ((maintenant - debut) % dureeCycle) / dureeCycle; // 0.0 -> 1.0
+
+      if (t < 0.34) {
+        // Phase 1 (0% à 34%) : Elle nage le crawl rapidement
+        const p = t / 0.34;
+        const x = departX + (arriveeX - departX) * p;
+        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY})`);
+        nageuse.setAttribute('class', 'nageuse-crawl');
+      } else if (t < 0.82) {
+        // Phase 2 (34% à 82%) : Elle repère l'avion, s'arrête net et lève le bras pour faire coucou
+        nageuse.setAttribute('transform', `translate(${arriveeX}, ${posY})`);
+        nageuse.setAttribute('class', 'nageuse-salut');
+      } else {
+        // Phase 3 (82% à 100%) : L'avion est passé, elle reprend sa nage vers le large
+        const p = (t - 0.82) / 0.18;
+        const x = arriveeX + 120 * p;
+        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY})`);
+        nageuse.setAttribute('class', 'nageuse-crawl');
+      }
+
+      requestAnimationFrame(boucle);
+    }
+
+    requestAnimationFrame(boucle);
+  })();
+
 </script>
 </body>
 </html>
