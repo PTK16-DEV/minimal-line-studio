@@ -400,14 +400,24 @@ const DUREE_TRAVERSEE = 25;
       <ellipse cx="32" cy="8" rx="3.2" ry="1.5" fill="#e2d9c8" stroke-width="0.6" />
     </g>
 
-                <!-- Parasol & serviette avec ombre portée cohérente -->
+                      <!-- Parasol & grande serviette rectangulaire avec ombre portée -->
       <g transform="translate(1245, 712) scale(5.6)">
-        <!-- Petite ombre propre de la serviette sur le sable -->
-        <path d="M-24 2.6 L-8 -0.4 L4 3.6 L-12 6.6 Z" fill="#dfd6c5" stroke="none" />
-        <!-- Serviette posée sur le sable -->
-        <path d="M-24 2 L-8 -1 L4 3 L-12 6 Z" fill="#fbf9f4" stroke-width="0.14" />
-        
-        <!-- Ombre portée du parasol (projetée vers la gauche, passe PAR-DESSUS la serviette) -->
+        <!-- Ombre fine de la serviette sur le sable -->
+        <polygon points="-28,1.5 -10,-2.5 11,2.8 -7,6.8" fill="#dfd6c5" stroke="none" />
+        <!-- Grande serviette rectangulaire (vue en perspective) -->
+        <polygon points="-28,1 -10,-3 11,2.3 -7,6.3" fill="#fbf9f4" stroke-width="0.14" />
+        <!-- Rayures décoratives fines sur la serviette -->
+        <line x1="-24" y1="0.1" x2="-6" y2="-2.1" stroke-width="0.09" opacity="0.45" />
+        <line x1="6" y1="1.3" x2="-11" y2="5.3" stroke-width="0.09" opacity="0.45" />
+        <!-- Petites franges sur les deux extrémités -->
+        <line x1="-28" y1="1" x2="-29.2" y2="1.3" stroke-width="0.08" opacity="0.6" />
+        <line x1="-18" y1="3.5" x2="-19.2" y2="3.8" stroke-width="0.08" opacity="0.6" />
+        <line x1="-7" y1="6.3" x2="-8.2" y2="6.6" stroke-width="0.08" opacity="0.6" />
+        <line x1="11" y1="2.3" x2="12.2" y2="2" stroke-width="0.08" opacity="0.6" />
+        <line x1="1" y1="-0.3" x2="2.2" y2="-0.6" stroke-width="0.08" opacity="0.6" />
+        <line x1="-10" y1="-3" x2="-8.8" y2="-3.3" stroke-width="0.08" opacity="0.6" />
+
+        <!-- Ombre portée du parasol (passe PAR-DESSUS la serviette et le sable) -->
         <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
 
         <!-- Mât & toile du parasol -->
@@ -415,6 +425,7 @@ const DUREE_TRAVERSEE = 25;
         <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#f8f4ec" stroke-width="0.16" />
         <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.6" />
       </g>
+
 
 
   </g>
