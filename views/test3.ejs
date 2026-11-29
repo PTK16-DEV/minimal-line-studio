@@ -654,10 +654,25 @@ const DUREE_TRAVERSEE = 25;
       </g>
       </g>
 
-      <!-- cou, buste, main sur le bord -->
-      <path fill="none" stroke="currentColor" stroke-width="1.1" d="M600.4 65.2 C601.4 67.4 602.8 69.2 604.4 70.4 M605.6 65 C605.4 67.2 604.9 69 604 70.6"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.1" d="M592.6 75.2 C591.6 71 592.6 67.4 595.4 64.8 M607.2 73 C608.6 70 608 66.6 605.8 64.4"/>
-      <path fill="none" stroke="currentColor" stroke-width="0.9" d="M607.2 73 C606 74.2 604.2 74.8 602.4 74.6"/>
+           <!-- cou, buste habillé et rebord du cockpit par-dessus -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Cou & décolleté -->
+        <path fill="#f3d2b3" stroke="currentColor" stroke-width="0.9" d="M600.4 64.8 C601.2 67.2 601.5 69.2 600.8 70.6 L605.4 70.6 C605 69 605.2 67 605.8 64.6 Z" />
+        
+        <!-- Haut d'été bleu ciel assorti aux lunettes (bien fermé jusqu'au cockpit) -->
+        <path fill="#5a9bd4" stroke="currentColor" stroke-width="1" d="M594.2 74.5 C594.6 70.8 597 69.2 600.8 69.6 Q603.1 71.2 605.4 69.6 C608 69.4 609.4 71.2 609.2 74.8 Z" />
+        
+        <!-- Bras gauche qui fait coucou (départ d'épaule naturel) -->
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M594.6 72.4 C592.2 69.8 592.4 66.8 595.4 64.8" />
+        
+        <!-- Bras droit & petite main posée sur le rebord de l'habitacle -->
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M608.6 71.6 C609.4 73.2 608.4 74.6 606.8 75" />
+        <ellipse cx="606.2" cy="75.1" rx="1.6" ry="1.1" fill="#f3d2b3" stroke="currentColor" stroke-width="0.85" />
+
+        <!-- Rebord du cockpit qui passe PAR-DESSUS le bas de son buste (effet assis à l'intérieur) -->
+        <path fill="none" stroke="currentColor" stroke-width="1.35" d="M591.5 73.8 C596 76.2 604 76.6 610.5 74.5" />
+      </g>
+
       <!-- bras qui fait coucou (apparaît au centre) -->
       <g id="brasCoucou" opacity="0">
         <path fill="none" stroke="currentColor" stroke-width="1.1" d="M606.4 65.6 C609.4 63.4 610.8 60.2 610.9 56.8 C611 54.2 610.6 51.6 609.7 49.4"/>
