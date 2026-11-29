@@ -114,33 +114,7 @@ const DUREE_TRAVERSEE = 25;
     50%      { transform: translateY(-4px) rotate(2.2deg); }
   }
 
-  /* Animation rapide des bras et des éclaboussures pendant le crawl */
-  .nageuse-crawl .bras-crawl-1 { animation: moulinetBras 0.7s linear infinite; transform-origin: 0px -3px; }
-  .nageuse-crawl .bras-crawl-2 { animation: moulinetBras 0.7s linear infinite -0.35s; transform-origin: 0px -3px; }
-  .nageuse-crawl .eclaboussure { animation: giclerEau 0.35s ease-out infinite alternate; }
-  .nageuse-crawl .coucou-bras   { display: none; }
-
-  /* Phase d'arrêt : elle s'arrête, lève la tête et fait coucou */
-  .nageuse-salut .bras-crawl-1,
-  .nageuse-salut .bras-crawl-2,
-  .nageuse-salut .eclaboussure  { display: none; }
-  .nageuse-salut .coucou-bras   { display: inline; animation: signeMainNageuse 0.8s ease-in-out infinite alternate; transform-origin: -2px -4px; }
-
-  @keyframes moulinetBras {
-    0%   { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  @keyframes giclerEau {
-    0%   { opacity: 0.3; transform: scale(0.85) translateY(0px); }
-    100% { opacity: 0.9; transform: scale(1.15) translateY(-2px); }
-  }
-  @keyframes signeMainNageuse {
-    0%   { transform: rotate(-12deg); }
-    100% { transform: rotate(14deg); }
-  }
-
-
-
+  
 </style>
 </head>
 <body>
@@ -835,37 +809,43 @@ function banniereFrame(theta, texte) {
   }
   maj();
 })();
-  // Chorégraphie de la nageuse synchronisée avec l'avion
+  
+         // Chorégraphie native de la nageuse synchronisée avec l'avion
   (function animerNageuse() {
     const nageuse = document.getElementById('nageuse');
-    if (!nageuse) return;
+    const modeCrawl = document.getElementById('mode-crawl');
+    const modeSalut = document.getElementById('mode-salut');
+    if (!nageuse || !modeCrawl || !modeSalut) return;
 
     const dureeCycle = (typeof DUREE_TRAVERSEE !== 'undefined' ? DUREE_TRAVERSEE : 18) * 1000;
     const departX = 480;
-    const arriveeX = 760;
-    const posY = 588;
+    const arriveeX = 770;
+    const posY = 574;
 
     let debut = performance.now();
 
     function boucle(maintenant) {
-      const t = ((maintenant - debut) % dureeCycle) / dureeCycle; // 0.0 -> 1.0
+      const t = ((maintenant - debut) % dureeCycle) / dureeCycle;
 
       if (t < 0.34) {
-        // Phase 1 (0% à 34%) : Elle nage le crawl rapidement
+        // Phase 1 : Crawl rapide vers le large
         const p = t / 0.34;
         const x = departX + (arriveeX - departX) * p;
-        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY})`);
-        nageuse.setAttribute('class', 'nageuse-crawl');
+        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY}) scale(1.35)`);
+        modeCrawl.setAttribute('display', 'inline');
+        modeSalut.setAttribute('display', 'none');
       } else if (t < 0.82) {
-        // Phase 2 (34% à 82%) : Elle repère l'avion, s'arrête net et lève le bras pour faire coucou
-        nageuse.setAttribute('transform', `translate(${arriveeX}, ${posY})`);
-        nageuse.setAttribute('class', 'nageuse-salut');
+        // Phase 2 : Arrêt net + coucou vers l'avion
+        nageuse.setAttribute('transform', `translate(${arriveeX}, ${posY}) scale(1.35)`);
+        modeCrawl.setAttribute('display', 'none');
+        modeSalut.setAttribute('display', 'inline');
       } else {
-        // Phase 3 (82% à 100%) : L'avion est passé, elle reprend sa nage vers le large
+        // Phase 3 : Reprise du crawl vers la droite
         const p = (t - 0.82) / 0.18;
-        const x = arriveeX + 120 * p;
-        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY})`);
-        nageuse.setAttribute('class', 'nageuse-crawl');
+        const x = arriveeX + 140 * p;
+        nageuse.setAttribute('transform', `translate(${x.toFixed(1)}, ${posY}) scale(1.35)`);
+        modeCrawl.setAttribute('display', 'inline');
+        modeSalut.setAttribute('display', 'none');
       }
 
       requestAnimationFrame(boucle);
@@ -873,6 +853,7 @@ function banniereFrame(theta, texte) {
 
     requestAnimationFrame(boucle);
   })();
+
 
 </script>
 </body>
