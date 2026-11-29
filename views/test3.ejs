@@ -503,17 +503,32 @@ const DUREE_TRAVERSEE = 25;
         <!-- Ombre portée du parasol (passe PAR-DESSUS la serviette et le sable) -->
         <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
 
-                <!-- Mât bois naturel & toile chic rayée Bleu Marine / Blanc -->
+                       <!-- Définition du masque exact de la toile (empêche tout débordement) -->
+        <defs>
+          <clipPath id="toile-parasol-clip">
+            <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Mât bois naturel -->
         <line x1="0" y1="0" x2="-2" y2="-28" stroke="#6e563a" stroke-width="0.2" />
-        <!-- Fond blanc cassé de la toile -->
-        <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="#fbf9f4" stroke-width="0.16" />
-        <!-- Pans bleu marine élégants (gauche, centre-gauche et droite) -->
-        <path d="M-20 -26 Q-11 -35 -2 -33 L-8 -27 Q-14 -28.5 -20 -26 Z" fill="#243b55" stroke="none" />
-        <path d="M-2 -33 Q3 -34 5 -27 Q1.5 -28 -2 -26 Z" fill="#243b55" stroke="none" />
-        <path d="M10 -31 Q13.5 -29 16 -26 Q13 -27.5 10 -27.5 Z" fill="#243b55" stroke="none" />
-        <!-- Baleines et contour fin par-dessus pour la netteté -->
-        <path d="M-2 -33 L-8 -27 M-2 -33 L5 -27" stroke-width="0.11" opacity="0.65" />
+
+        <!-- Toile chic 5 pans alternés Bleu Marine & Blanc cassé (découpée au millimètre) -->
+        <g clip-path="url(#toile-parasol-clip)">
+          <!-- Fond blanc cassé -->
+          <rect x="-22" y="-42" width="40" height="20" fill="#fbf9f4" stroke="none" />
+          <!-- 1er pan gauche : Bleu marine -->
+          <polygon points="-22,-25 -2,-33.5 -10,-25" fill="#243b55" stroke="none" />
+          <!-- 3e pan central : Bleu marine -->
+          <polygon points="-8,-25 -2,-33.5 5,-25" fill="#243b55" stroke="none" />
+          <!-- 5e pan droite : Bleu marine -->
+          <polygon points="10,-25 -2,-33.5 18,-25" fill="#243b55" stroke="none" />
+        </g>
+
+        <!-- Baleines rayonnantes et contour extérieur net par-dessus -->
+        <path d="M-2 -33.5 L-10 -27.5 M-2 -33.5 L-8 -27 M-2 -33.5 L5 -27 M-2 -33.5 L10 -27.5" stroke-width="0.1" opacity="0.65" />
         <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="none" stroke-width="0.16" />
+
 
 
                 <!-- =========================================================
