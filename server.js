@@ -20,6 +20,10 @@ app.get('/test1', (req, res) => {
 app.get('/test2', (req, res) => {
   res.render('test2');
 });
+// Route pour ta page de test3
+app.get('/test3', (req, res) => {
+  res.render('test3');
+});
 
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur le port ${PORT}`);
