@@ -125,6 +125,12 @@ const DUREE_TRAVERSEE = 25;
         <stop offset="65%" stop-color="#f2f7fa" stop-opacity="0.92" />
         <stop offset="100%" stop-color="#dbe9f2" stop-opacity="0.9" />
       </linearGradient>
+      <radialGradient id="soleil-pastel" cx="45%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fffdf5" />
+        <stop offset="55%" stop-color="#faecc0" />
+        <stop offset="100%" stop-color="#f2d68d" />
+      </radialGradient>
+
     </defs>
 
     <!-- SOLEIL POÉTIQUE & CUMULUS DÉTAILLÉS (STYLE ANIME JAPONAIS) -->
@@ -133,17 +139,17 @@ const DUREE_TRAVERSEE = 25;
     
     <!-- Soleil doux avec double halo et rayons minimalistes -->
     <g transform="translate(1210, 125)">
-      <circle cx="0" cy="0" r="32" fill="#fbf8f1" stroke-width="0.9" opacity="0.7" />
-      <circle cx="0" cy="0" r="42" fill="none" stroke-width="0.5" stroke-dasharray="3 5" opacity="0.45" />
+      <circle cx="0" cy="0" r="32" fill=url(#soleil-pastel) stroke-width="0.9" stroke="#d9b25f" opacity="0.7" />
+      <circle cx="0" cy="0" r="42" fill="none" stroke-width="0.5" stroke-dasharray="3 5" stroke="#d9b25f" opacity="0.45" />
       <!-- Rayons fins asymétriques -->
-      <line x1="-54" y1="0" x2="-46" y2="0" stroke-width="0.6" opacity="0.4" />
-      <line x1="46" y1="0" x2="54" y2="0" stroke-width="0.6" opacity="0.4" />
-      <line x1="0" y1="-54" x2="0" y2="-46" stroke-width="0.6" opacity="0.4" />
-      <line x1="0" y1="46" x2="0" y2="54" stroke-width="0.6" opacity="0.4" />
-      <line x1="-38" y1="-38" x2="-33" y2="-33" stroke-width="0.5" opacity="0.35" />
-      <line x1="33" y1="33" x2="38" y2="38" stroke-width="0.5" opacity="0.35" />
-      <line x1="33" y1="-33" x2="38" y2="-38" stroke-width="0.5" opacity="0.35" />
-      <line x1="-38" y1="38" x2="-33" y2="33" stroke-width="0.5" opacity="0.35" />
+      <line x1="-54" y1="0" x2="-46" y2="0" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="46" y1="0" x2="54" y2="0" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="0" y1="-54" x2="0" y2="-46" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="0" y1="46" x2="0" y2="54" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="-38" y1="-38" x2="-33" y2="-33" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="33" y1="33" x2="38" y2="38" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="33" y1="-33" x2="38" y2="-38" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="-38" y1="38" x2="-33" y2="33" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
     </g>
 
     <!-- Grand Cumulus de gauche (sculpté avec volutes intérieures) -->
