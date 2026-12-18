@@ -347,6 +347,68 @@ const DUREE_TRAVERSEE = 25;
     </g>
 </g>
 
+    <!-- =========================================================
+         ORQUES AU LARGE DERRIÈRE LE BATEAU ET LA NAGEUSE (100% SVG NATIF)
+         ========================================================= -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Déplacement lent et majestueux de droite à gauche au loin sur l'horizon -->
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        values="1380,545; 420,545"
+        dur="65s"
+        repeatCount="indefinite" />
+
+      <!-- 1. GRANDE ORQUE ADULTE -->
+      <g>
+        <!-- Légère ondulation de nage (monte et plonge doucement dans la houle) -->
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0,0; 0,-2.5; 0,0.8; 0,0"
+          dur="4.8s"
+          repeatCount="indefinite" />
+
+        <!-- Dos & grande nageoire dorsale élégante -->
+        <path d="M-26 0 Q-14 -6 -3 -6 L1 -21 Q4 -12 3 -5 Q14 -4 24 0 Z" fill="#1d2433" stroke="#1d2433" stroke-width="0.6" />
+        <!-- Tache blanche caractéristique derrière l'œil -->
+        <ellipse cx="-16" cy="-2.2" rx="3.8" ry="1.3" transform="rotate(-10 -16 -2.2)" fill="#fbf9f4" stroke="none" />
+        <!-- Selle gris perle derrière la nageoire dorsale -->
+        <path d="M4 -4.5 Q9 -4.5 12 -2.2 Q8 -1.5 4 -2.5 Z" fill="#aebbc7" stroke="none" opacity="0.65" />
+
+        <!-- Petit jet de souffle marin qui s'élève doucement par intermittence -->
+        <g opacity="0">
+          <animate attributeName="opacity" values="0; 0; 0.75; 0; 0" keyTimes="0; 0.35; 0.44; 0.56; 1" dur="9.6s" repeatCount="indefinite" />
+          <path d="M-13 -4.5 Q-15 -11 -18 -14 M-13 -4.5 Q-12 -12 -10 -15" fill="none" stroke="#fbf9f4" stroke-width="0.85" />
+          <circle cx="-18" cy="-15" r="0.7" fill="#fbf9f4" stroke="none" />
+          <circle cx="-10" cy="-16" r="0.7" fill="#fbf9f4" stroke="none" />
+        </g>
+
+        <!-- Ligne d'écume fine à la surface de l'eau -->
+        <path d="M-30 0.5 Q0 1.8 32 0.5" fill="none" stroke="#fbf9f4" stroke-width="0.75" opacity="0.85" />
+      </g>
+
+      <!-- 2. JEUNE ORQUE (BÉBÉ) QUI ACCOMPAGNE L'ADULTE -->
+      <g transform="translate(38, 2) scale(0.62)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="38,2; 38,-0.8; 38,2.5; 38,2"
+          dur="4.8s"
+          begin="-1.4s"
+          repeatCount="indefinite" />
+
+        <!-- Dos & petite dorsale arrondie -->
+        <path d="M-24 0 Q-12 -5.5 -2 -5.5 L1 -17 Q3.5 -10 2.5 -4.8 Q12 -3.8 22 0 Z" fill="#1d2433" stroke="#1d2433" stroke-width="0.7" />
+        <!-- Tache blanche derrière l'œil -->
+        <ellipse cx="-14" cy="-2" rx="3.5" ry="1.2" transform="rotate(-10 -14 -2)" fill="#fbf9f4" stroke="none" />
+        <!-- Écume à fleur d'eau -->
+        <path d="M-26 0.6 Q0 1.8 26 0.6" fill="none" stroke="#fbf9f4" stroke-width="0.9" opacity="0.85" />
+      </g>
+
+    </g>
+
+
 
   <!-- 3. BARQUE & PÊCHEUR SOLITAIRE DANS LA CRIQUE (à gauche/centre sur l'eau) -->
   <g transform="translate(-170, -145)">
