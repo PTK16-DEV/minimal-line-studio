@@ -8,21 +8,996 @@
 /* ============================================================
    PERSONNALISATION — modifiez uniquement la ligne ci-dessous
    ============================================================ */
-const TEXTE_BANNIERE = "WELCOME";   // ← votre texte (la taille des lettres s'adapte automatiquement)
+const TEXTE_BANNIERE = "LABOFFICE RECRUTE";   // ← votre texte (la taille des lettres s'adapte automatiquement)
 
 /* Optionnel : durée de la traversée de l'écran, en secondes */
-const DUREE_TRAVERSEE = 14;
+const DUREE_TRAVERSEE = 25;
 </script>
 <style>
   html, body { margin: 0; height: 100%; }
   body { background: linear-gradient(#f8f4ec, #eee6d6); color: #1d2433; overflow: hidden; }
   .ciel { height: 100vh; display: flex; align-items: center; }
-  .vol { width: clamp(480px, 62vw, 960px); flex: none; animation: traversee 14s linear infinite; will-change: transform; }
-  .vol svg { display: block; width: 100%; height: auto; overflow: visible; }
-  @keyframes traversee { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+  .vol { width: clamp(480px, 62vw, 960px); flex: none; animation: traversee 28s linear infinite; will-change: transform; }
+  .vol svg { display: block; width: 120%; height: auto; overflow: visible; }
+  @keyframes traversee { from { transform: translateX(-145%); } to { transform: translateX(100vw); } }
+  .decor-mer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+    .ciel {
+    position: relative;
+    z-index: 5;
+    height: 36vh; /* L'avion vole un peu plus haut, bien au-dessus de la croix du clocher */
+    display: flex;
+    align-items: center;
+  }
+
+  .nuage-lent { animation: deriveNuage 65s linear infinite; }
+  .vague-1 { animation: fluxVague 4.5s ease-in-out infinite; }
+  .vague-2 { animation: fluxVague 6s ease-in-out infinite reverse; }
+  @keyframes deriveNuage { 0% { transform: (-60px); } 100% { transform: (90px); } }
+    @keyframes fluxVague {
+    0%, 100% { transform: translateX(0px); }
+    50%      { transform: translateX(10px); }
+  }
+
+  @keyframes traversee {
+    0%   { transform: translateX(-50vw); opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+  }
+  .decor-mer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ciel {
+    position: relative;
+    z-index: 5;
+    height: 46vh; /* Fait voler l'avion au-dessus de la mer, à hauteur du haut de la falaise */
+    display: flex;
+    align-items: center;
+  }
+  .nuage-lent { animation: deriveNuage 65s linear infinite; }
+  .nuage-moyen { animation: deriveNuage 45s linear infinite; }
+  .vague-1 { animation: fluxVague 4.5s ease-in-out infinite; }
+  .vague-2 { animation: fluxVague 6s ease-in-out infinite reverse; }
+  .mouette { animation: volMouette 7s ease-in-out infinite; }
+
+  @keyframes deriveNuage {
+    0% { transform: translateX(-80px); }
+    100% { transform: translateX(120px); }
+  }
+  @keyframes volMouette {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(22px, -10px); }
+  }
+@keyframes ressacDoux {
+    0%, 100% { transform: translateX(0px); }
+    50%      { transform: translateX(12px); }
+  }
+  @keyframes ressacEcume {
+    0%, 100% { transform: translate(0px, 0px); }
+    50%      { transform: translate(8px, 2px); }
+  @keyframes traversee {
+    0%   { transform: translateX(-18vw); opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+  }
+        .voilier {
+    animation: tangageVoilier 5.5s ease-in-out infinite;
+    transform-origin: 1080px 660px;
+  }
+  @keyframes tangageVoilier {
+    0%, 100% { transform: rotate(-1.4deg); }
+    50%      { transform: rotate(1.4deg); }
+  }
+
+
+
+    .barque-pecheur {
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    animation: berceBarque 3.8s ease-in-out infinite;
+  }
+  @keyframes berceBarque {
+    0%, 100% { transform: translateY(0px) rotate(-2.2deg); }
+    50%      { transform: translateY(-4px) rotate(2.2deg); }
+  }
+
+  
 </style>
 </head>
 <body>
+<svg class="decor-mer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+      <linearGradient id="nuage-aquarelle" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="65%" stop-color="#f2f7fa" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#dbe9f2" stop-opacity="0.9" />
+      </linearGradient>
+      <radialGradient id="soleil-pastel" cx="45%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fffdf5" />
+        <stop offset="55%" stop-color="#faecc0" />
+        <stop offset="100%" stop-color="#f2d68d" />
+      </radialGradient>
+
+    </defs>
+
+    <!-- SOLEIL POÉTIQUE & CUMULUS DÉTAILLÉS (STYLE ANIME JAPONAIS) -->
+<g transform="translate(0, 60)">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Soleil doux avec double halo et rayons minimalistes -->
+    <g transform="translate(1210, 125)">
+      <circle cx="0" cy="0" r="32" fill=url(#soleil-pastel) stroke-width="0.9" stroke="#d9b25f" opacity="0.7" />
+      <circle cx="0" cy="0" r="42" fill="none" stroke-width="0.5" stroke-dasharray="3 5" stroke="#d9b25f" opacity="0.45" />
+      <!-- Rayons fins asymétriques -->
+      <line x1="-54" y1="0" x2="-46" y2="0" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="46" y1="0" x2="54" y2="0" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="0" y1="-54" x2="0" y2="-46" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="0" y1="46" x2="0" y2="54" stroke-width="0.6" opacity="0.4" stroke="#d9b25f" />
+      <line x1="-38" y1="-38" x2="-33" y2="-33" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="33" y1="33" x2="38" y2="38" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="33" y1="-33" x2="38" y2="-38" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+      <line x1="-38" y1="38" x2="-33" y2="33" stroke-width="0.5" opacity="0.35" stroke="#d9b25f" />
+    </g>
+
+    <!-- Grand Cumulus de gauche (sculpté avec volutes intérieures) -->
+    <g class="nuage-lent" opacity="0.65">
+      <!-- Silhouette principale -->
+      <path d="M130 148 Q125 134 142 130 Q152 108 182 112 Q204 92 236 104 Q262 98 278 118 Q298 122 296 142 Q294 150 280 150 L142 150 Q132 150 130 148 Z" fill="url(#nuage-aquarelle)" stroke-width="0.85" stroke="#8aa3b8" />
+      <!-- Volutes internes et lignes d'ombre sous le nuage -->
+      <path d="M168 126 Q184 116 202 124" fill="none" stroke-width="0.6" opacity="0.65" />
+      <path d="M214 118 Q232 110 248 122" fill="none" stroke-width="0.6" opacity="0.65" />
+      <path d="M148 144 Q210 146 278 143" fill="none" stroke-width="0.55" opacity="0.5" />
+    </g>
+
+    <!-- Cumulus lointain à droite (près du soleil) -->
+    <g class="nuage-lent" opacity="0.55">
+      <path d="M840 108 Q838 97 852 94 Q864 76 890 82 Q912 68 938 80 Q958 78 968 95 Q982 99 978 110 L848 110 Z" fill="url(#nuage-aquarelle)" stroke-width="0.8" stroke="#8aa3b8" />
+      <path d="M876 92 Q892 84 908 92" fill="none" stroke-width="0.55" opacity="0.6" />
+      <path d="M856 105 Q915 107 966 104" fill="none" stroke-width="0.5" opacity="0.45" />
+    </g>
+
+    <!-- Petit nuage étiré / cirrus léger au centre -->
+    <g class="nuage-moyen" opacity="0.45">
+      <path d="M480 168 Q505 156 532 162 Q552 150 576 160 Q598 158 612 168 L475 168 Z" fill="url(#nuage-aquarelle)" stroke-width="0.7" stroke="#8aa3b8" />
+      <path d="M518 164 Q545 165 588 164" fill="none" stroke-width="0.5" opacity="0.5" />
+    </g>
+
+  </g>
+
+
+   <!-- Mouettes animées en altitude -->
+  <g class="mouette" stroke-width="0.9" opacity="0.65">
+    <path d="M540 135 Q548 127 555 134 Q562 127 570 135" />
+    <path d="M585 118 Q591 112 596 117 Q601 112 607 118" />
+    <path d="M625 142 Q630 137 634 141 Q638 137 643 142" stroke-width="0.75" />
+  </g>
+
+<g transform="translate(0, 75)">
+</g>
+     <!-- 1. MER EN ARRIÈRE-PLAN (glissée sous la falaise, zéro bord vertical) -->
+
+    <line x1="409" y1="535" x2="1440" y2="535" stroke-width="0.9" opacity="0.6" />
+<!-- Troisième ondulation délicate avant le rivage -->
+      <path d="M425 584 Q650 580 880 586 T1240 582 T1440 585" stroke-dasharray="60 22" />
+    </g>
+    <polygon points="355,535 1440,535 1440,620 445,620" fill="#dfe5e2" stroke="none" />
+
+
+        <g class="vague-1" stroke-width="0.8" opacity="0.7">
+      <path d="M445 548 Q540 544 635 548 Q730 552 835 548 Q940 544 1045 548 Q1150 552 1255 548 Q1350 544 1440 548" />
+      <path d="M465 564 Q550 559 635 564 M750 565 Q850 560 950 565 M1120 563 Q1220 558 1320 563" stroke-width="0.9" />
+    </g>
+    <g class="vague-2" stroke-width="0.75" opacity="0.65">
+      <path d="M475 580 Q580 584 685 580 Q800 576 925 580 Q1050 584 1175 580 Q1310 576 1440 580" stroke-dasharray="38 14 8 14" />
+    </g>
+<!-- 1. HORIZON MARIN & REFLETS DU SOLEIL SUR L'EAU -->
+ <line x1="402" y1="535" x2="1440" y2="535" stroke-width="0.9" opacity="0.6" />
+
+  <!-- Houle douce au large (placée plus bas à y=568 et y=584, zéro contact avec le reflet) -->
+    <g class="houle" stroke-width="0.7" opacity="0.45">
+      <path d="M415 568 Q740 571 1060 567 T1440 566" />
+      <path d="M425 584 Q750 588 1080 583 T1440 580" stroke-dasharray="28 14" />
+    </g>
+       <!-- 2 Ondulations douces et parallèles (zéro croisement possible) -->
+    <g stroke-width="0.85" opacity="0.75">
+      <path class="vague-1" d="M415 553 Q585 549 755 553 Q925 557 1095 553 Q1265 549 1440 553" />
+      <path class="vague-2" d="M425 572 Q600 576 775 572 Q950 568 1125 572 Q1300 576 1440 572" stroke-dasharray="36 14 8 14" />
+    </g>
+
+  <!-- FALAISE ESCARPÉE DÉTAILLÉE -->
+  <g stroke-width="1.05">
+    <path d="M0 315 L98 315 L148 352 L215 362 L272 422 L332 448 L392 522 L448 560 L472 615 L0 615 Z" fill="#f2ece0" />
+    <path d="M98 315 L88 375 L112 435 L92 505 L125 595" fill="none" stroke-width="0.85" />
+    <path d="M215 362 L198 425 L224 495 L205 565" fill="none" stroke-width="0.85" />
+    <path d="M332 448 L315 505 L342 568" fill="none" stroke-width="0.8" />
+    <path d="M28 365 L52 395 L42 435 M36 382 L64 412" stroke-width="0.6" opacity="0.6" />
+    <path d="M135 390 L162 438 L148 485 L178 538" stroke-width="0.6" opacity="0.6" />
+    <path d="M252 455 L282 502 L268 548" stroke-width="0.6" opacity="0.6" />
+    <path d="M358 510 L382 548 M370 520 L398 556" stroke-width="0.55" opacity="0.55" />
+    <path d="M18 480 L45 480 M118 465 L142 465 M232 525 L258 525 M62 545 L95 545" stroke-width="0.55" opacity="0.5" />
+
+    <!-- 6. Escalier en pierre réaliste avec muret et marches -->
+    <g stroke-width="0.8">
+      <!-- Structure pleine de l'escalier (marches en volume) -->
+      <path d="M138 358 L148 358 L148 364 L158 364 L158 370 L168 370 L168 376 L178 376 L178 382 L215 382 L215 392 L138 372 Z" fill="#eae2d3" />
+      <!-- Rampe / muret supérieur en pierre -->
+      <path d="M138 352 L148 352 L148 358 L158 358 L158 364 L168 364 L168 370 L178 370 L178 376 L215 376" fill="none" stroke-width="0.9" />
+      <!-- Petits traits verticaux des contremarches -->
+      <line x1="148" y1="358" x2="148" y2="364" stroke-width="0.6" />
+      <line x1="158" y1="364" x2="158" y2="370" stroke-width="0.6" />
+      <line x1="168" y1="370" x2="168" y2="376" stroke-width="0.6" />
+      <line x1="178" y1="376" x2="178" y2="382" stroke-width="0.6" />
+    </g>
+
+
+    <!-- Vrais Pins Parasols & Cyprès -->
+    <g stroke-width="0.85">
+      <path d="M315 446 Q319 430 313 413 M316 425 L326 417 M315 421 L305 415" fill="none" />
+      <path d="M288 414 Q285 404 299 401 Q309 394 323 399 Q339 398 345 408 Q348 415 336 416 Q315 415 288 414 Z" fill="#cad6c3" />
+      <path d="M295 412 Q315 410 338 413" stroke-width="0.6" opacity="0.6" />
+
+      <path d="M376 512 Q372 498 377 484 M375 494 L383 488 M376 491 L368 486" fill="none" />
+      <path d="M355 485 Q353 477 364 475 Q373 470 384 474 Q396 474 399 482 Q400 487 391 487 Q374 486 355 485 Z" fill="#cad6c3" />
+      <path d="M361 484 Q375 483 392 485" stroke-width="0.6" opacity="0.6" />
+
+      <path d="M18 315 L18 308 M18 310 Q13 309 14 290 Q16 268 18 260 Q20 268 22 290 Q23 309 18 310 Z" fill="#cad6c3" stroke-width="0.8" />
+      <path d="M29 315 L29 310 M29 311 Q25 310 26 296 Q27 280 29 274 Q31 280 32 296 Q33 310 29 311 Z" fill="#cad6c3" stroke-width="0.75" />
+    </g>
+  </g>
+
+  <!-- VILLAGE MÉDITERRANÉEN ÉTAGÉ AVEC PERSPECTIVE & DÉTAILS -->
+  <g stroke-width="0.95" fill="#f8f4ec">
+    <!-- 1. Clocher / Campanile -->
+    <rect x="40" y="238" width="22" height="77" />
+    <polygon points="62,238 71,242 71,315 62,315" fill="#e3b8a3" />
+    <polygon points="36,238 51,210 66,238" />
+    <polygon points="66,238 51,210 74,242" fill="#e2d9c8" />
+    <line x1="51" y1="200" x2="51" y2="210" stroke-width="0.8" />
+    <line x1="48" y1="203" x2="54" y2="203" stroke-width="0.8" />
+    <path d="M46 262 L46 250 A5 5 0 0 1 56 250 L56 262 Z" fill="#1d2433" stroke="none" opacity="0.15" />
+    <path d="M46 262 L46 250 A5 5 0 0 1 56 250 L56 262 Z" fill="none" stroke-width="0.75" />
+    <circle cx="51" cy="254" r="2.5" stroke-width="0.7" />
+    <circle cx="51" cy="276" r="3.5" stroke-width="0.7" />
+
+    <!-- 2. Maison haute avec cheminée, volets et balcon -->
+    <rect x="74" y="268" width="36" height="47" />
+    <polygon points="110,268 122,273 122,315 110,315" fill="#eae2d3" />
+    <polygon points="70,268 92,250 114,268" />
+    <polygon points="114,268 92,250 125,273" fill="#e2d9c8" />
+    <rect x="100" y="246" width="5" height="12" />
+    <line x1="98" y1="246" x2="107" y2="246" stroke-width="1.1" />
+    <rect x="81" y="278" width="6" height="9" stroke-width="0.7" />
+    <line x1="79" y1="278" x2="79" y2="287" stroke-width="0.6" />
+    <rect x="96" y="278" width="6" height="9" stroke-width="0.7" />
+    <line x1="104" y1="278" x2="104" y2="287" stroke-width="0.6" />
+    <line x1="78" y1="298" x2="105" y2="298" stroke-width="0.8" />
+    <line x1="80" y1="294" x2="103" y2="294" stroke-width="0.6" />
+    <line x1="82" y1="294" x2="82" y2="298" stroke-width="0.5" />
+    <line x1="91" y1="294" x2="91" y2="298" stroke-width="0.5" />
+    <line x1="101" y1="294" x2="101" y2="298" stroke-width="0.5" />
+
+    <!-- 3. Maison terrasse toit plat -->
+    <rect x="122" y="294" width="38" height="36" />
+    <polygon points="160,294 170,298 170,330 160,330" fill="#eae2d3" />
+    <line x1="120" y1="294" x2="162" y2="294" stroke-width="1.3" />
+    <line x1="122" y1="290" x2="160" y2="290" stroke-width="0.7" />
+    <rect x="130" y="304" width="6" height="9" stroke-width="0.7" />
+    <rect x="145" y="304" width="6" height="9" stroke-width="0.7" />
+
+    <!-- 4. Maison intermédiaire avec porte voûtée -->
+    <rect x="96" y="324" width="44" height="34" />
+    <polygon points="92,324 118,309 144,324" />
+    <rect x="105" y="333" width="6" height="8" stroke-width="0.7" />
+    <rect x="122" y="333" width="6" height="8" stroke-width="0.7" />
+    <path d="M113 358 L113 347 A4 4 0 0 1 121 347 L121 358 Z" stroke-width="0.7" />
+
+    <!-- 5. Maison à droite sur le replat -->
+    <rect x="166" y="322" width="40" height="36" />
+    <polygon points="206,322 216,327 216,360 206,360" fill="#e3b8a3" />
+    <polygon points="162,322 186,307 210,322" />
+    <polygon points="210,322 186,307 219,327" fill="#e2d9c8" />
+    <rect x="175" y="332" width="6" height="9" stroke-width="0.7" />
+    <rect x="191" y="332" width="6" height="9" stroke-width="0.7" />
+
+          <!-- 7. Maison basse accrochée au promontoire -->
+    <rect x="215" y="376" width="38" height="34" />
+    <polygon points="253,376 263,381 263,413 253,413" fill="#e3b8a3" />
+    <polygon points="211,376 234,361 257,376" />
+    <polygon points="257,376 234,361 266,381" fill="#e2d9c8" />
+    <rect x="220" y="358" width="4" height="10" />
+    <rect x="225" y="386" width="6" height="8" stroke-width="0.7" />
+    <rect x="239" y="386" width="6" height="8" stroke-width="0.7" />
+  </g>
+
+
+     <!-- =========================================================
+       TABLEAU CONTEMPLATIF : MER SCINTILLANTE, CRIQUE & PLAGE DOUCE
+       ========================================================= -->
+
+  
+
+      <!-- Voilier bien ancré dans l'eau sous l'horizon (y=568) -->
+       <g transform="translate(-40, -92)">
+      <g transform="translate(1080, 660) scale(1.45) translate(-1080, -660)">
+        <g class="voilier" stroke-width="0.65" fill="#f8f4ec">
+<animateTransform attributeName="transform" type="rotate" values="-1.5 1080 660; 1.5 1080 660; -1.5 1080 660" dur="5.5s" repeatCount="indefinite" />
+        <path d="M1080 658 L1080 602 Q1096 628 1099 657 Z" />
+        <path d="M1078 658 L1078 613 Q1065 635 1061 658 Z" fill="#f2ece0" />
+        <line x1="1079" y1="600" x2="1079" y2="661" stroke-width="0.95" />
+        <line x1="1079" y1="657" x2="1100" y2="657" stroke-width="0.85" />
+        <path d="M1079 600 L1088 602 L1079 604" fill="currentColor" stroke="none" />
+                <path d="M1056 660 L1105 660 L1098 667 L1062 667 Z" fill="#eae2d3" />
+        <path d="M1058 662.5 L1103 662.5" stroke="#243b55" stroke-width="1.2" opacity="0.85" />
+
+        <line x1="1046" y1="669" x2="1114" y2="669" stroke-width="0.6" opacity="0.6" />
+      </g>
+    </g>
+</g>
+
+
+  <!-- 3. BARQUE & PÊCHEUR SOLITAIRE DANS LA CRIQUE (à gauche/centre sur l'eau) -->
+  <g transform="translate(-170, -145)">
+    <g class="barque-pecheur" stroke-width="0.95" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<animateTransform attributeName="transform" type="rotate" values="-2 760 725; 2 760 725; -2 760 725" dur="4s" repeatCount="indefinite" />
+      <path d="M722 722 Q760 731 798 722 L788 733 Q760 738 732 733 Z" fill="#d4bfa0" />
+      <path d="M726 722 Q760 727 794 722" stroke-width="0.7" />
+      <line x1="746" y1="724" x2="746" y2="727" stroke-width="0.8" />
+      <line x1="772" y1="724" x2="772" y2="727" stroke-width="0.8" />
+      <!-- Pêcheur contemplatif -->
+      <path d="M742 723 Q741 711 747 708 Q752 710 752 723" fill="#f8f4ec" stroke-width="0.9" />
+      <path d="M747 712 L758 715" stroke-width="0.85" />
+      <circle cx="747" cy="704" r="3" fill="#f8f4ec" stroke-width="0.85" />
+      <path d="M739 702 Q747 704 756 701" stroke-width="0.95" />
+      <path d="M743 702 Q747 696 751 701" fill="#e6decb" stroke-width="0.8" />
+      <!-- Canne à pêche & fil dans l'eau calme -->
+      <path d="M754 717 Q778 703 808 692" stroke-width="0.85" />
+      <line x1="808" y1="692" x2="808" y2="736" stroke-width="0.5" opacity="0.75" />
+      <circle cx="808" cy="736" r="1.4" fill="currentColor" stroke="none" />
+      <ellipse cx="808" cy="737" rx="6" ry="1.6" stroke-width="0.55" opacity="0.6" />
+      <path d="M726 735 Q760 740 794 735" stroke-width="0.7" opacity="0.7" />
+    </g>
+  </g>
+    <!-- =========================================================
+         NAGEUSE BRUNE AU CARRÉ (SYNCHRONISATION DISCRÈTE PARFAITE)
+         ========================================================= -->
+    <g transform="translate(480, 574)">
+      <!-- Déplacement horizontal : avance (0 -> 0.34), s'arrête (0.34 -> 0.82), repart (0.82 -> 1) -->
+      <animateTransform attributeName="transform" type="translate"
+        values="480,574; 770,574; 770,574; 910,574"
+        keyTimes="0; 0.34; 0.82; 1"
+        dur="18s" repeatCount="indefinite" />
+
+      <g transform="scale(1.35)" stroke-linecap="round" stroke-linejoin="round">
+        
+        <!-- Sillage d'écume derrière elle -->
+        <path d="M-36 2 Q-18 4 -5 1" fill="none" stroke-width="0.6" opacity="0.65" stroke-dasharray="8 4" />
+
+        <!-- GROUPE CRAWL : Visible uniquement en nage (0->0.34 et 0.82->1) -->
+        <g display="inline">
+          <animate attributeName="display" calcMode="discrete"
+            values="inline; none; inline; inline"
+            keyTimes="0; 0.34; 0.82; 1"
+            dur="18s" repeatCount="indefinite" />
+          
+          <!-- Éclaboussures -->
+          <g stroke-width="0.65">
+            <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2.5; 0,0" dur="0.35s" repeatCount="indefinite" />
+            <path d="M-18 0 L-23 -6 M-15 -1 L-17 -8 M-21 1 L-26 -2" />
+            <path d="M7 -1 L11 -8 M11 0 L16 -6 M4 -2 L6 -9" />
+            <circle cx="-21" cy="-8" r="0.7" fill="currentColor" stroke="none" />
+            <circle cx="13" cy="-9" r="0.8" fill="currentColor" stroke="none" />
+          </g>
+
+          <!-- Bras droit alterné (arc aérien puis plongeon sous l'eau) -->
+          <g>
+            <animate attributeName="opacity" calcMode="discrete" values="1; 0; 1" keyTimes="0; 0.5; 1" dur="0.9s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="rotate" values="-135 0 -1; 0 0 -1; 130 0 -1; 130 0 -1" keyTimes="0; 0.24; 0.48; 1" dur="0.9s" repeatCount="indefinite" />
+            <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
+            <path d="M0 -1 Q3 -9 0 -14" fill="none" stroke-width="0.55" />
+          </g>
+
+          <!-- Bras gauche alterné (en opposition) -->
+          <g>
+            <animate attributeName="opacity" calcMode="discrete" values="0; 1; 0" keyTimes="0; 0.5; 1" dur="0.9s" repeatCount="indefinite" />
+            <animateTransform attributeName="transform" type="rotate" values="-135 -2 -1; -135 -2 -1; 0 -2 -1; 130 -2 -1" keyTimes="0; 0.50; 0.74; 1" dur="0.9s" repeatCount="indefinite" />
+            <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke="#f3d2b3" stroke-width="1.6" />
+            <path d="M-2 -1 Q1 -9 -2 -14" fill="none" stroke-width="0.55" />
+          </g>
+        </g>
+
+        <!-- GROUPE COUCOU : Visible uniquement à l'arrêt (0.34->0.82) -->
+        <g display="none">
+          <animate attributeName="display" calcMode="discrete"
+            values="none; inline; none; none"
+            keyTimes="0; 0.34; 0.82; 1"
+            dur="18s" repeatCount="indefinite" />
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="-14 -3 -1; 16 -3 -1; -14 -3 -1" dur="0.75s" repeatCount="indefinite" />
+            <path d="M-3 -1 Q-7 -11 -4 -19" fill="none" stroke="#f3d2b3" stroke-width="1.7" />
+            <path d="M-3 -1 Q-7 -11 -4 -19" fill="none" stroke-width="0.55" />
+            <circle cx="-4" cy="-20" r="1.2" fill="#f3d2b3" stroke-width="0.5" />
+          </g>
+        </g>
+
+        <!-- Épaules & maillot bleu nuit -->
+        <path d="M-9 1 Q-3 -3 5 0 L7 2 L-10 2 Z" fill="#f3d2b3" stroke-width="0.6" />
+        <path d="M-5.5 1.5 L-3.5 -1.5 M1 1.5 L2 -1" stroke="#2b4c7e" stroke-width="1.1" />
+
+        <!-- Tête & carré brun au menton -->
+        <g transform="translate(4, -4)">
+          <circle cx="0" cy="0" r="3.4" fill="#f3d2b3" stroke-width="0.6" />
+          <circle cx="1.6" cy="-0.6" r="0.45" fill="currentColor" stroke="none" />
+          <path d="M0.8 1.2 Q1.7 1.8 2.4 1.1" fill="none" stroke-width="0.5" />
+          <path d="M-3.8 2.8 Q-4.4 -3.8 0.2 -4.2 Q4.2 -3.8 3.6 1.5 Q2.6 -1.5 0.5 -1.8 Q-1.5 -1.5 -2.2 2.8 Z" fill="#3b261d" stroke-width="0.6" />
+        </g>
+
+        <!-- Ronds d'eau à la surface -->
+        <ellipse cx="-1" cy="2.5" rx="14" ry="2" fill="none" stroke-width="0.55" opacity="0.75" />
+      </g>
+    </g>
+
+
+
+  <!-- 5. LA PLAGE DE SABLE DOUX (s'étire élégamment du pied de la falaise vers toute la droite) -->
+  <path d="M445 595 Q640 612 920 605 Q1180 598 1440 588 L1440 800 L0 800 L0 595 Z" fill="#f4ede0" stroke="none" />
+  <!-- Ligne de rivage principale -->
+  <path d="M445 595 Q640 612 920 605 Q1180 598 1440 588" fill="none" stroke-width="0.95" />
+
+      <!-- Vagues animées sur le sable (synchronisées pour ne jamais se croiser) -->
+    <g stroke-width="0.8" opacity="0.75">
+      <path class="vague-1" d="M430 601 Q640 619 920 612 Q1180 605 1440 595" />
+      <path class="vague-1" d="M415 609 Q635 627 920 620 Q1180 613 1440 603" stroke-dasharray="24 10 5 10" />
+      <path class="vague-1" d="M385 597 Q430 608 475 613" stroke-width="0.7" />
+      <path class="vague-1" d="M368 604 Q412 615 455 620" stroke-width="0.65" stroke-dasharray="10 6" />
+    </g>
+
+
+  <!-- 7. ÉLÉMENTS POÉTIQUES SUR LE SABLE SEC (BIEN À DROITE ET AU CENTRE) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Fines rides de sable dessinées par le vent -->
+    <path d="M560 648 Q630 653 700 649" stroke-width="0.55" opacity="0.45" />
+    <path d="M840 668 Q920 673 1000 667" stroke-width="0.55" opacity="0.45" />
+    <path d="M1120 645 Q1200 649 1280 644" stroke-width="0.5" opacity="0.4" stroke-dasharray="16 8" />
+
+    <!-- Quelques galets lisses près du rivage -->
+    <ellipse cx="535" cy="632" rx="4.5" ry="2" fill="#e6decb" stroke-width="0.65" />
+    <ellipse cx="547" cy="635" rx="2.5" ry="1.3" fill="#e6decb" stroke-width="0.6" />
+    <ellipse cx="1240" cy="628" rx="5" ry="2.2" fill="#e6decb" stroke-width="0.65" />
+
+         <!-- Gros tronc de bois flotté patiné par le sel et le soleil -->
+      <g transform="translate(940, 662)">
+        <!-- Ombre portée douce sur le sable -->
+        <path d="M-75 7 Q0 14 82 6 Q48 16 -40 15 Z" fill="#dfd6c5" stroke="none" />
+        
+        <!-- Tronc principal en bois flotté gris-blond patiné -->
+        <path d="M-72 2 Q-38 -7 6 -4 Q46 -1 78 -10 L82 -4 Q70 1 60 3 L71 9 L65 12 L47 5 Q11 9 -35 8 Q-57 9 -75 5 Z" fill="#d8cebc" stroke-width="0.95" />
+        
+        <!-- Branche cassée en teinte légèrement plus soutenue -->
+        <path d="M14 -4 L27 -18 L32 -16 L22 -3" fill="#cfc3ae" stroke-width="0.85" />
+        
+        <!-- Tranche coupée à gauche (cœur du bois plus clair) -->
+        <ellipse cx="-73" cy="3.5" rx="2.8" ry="2.2" fill="#efe8dc" stroke-width="0.75" />
+        
+        <!-- Veines et stries du bois séché au soleil -->
+        <path d="M-58 2 Q-22 -3 20 1 M-38 5 Q6 4 49 1" fill="none" stroke="#8f826d" stroke-width="0.6" opacity="0.7" />
+        <ellipse cx="-14" cy="2" rx="4.5" ry="1.6" fill="none" stroke="#8f826d" stroke-width="0.55" opacity="0.65" />
+        
+        <!-- Galets polis nichés sous le tronc -->
+        <ellipse cx="-48" cy="9" rx="4" ry="1.8" fill="#cfc5b4" stroke-width="0.65" />
+        <ellipse cx="32" cy="8" rx="3.2" ry="1.5" fill="#cfc5b4" stroke-width="0.6" />
+      </g>
+
+
+
+                      <!-- Parasol & grande serviette rectangulaire avec ombre portée -->
+      <g transform="translate(1245, 712) scale(5.6)">
+        <!-- Ombre fine de la serviette sur le sable -->
+        <polygon points="-28,1.5 -10,-2.5 11,2.8 -7,6.8" fill="#dfd6c5" stroke="none" />
+               <!-- Grande serviette rectangulaire (vue en perspective) -->
+        <polygon points="-28,1 -10,-3 11,2.3 -7,6.3" fill="#fbf9f4" stroke-width="0.14" />
+        
+                <!-- Rayures décoratives bleu marine assorties au parasol chic -->
+        <line x1="-24.1" y1="1.98" x2="-6.1" y2="-2.02" stroke="#243b55" stroke-width="0.16" opacity="0.85" />
+        <line x1="-22.6" y1="2.32" x2="-4.6" y2="-1.68" stroke="#243b55" stroke-width="0.08" opacity="0.6" />
+        
+        <line x1="7.1" y1="1.32" x2="-10.9" y2="5.32" stroke="#243b55" stroke-width="0.16" opacity="0.85" />
+        <line x1="5.6" y1="0.98" x2="-12.4" y2="4.98" stroke="#243b55" stroke-width="0.08" opacity="0.6" />
+
+        
+        <!-- Franges alignées sur la trame aux deux extrémités -->
+        <line x1="-28" y1="1" x2="-29.3" y2="0.67" stroke-width="0.08" opacity="0.6" />
+        <line x1="-19" y1="-1" x2="-20.3" y2="-1.33" stroke-width="0.08" opacity="0.6" />
+        <line x1="-10" y1="-3" x2="-11.3" y2="-3.33" stroke-width="0.08" opacity="0.6" />
+        <line x1="11" y1="2.3" x2="12.3" y2="2.63" stroke-width="0.08" opacity="0.6" />
+        <line x1="2" y1="4.3" x2="3.3" y2="4.63" stroke-width="0.08" opacity="0.6" />
+        <line x1="-7" y1="6.3" x2="-5.7" y2="6.63" stroke-width="0.08" opacity="0.6" />
+
+
+        <!-- Ombre portée du parasol (passe PAR-DESSUS la serviette et le sable) -->
+        <ellipse cx="-7" cy="1.8" rx="18" ry="3.8" fill="#1d2433" opacity="0.11" stroke="none" />
+
+                       <!-- Définition du masque exact de la toile (empêche tout débordement) -->
+        <defs>
+          <clipPath id="toile-parasol-clip">
+            <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Mât bois naturel -->
+        <line x1="0" y1="0" x2="-2" y2="-28" stroke="#6e563a" stroke-width="0.2" />
+
+                <!-- Définition du masque exact de la toile -->
+        <defs>
+          <clipPath id="toile-parasol-clip">
+            <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Mât bois naturel -->
+        <line x1="0" y1="0" x2="-2" y2="-28" stroke="#6e563a" stroke-width="0.2" />
+
+        <!-- Toile chic dominante Blanc Cassé avec fines rayures Bleu Marine -->
+        <g clip-path="url(#toile-parasol-clip)">
+          <!-- Fond blanc cassé lumineux (dominant) -->
+          <rect x="-22" y="-42" width="40" height="20" fill="#fbf9f4" stroke="none" />
+          
+          <!-- 1. Liseré bleu marine sur le bord gauche -->
+          <polygon points="-22,-25 -22,-36 -14,-36 -2,-33.2 -15,-25" fill="#243b55" stroke="none" />
+          <!-- 2. Rayure bleu marine gauche fine -->
+          <polygon points="-10.5,-25 -2,-33.2 -7,-25" fill="#243b55" stroke="none" />
+          <!-- 3. Rayure bleu marine droite fine -->
+          <polygon points="3.5,-25 -2,-33.2 7,-25" fill="#243b55" stroke="none" />
+          <!-- 4. Liseré bleu marine sur le bord droit -->
+          <polygon points="11,-25 -2,-33.2 10,-36 18,-36 18,-25" fill="#243b55" stroke="none" />
+        </g>
+
+        <!-- Baleines intérieures discrètes (aucune ne dépasse) et contour net -->
+        <path d="M-2 -33.2 L-8 -27 M-2 -33.2 L5 -27" stroke-width="0.09" opacity="0.55" />
+        <path d="M-20 -26 Q-2 -40 16 -26 Q4 -29 -2 -26 Q-10 -29 -20 -26 Z" fill="none" stroke-width="0.16" />
+
+
+
+
+                <!-- =========================================================
+             GRAND SAC DE PLAGE & LIVRE ANIMÉ PAR LA BRISE (AU SOLEIL)
+             ========================================================= -->
+        <g transform="translate(15, 4.5)" stroke-linecap="round" stroke-linejoin="round">
+          
+          <!-- 1. Ombres propres du sac et du livre sur le sable (orientées à gauche) -->
+          <ellipse cx="-2.8" cy="2.6" rx="5.8" ry="1.4" fill="#dfd6c5" stroke="none" />
+          <ellipse cx="6.2" cy="3.6" rx="4.8" ry="1.2" fill="#dfd6c5" stroke="none" />
+
+          <!-- 2. Grand cabas de plage en paille tressée -->
+          <g transform="scale(1.42)">
+            <!-- Anses souples en corde -->
+            <path d="M-2.2 -3.2 Q-1.2 -6.4 0.2 -6.4 Q1.6 -6.4 2.4 -3.2" fill="none" stroke="#8c6d46" stroke-width="0.16" />
+            <path d="M-1.5 -3.1 Q-0.6 -5.7 0.6 -5.7 Q1.8 -5.7 2.7 -3.1" fill="none" stroke="#8c6d46" stroke-width="0.13" opacity="0.7" />
+            
+            <!-- Corps trapézoïdal du panier en osier -->
+            <path d="M-4.4 -3.2 L4.6 -3.2 L3.6 1.8 Q0 2.3 -3.4 1.8 Z" fill="#e6d5b8" stroke-width="0.11" />
+            <!-- Bordure tressée en haut du cabas -->
+            <path d="M-4.4 -3.2 L4.6 -3.2 L4.5 -2.6 L-4.3 -2.6 Z" fill="#d9c39e" stroke-width="0.09" />
+            <!-- Bande décorative bleu nuit (assortie au maillot de la nageuse) -->
+            <path d="M-4.0 -1.2 L4.2 -1.2 L4.0 -0.1 L-3.8 -0.1 Z" fill="#2b4c7e" stroke="none" opacity="0.85" />
+            <!-- Fines lignes de tressage horizontales et croisées -->
+            <path d="M-4.1 -2.0 L4.3 -2.0 M-3.6 0.8 L3.8 0.8" fill="none" stroke="#a68b63" stroke-width="0.07" opacity="0.75" />
+            <path d="M-2.4 -2.5 L-2.0 1.7 M0 -2.5 L0 1.9 M2.4 -2.5 L2.0 1.7" fill="none" stroke="#a68b63" stroke-width="0.06" opacity="0.45" />
+            <!-- Foulard / coin de paréo léger qui dépasse -->
+            <path d="M1.8 -3.2 Q3.3 -4.6 4.4 -3.4 Q3.6 -2.3 2.6 -3.2 Z" fill="#f8f4ec" stroke-width="0.09" />
+          </g>
+
+                 <!-- 3. Grand roman ouvert dont le vent soulève les pages PAR-DESSUS -->
+          <g transform="translate(7.4, 2.5) rotate(-8) scale(1.48)">
+            <!-- Couverture rigide corail doux -->
+            <path d="M-3.0 -0.4 L0 0.2 L3.0 -0.4 L2.8 1.5 L0 2.0 L-2.8 1.5 Z" fill="#d97b5c" stroke-width="0.09" />
+            <!-- Épaisseur des tranches de pages sur les côtés -->
+            <path d="M-2.8 1.2 L0 1.7 L2.8 1.2 L2.7 1.5 L0 2.0 L-2.7 1.5 Z" fill="#e6decb" stroke="none" />
+            
+            <!-- 1. Bloc de pages fixes au fond (tout en bas de la pile) -->
+            <path d="M-2.7 -0.6 Q-1.3 -1.2 0 -0.1 Q1.3 -1.2 2.7 -0.6 L2.5 1.2 Q1.2 0.7 0 1.6 Q-1.2 0.7 -2.5 1.2 Z" fill="#f3ede2" stroke-width="0.09" />
+            
+            <!-- Lignes de texte sur la page fixe de gauche et de droite -->
+            <path d="M-2.1 -0.1 L-0.5 0.2 M-2.0 0.4 L-0.5 0.7 M-1.9 0.9 L-0.6 1.1" fill="none" stroke-width="0.06" opacity="0.45" />
+            <path d="M0.5 0.2 L2.1 -0.1 M0.5 0.7 L2.0 0.4 M0.6 1.1 L1.9 0.9" fill="none" stroke-width="0.06" opacity="0.4" />
+
+            <!-- 2. Ombre portée douce projetée par la page qui se soulève -->
+            <g opacity="0.22">
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -16 0 0.7; -4 0 0.7; -20 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 0.1 L2.3 -0.4 L2.1 1.1 L0 1.6 Z" fill="#8c7a65" stroke="none" />
+            </g>
+
+            <!-- 3. Page intermédiaire qui frémit légèrement (au-dessus des pages fixes) -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -14 0 0.7; -4 0 0.7; -18 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 -0.1 Q1.2 -1.4 2.5 -0.9 L2.3 0.9 Q1.1 0.5 0 1.5 Z" fill="#f7f2e8" stroke-width="0.075" />
+            </g>
+
+            <!-- 4. Page supérieure soulevée par le vent (tout au-dessus, en premier plan) -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0 0 0.7; -28 0 0.7; -8 0 0.7; -34 0 0.7; 0 0 0.7" dur="4.6s" repeatCount="indefinite" />
+              <path d="M0 -0.1 Q1.1 -1.8 2.4 -1.4 L2.2 0.5 Q1.0 0.1 0 1.5 Z" fill="#fbf9f4" stroke-width="0.085" />
+              <!-- Petites lignes d'écriture sur la page qui vole -->
+              <path d="M0.4 -0.3 L1.8 -0.8 M0.4 0.2 L1.7 -0.2 M0.4 0.7 L1.5 0.3" fill="none" stroke-width="0.06" opacity="0.45" />
+            </g>
+
+            <!-- Pli central de la reliure par-dessus -->
+            <line x1="0" y1="-0.1" x2="0" y2="1.6" stroke-width="0.09" opacity="0.65" />
+          </g>
+
+
+        </g>
+
+
+        </g>
+
+      </g>
+
+
+
+  </g>
+    <!-- COIN CRIQUE AU PREMIER PLAN (posé sur le sable, zéro coupure) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M368 598 Q366 581 382 579 Q394 567 412 574 Q428 570 440 583 Q452 586 448 600 Q410 603 368 598 Z" fill="#e6decb" stroke-width="0.85" />
+      <path d="M384 591 Q398 583 414 590" fill="none" stroke-width="0.6" opacity="0.6" />
+      <path d="M424 603 Q429 590 444 589 Q458 583 470 594 Q480 597 475 606 Q450 608 424 603 Z" fill="#eae2d3" stroke-width="0.85" />
+
+      <path d="M456 609 L466 596 L482 595 L493 606 L488 613 L454 613 Z" fill="#e4dccb" stroke-width="0.9" />
+      <path d="M470 596 L475 604 L472 612" fill="none" stroke-width="0.6" opacity="0.6" />
+      <path d="M490 611 L498 602 L509 604 L513 613 L489 613 Z" fill="#eae2d3" stroke-width="0.8" />
+      <path class="ecume" d="M448 614 Q482 618 518 614" fill="none" stroke-width="0.65" opacity="0.75" />
+
+      <g transform="translate(526, 613)" stroke-width="0.8">
+        <path d="M0 0 Q-10 -12 -18 -14 Q-9 -7 -3 0" fill="#a7bfb8" />
+        <path d="M0 0 Q-5 -16 -7 -22 Q-1 -12 0 0" fill="#a7bfb8" />
+        <path d="M0 0 Q4 -17 7 -23 Q6 -11 1 0" fill="#a7bfb8" />
+        <path d="M0 0 Q11 -12 19 -13 Q10 -6 2 0" fill="#a7bfb8" />
+    </g>
+    </g>
+    <!-- =========================================================
+         GROTTE CÔTIÈRE NATURELLE & PIN PARASOL AU SOL À GAUCHE
+         ========================================================= -->
+    <g transform="translate(25, 0)" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- 1. Profondeur de la cavité (strates rocheuses naturelles et douces) -->
+      <path d="M152 613 L162 572 L186 548 L216 536 L248 544 L272 566 L288 592 L294 613 Z" fill="#cfc2ac" stroke="none" />
+      <path d="M170 613 L179 578 L200 556 L228 550 L252 566 L262 613 Z" fill="#b2a48e" stroke="none" />
+      <!-- Renfoncement ombré tout au fond avec banquette rocheuse -->
+      <path d="M188 613 L195 584 L214 570 L230 582 L228 613 Z" fill="#91836e" stroke="none" />
+      <path d="M174 606 L194 598 L212 601 L218 607 Z" fill="#bdb09a" stroke-width="0.55" opacity="0.7" />
+
+            <!-- 2. Voûte rocheuse naturelle aux courbes adoucies -->
+      <path d="M138 613 Q144 574 168 546 Q196 524 226 525 Q260 528 286 556 Q304 580 310 613 L292 613 Q284 584 260 556 Q232 538 202 542 Q174 556 158 588 Q152 600 150 613 Z" fill="#eae2d3" stroke-width="0.9" />
+      
+      <!-- Fissures calcaires douces et naturelles dans la paroi -->
+      <path d="M172 542 Q182 546 189 550 M208 525 Q211 533 213 539 M246 531 Q240 538 236 544 M278 550 Q268 555 261 560 M286 576 Q293 577 299 579" fill="none" stroke-width="0.65" opacity="0.55" />
+        
+ <!-- 3. Petit bassin calme & filet d'eau douce qui ruisselle dans la grotte -->
+      <path d="M150 606 Q220 602 294 607 L300 614 L146 614 Z" fill="#dfe5e2" stroke="none" />
+      <!-- Filet d'eau limpide qui perle le long de la paroi droite -->
+      <path d="M262 564 Q266 584 263 604" fill="none" stroke="#f8f4ec" stroke-width="0.95" opacity="0.9" />
+      <path d="M262 564 Q266 584 263 604" fill="none" stroke-width="0.45" opacity="0.55" stroke-dasharray="6 3" />
+      <!-- Ondes concentriques fines dans la vasque -->
+      <ellipse cx="263" cy="606" rx="7" ry="1.4" fill="none" stroke-width="0.55" opacity="0.6" />
+      <ellipse cx="263" cy="606" rx="14" ry="2.2" fill="none" stroke-width="0.45" opacity="0.38" />
+      <path d="M176 609 Q208 607 240 609" fill="none" stroke-width="0.55" opacity="0.5" />
+
+<!-- Pendant naturel du coin droit : buissons de maquis, rochers côtiers et agave à gauche -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Buissons de maquis nichés contre la paroi gauche de la grotte -->
+        <path d="M104 606 Q102 592 115 590 Q125 581 139 587 Q151 584 159 595 Q167 598 164 609 Q134 611 104 606 Z" fill="#cad6c3" stroke-width="0.8" />
+        <path d="M116 600 Q128 594 141 600" fill="#b5c4ae" stroke-width="0.55" opacity="0.6" />
+
+        <!-- Rochers côtiers irréguliers (même écriture que ceux de droite) -->
+        <path d="M126 613 L134 601 L147 600 L156 609 L152 614 L124 614 Z" fill="#e4dccb" stroke-width="0.85" />
+        <path d="M138 601 L142 608 L140 613" fill="none" stroke-width="0.55" opacity="0.6" />
+        <path d="M112 613 L118 606 L127 607 L130 614 L111 614 Z" fill="#eae2d3" stroke-width="0.75" />
+
+        <!-- Petit agave méditerranéen au pied des rochers (à gauche) -->
+        <g transform="translate(105, 613) scale(0.85)" stroke-width="0.8">
+          <path d="M0 0 Q-10 -12 -18 -14 Q-9 -7 -3 0" fill="#a7bfb8" />
+          <path d="M0 0 Q-5 -16 -7 -22 Q-1 -12 0 0" fill="#a7bfb8" />
+          <path d="M0 0 Q4 -17 7 -23 Q6 -11 1 0" fill="#a7bfb8" />
+          <path d="M0 0 Q11 -12 19 -13 Q10 -6 2 0" fill="#a7bfb8" />
+        </g>
+
+        <!-- Touffe d'herbes côtières entre la roche et l'entrée de la grotte -->
+        <path d="M154 608 Q152 601 149 599 M156 609 Q157 602 160 600" fill="none" stroke-width="0.65" opacity="0.7" />
+      </g>
+
+
+     
+
+      <!-- 4. Détails subtils sur la roche (uniquement de fines herbes retombantes, plus d'arbre en haut) -->
+      <path d="M214 538 Q211 546 213 553 M220 539 Q218 545 220 550 M186 544 Q184 550 186 555" fill="none" stroke-width="0.65" opacity="0.7" stroke="#6d8267" />
+      <!-- Pierres polies et galets à l'entrée droite -->
+      <path d="M288 613 Q294 604 305 605 Q313 607 315 613 Z" fill="#e6decb" stroke-width="0.75" />
+      <ellipse cx="280" cy="612" rx="4" ry="1.8" fill="#dfd6c5" stroke-width="0.6" />
+
+            <!-- 5. GRAND PIN PARASOL BIEN À GAUCHE DE LA GROTTE (TRAITS FINS RECALIBRÉS) -->
+      <g transform="translate(35, 615) scale(1.85)">
+        <!-- Ombre portée douce au sol -->
+        <ellipse cx="-4" cy="0" rx="16" ry="2.5" fill="#dfd6c5" stroke="none" />
+        <!-- Touffe d'herbes sauvages au pied du tronc -->
+        <path d="M-8 0 Q-12 -6 -16 -7 M-4 0 Q-5 -7 -6 -10 M6 0 Q9 -6 13 -8" fill="none" stroke-width="0.38" opacity="0.75" stroke="#586952" />
+        <!-- Tronc sinueux et branches (affinés) -->
+        <path d="M0 0 Q-2 -14 1 -28 M0 -16 L-9 -23 M1 -19 L10 -25" fill="none" stroke-width="0.55" />
+        <!-- Feuillage souple en parasol (affiné) -->
+        <path d="M-24 -26 Q-26 -37 -12 -39 Q-3 -46 11 -41 Q25 -42 29 -32 Q31 -25 20 -25 Q2 -26 -24 -26 Z" fill="#cad6c3" stroke-width="0.48" />
+        <!-- Courbes intérieures de volume du feuillage -->
+        <path d="M-14 -33 Q-4 -38 6 -33 M4 -35 Q14 -39 21 -33" fill="none" stroke-width="0.35" opacity="0.6" />
+      </g>
+
+
+    </g>
+    <!-- =========================================================
+         PETIT CRABE MALICIEUX & POÉTIQUE AU PREMIER PLAN SUR LE SABLE
+         ========================================================= -->
+    <g transform="translate(590, 708) scale(1.25)" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- 1. Ombre portée douce sur le sable (orientée vers la gauche comme le parasol) -->
+      <ellipse cx="-4" cy="6" rx="22" ry="4" fill="#dfd6c5" stroke="none" />
+      <!-- Petites traces de pas dans le sable derrière lui -->
+      <path d="M-24 4 L-26 5 M-28 2 L-30 3 M22 5 L24 6 M26 3 L28 4" fill="none" stroke-width="0.45" opacity="0.45" />
+
+      <!-- 2. Les 6 pattes articulées posées sur le sable -->
+      <g stroke-width="0.65" fill="none">
+        <!-- Pattes gauches -->
+        <path d="M-12 -1 L-21 -4 L-25 3" />
+        <path d="M-13 1.5 L-23 0.5 L-26 7.5" />
+        <path d="M-11 4 L-19 5 L-21 10.5" />
+        <!-- Pattes droites -->
+        <path d="M12 -1 L21 -4 L25 3" />
+        <path d="M13 1.5 L23 0.5 L26 7.5" />
+        <path d="M11 4 L19 5 L21 10.5" />
+      </g>
+
+      <!-- 3. Pince gauche brandie vers le ciel (animée doucement) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-4 -10 -4; 5 -10 -4; -4 -10 -4" dur="3.2s" repeatCount="indefinite" />
+        <!-- Bras de la pince -->
+        <path d="M-10 -4 Q-16 -9 -17 -15" fill="none" stroke="#d97b5c" stroke-width="2.4" />
+        <path d="M-10 -4 Q-16 -9 -17 -15" fill="none" stroke-width="0.6" />
+        <!-- Pince ouverte en croissant malicieux -->
+        <path d="M-17 -14 C-23 -16 -25 -23 -19 -27 C-19 -22 -17 -20 -16 -20 C-15 -20 -14 -23 -14 -27 C-10 -23 -11 -16 -17 -14 Z" fill="#e28b6d" stroke-width="0.65" />
+        <!-- Reflet clair sur la pince -->
+        <path d="M-20 -22 Q-19 -19 -17 -18" fill="none" stroke="#fbf9f4" stroke-width="0.45" opacity="0.7" />
+      </g>
+
+      <!-- 4. Pince droite brandie vers le ciel (en léger décalage) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="5 10 -4; -4 10 -4; 5 10 -4" dur="3.2s" repeatCount="indefinite" />
+        <!-- Bras de la pince -->
+        <path d="M10 -4 Q16 -9 17 -15" fill="none" stroke="#d97b5c" stroke-width="2.4" />
+        <path d="M10 -4 Q16 -9 17 -15" fill="none" stroke-width="0.6" />
+        <!-- Pince ouverte -->
+        <path d="M17 -14 C23 -16 25 -23 19 -27 C19 -22 17 -20 16 -20 C15 -20 14 -23 14 -27 C10 -23 11 -16 17 -14 Z" fill="#e28b6d" stroke-width="0.65" />
+        <!-- Reflet clair sur la pince -->
+        <path d="M20 -22 Q19 -19 17 -18" fill="none" stroke="#fbf9f4" stroke-width="0.45" opacity="0.7" />
+      </g>
+
+      <!-- 5. Carapace sculptée & texturée (corail doux) -->
+      <g>
+        <!-- Forme principale de la carapace avec pointes latérales -->
+        <path d="M-14 0 L-16 -2 L-13 -4 L-14 -6.5 L-10 -7.5 Q0 -11.5 10 -7.5 L14 -6.5 L13 -4 L16 -2 L14 0 Q12 6.5 0 6.5 Q-12 6.5 -14 0 Z" fill="#d97b5c" stroke-width="0.7" />
+        <!-- Ventre / plastron plus clair en bas -->
+        <path d="M-9 3.5 Q0 5.8 9 3.5 Q6 6.2 0 6.2 Q-6 6.2 -9 3.5 Z" fill="#f0c4b2" stroke="none" />
+        <!-- Motifs naturels en relief sur la carapace -->
+        <path d="M-6 -5.5 Q0 -7 6 -5.5 M-4 -3.2 Q0 -4.2 4 -3.2" fill="none" stroke="#9e472d" stroke-width="0.45" opacity="0.55" />
+        <circle cx="-8.5" cy="-3.5" r="0.55" fill="#f0c4b2" stroke="none" opacity="0.8" />
+        <circle cx="8.5" cy="-3.5" r="0.55" fill="#f0c4b2" stroke="none" opacity="0.8" />
+        <circle cx="-6" cy="-7" r="0.45" fill="#f0c4b2" stroke="none" opacity="0.7" />
+        <circle cx="6" cy="-7" r="0.45" fill="#f0c4b2" stroke="none" opacity="0.7" />
+      </g>
+
+      <!-- 6. Grands yeux espiègles sur pédoncules & sourire malicieux -->
+      <g>
+        <!-- Pédoncules des yeux -->
+        <line x1="-4.5" y1="-8.5" x2="-5.5" y2="-13.5" stroke="#d97b5c" stroke-width="1.6" />
+        <line x1="-4.5" y1="-8.5" x2="-5.5" y2="-13.5" stroke-width="0.55" />
+        <line x1="4.5" y1="-8.5" x2="5.5" y2="-13.5" stroke="#d97b5c" stroke-width="1.6" />
+        <line x1="4.5" y1="-8.5" x2="5.5" y2="-13.5" stroke-width="0.55" />
+
+        <!-- Globes oculaires expressifs -->
+        <circle cx="-5.8" cy="-14.5" r="2.7" fill="#fbf9f4" stroke-width="0.65" />
+        <circle cx="5.8" cy="-14.5" r="2.7" fill="#fbf9f4" stroke-width="0.65" />
+
+        <!-- Pupilles curieuses tournées légèrement vers le haut (l'avion / le spectateur) -->
+        <circle cx="-5.3" cy="-14.8" r="1.25" fill="currentColor" stroke="none" />
+        <circle cx="6.3" cy="-14.8" r="1.25" fill="currentColor" stroke="none" />
+        <!-- Petits éclats de lumière dans les yeux -->
+        <circle cx="-4.8" cy="-15.3" r="0.45" fill="#fbf9f4" stroke="none" />
+        <circle cx="6.8" cy="-15.3" r="0.45" fill="#fbf9f4" stroke="none" />
+
+        <!-- Petits sourcils en V doux ("diabolique mais gentil") -->
+        <path d="M-8.2 -17.5 Q-5.8 -16.6 -3.8 -16.8" fill="none" stroke-width="0.55" />
+        <path d="M8.2 -17.5 Q5.8 -16.6 3.8 -16.8" fill="none" stroke-width="0.55" />
+
+        <!-- Grand sourire espiègle sur la carapace -->
+        <path d="M-4.5 -0.8 Q0 2.6 4.5 -0.8" fill="none" stroke-width="0.65" />
+        <!-- Petites fossettes au bout du sourire -->
+        <path d="M-5.2 -1.3 L-4.1 -0.4 M5.2 -1.3 L4.1 -0.4" fill="none" stroke-width="0.45" opacity="0.7" />
+      </g>
+
+    </g>
+
+       
+       
+       
+       
+         <!-- =========================================================
+         BELLE MOUETTE AU PREMIER PLAN À GAUCHE (COURBES SOUPLES & FLUIDES)
+         ========================================================= -->
+    <g transform="translate(320, 714) scale(2.15)" stroke-linecap="round" stroke-linejoin="round">
+      
+      <!-- 1. Ombre portée douce sur le sable (orientée à gauche) -->
+      <ellipse cx="-6" cy="1.2" rx="18" ry="2.8" fill="#dfd6c5" stroke="none" />
+      <!-- Petites empreintes de pattes palmées dans le sable -->
+      <path d="M-21 0.8 L-24 0 M-21 0.8 L-24 1.6 M-14 2 L-17 1.2 M-14 2 L-17 2.8" fill="none" stroke-width="0.32" opacity="0.45" />
+
+      <!-- 2. Pattes fines orange corail posées sur le sable -->
+      <g stroke="#e07a5f" stroke-width="0.75" fill="none">
+        <!-- Patte arrière -->
+        <path d="M-2.5 -9.5 L-3.5 -0.8 L-6.2 0.4 M-3.5 -0.8 L-0.8 0.4" />
+        <!-- Patte avant -->
+        <path d="M2 -9.5 L2.8 0.4 L0.2 1.5 M2.8 0.4 L5.8 1.5" />
+      </g>
+
+      <!-- 3. Silhouette complète galbée d'un seul tenant (pivot fluide sur les hanches 0, -10) -->
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          calcMode="spline"
+          keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+          values="0 0 -10; -6 0 -10; -6 0 -10; 34 0 -10; 24 0 -10; 35 0 -10; 0 0 -10; 0 0 -10"
+          keyTimes="0; 0.18; 0.42; 0.52; 0.58; 0.64; 0.76; 1"
+          dur="14s"
+          repeatCount="indefinite" />
+
+        <!-- Queue élégante blanc crème avec liseré gris ardoise -->
+        <path d="M-11 -13.5 L-23 -16.5 L-20.5 -11.5 L-11 -10.5 Z" fill="#fbf9f4" stroke-width="0.42" />
+        <path d="M-18.5 -15.4 L-23 -16.5 L-20.5 -11.5 L-17.5 -12.3 Z" fill="#7c8d9e" stroke="none" />
+
+        <!-- Corps, poitrine bombée, cou et tête dessinés d'un seul galbe continu (sans cassure) -->
+        <path d="M-12.5 -12.5 C-11 -6.5 -2 -6.5 6.5 -8.5 C12.5 -10 13.5 -15 11.5 -19.5 C10 -22.5 11.8 -25 11.8 -27.5 C11.8 -30.5 9.2 -32.2 6.5 -31.8 C3.8 -31.4 2.8 -29.2 3.2 -26.8 C3.5 -24.5 1.8 -21.5 -2.5 -19.5 C-7.5 -17.5 -11.5 -16 -12.5 -12.5 Z" fill="#fbf9f4" stroke-width="0.45" />
+
+        <!-- Capuchon doux gris-bleu perle sur le sommet de la tête (mouette rieuse) -->
+        <path d="M3.4 -28.2 C3.6 -30.6 5.6 -32.1 8.2 -31.8 C10.4 -31.5 11.7 -29.8 11.7 -27.8 C9.2 -28.4 6.2 -28.5 3.4 -28.2 Z" fill="#9fb0c0" stroke="none" opacity="0.65" />
+
+        <!-- Aile pliée aux courbes douces et plumage en dégradé gris-bleu perle -->
+        <g>
+          <!-- Léger gonflement/frémissement doux de l'aile quand elle crie -->
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            calcMode="spline"
+            keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+            values="0 -4 -16; -4 -4 -16; 0 -4 -16; 0 -4 -16"
+            keyTimes="0; 0.26; 0.38; 1"
+            dur="14s"
+            repeatCount="indefinite" />
+          <path d="M-9.5 -16.2 C-3 -19.5 4.5 -18.5 8 -14.2 C3 -10.5 -8 -11 -16.5 -12.8 C-14.5 -14.8 -12 -15.5 -9.5 -16.2 Z" fill="#b8c6d4" stroke-width="0.42" />
+          <!-- Rémiges sombres et pointe blanche à l'arrière de l'aile -->
+          <path d="M-11.5 -13.8 L-16.5 -12.8 L-13.5 -11.8 L-9 -12.6 Z" fill="#2d3846" stroke="none" />
+          <path d="M-7 -15.8 Q-1 -16.8 4.5 -14.5" fill="none" stroke="#fbf9f4" stroke-width="0.38" opacity="0.85" />
+        </g>
+
+        <!-- Œil expressif doux avec éclat de lumière & petite joue rosée -->
+        <circle cx="8.6" cy="-28.6" r="0.6" fill="#1d2433" stroke="none" />
+        <circle cx="8.8" cy="-28.8" r="0.2" fill="#fbf9f4" stroke="none" />
+        <circle cx="7.4" cy="-27.4" r="0.75" fill="#e89c80" stroke="none" opacity="0.35" />
+
+        <!-- Bec fin orange corail légèrement recourbé au bout -->
+        <g>
+          <!-- Mandibule supérieure -->
+          <path d="M11.6 -28.4 Q15.5 -28.2 18.2 -27.1 Q15 -26.9 11.6 -27.1 Z" fill="#e07a5f" stroke-width="0.36" />
+          <!-- Mandibule inférieure qui s'ouvre doucement entre 22% et 36% -->
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              calcMode="spline"
+              keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+              values="0 11.6 -27.1; 0 11.6 -27.1; 14 11.6 -27.1; 4 11.6 -27.1; 13 11.6 -27.1; 0 11.6 -27.1; 0 11.6 -27.1"
+              keyTimes="0; 0.21; 0.25; 0.29; 0.33; 0.38; 1"
+              dur="14s"
+              repeatCount="indefinite" />
+            <path d="M11.6 -27.2 L17.4 -26.8 L11.4 -26.3 Z" fill="#c9654b" stroke-width="0.36" />
+          </g>
+        </g>
+      </g>
+
+      <!-- 4. Petits grains de sable soulevés quand elle picore (vers 52% et 64%) -->
+      <g opacity="0" fill="#cbbda6" stroke="none">
+        <animate attributeName="opacity" values="0; 0; 0.85; 0; 0.85; 0; 0" keyTimes="0; 0.50; 0.53; 0.58; 0.65; 0.69; 1" dur="14s" repeatCount="indefinite" />
+        <circle cx="21" cy="-0.8" r="0.45" />
+        <circle cx="23.5" cy="-2.2" r="0.38" />
+        <circle cx="19.5" cy="-2.6" r="0.4" />
+      </g>
+
+    </g>
+
+
+          
+
+       
+
+             <!-- =========================================================
+         PETIT PAPILLON LÉGER DANS UN GRAND PAYSAGE (100% SVG NATIF)
+         ========================================================= -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- 1. Déplacement très lent et paisible à travers tout le grand décor (cycle 58s) -->
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        values="1240,630; 1020,420; 760,340; 480,410; 260,520; 390,620; 680,550; 940,370; 1180,480; 980,650; 1240,630"
+        dur="58s"
+        repeatCount="indefinite" />
+
+      <!-- 2. Échelle petite et réaliste avec légère perspective (cycle 29s) -->
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="scale"
+          values="0.42; 0.72; 0.48; 0.65; 0.38; 0.58; 0.42"
+          dur="29s"
+          repeatCount="indefinite" />
+
+        <!-- Légère inclinaison naturelle du vol -->
+        <g transform="rotate(-15)">
+          <!-- Corps fin & antennes -->
+          <path d="M0 -5 L0 6" stroke="#1d2433" stroke-width="1.2" />
+          <circle cx="0" cy="-5.8" r="1" fill="#1d2433" stroke="none" />
+          <path d="M-0.4 -6.4 Q-2.8 -10.5 -4.5 -10 M0.4 -6.4 Q2.8 -10.5 4.5 -10" fill="none" stroke="#1d2433" stroke-width="0.55" />
+
+          <!-- Aile Gauche (battement vif et léger : 0.42s) -->
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.32 1.03; 1 1" dur="0.42s" repeatCount="indefinite" />
+            <path d="M-0.6 -2.5 C-6 -12 -18 -13 -16 -3 C-15 1 -6 1.5 -0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M-0.6 0.2 C-7 0.5 -14 4 -11 10 C-8 13 -2 8 -0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M-3 -3.5 C-7 -8 -13 -8.5 -12 -3.5 C-11 -1 -5 -0.8 -3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
+            <circle cx="-12.5" cy="-5.5" r="1.2" fill="#5aa9c4" stroke="none" />
+            <circle cx="-8.5" cy="7.5" r="1.3" fill="#5aa9c4" stroke="none" />
+            <circle cx="-13.5" cy="-2.2" r="0.65" fill="#fbf9f4" stroke="none" />
+          </g>
+
+          <!-- Aile Droite (battement vif synchronisé : 0.42s) -->
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1 1; 0.32 1.03; 1 1" dur="0.42s" repeatCount="indefinite" />
+            <path d="M0.6 -2.5 C6 -12 18 -13 16 -3 C15 1 6 1.5 0.6 0.2 Z" fill="#f29f58" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M0.6 0.2 C7 0.5 14 4 11 10 C8 13 2 8 0.6 4.5 Z" fill="#e87a64" stroke="#1d2433" stroke-width="0.65" />
+            <path d="M3 -3.5 C7 -8 13 -8.5 12 -3.5 C11 -1 5 -0.8 3 -3.5 Z" fill="#ffd180" stroke="none" opacity="0.85" />
+            <circle cx="12.5" cy="-5.5" r="1.2" fill="#5aa9c4" stroke="none" />
+            <circle cx="8.5" cy="7.5" r="1.3" fill="#5aa9c4" stroke="none" />
+            <circle cx="13.5" cy="-2.2" r="0.65" fill="#fbf9f4" stroke="none" />
+          </g>
+        </g>
+      </g>
+    </g>
+
+
+
+          
+
+      
+</svg>
+
+<div class="ciel">
+  <div class="vol">
 <div class="ciel">
   <div class="vol">
 <svg id="scene" viewBox="0 0 800 180" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Avion tirant une banderole">
@@ -40,43 +1015,171 @@ const DUREE_TRAVERSEE = 14;
   <g>
     <animateTransform attributeName="transform" type="rotate" dur="3s" repeatCount="indefinite" values="-1.500 630 90;-1.477 630 90;-1.410 630 90;-1.299 630 90;-1.149 630 90;-0.964 630 90;-0.750 630 90;-0.513 630 90;-0.260 630 90;-0.000 630 90;0.260 630 90;0.513 630 90;0.750 630 90;0.964 630 90;1.149 630 90;1.299 630 90;1.410 630 90;1.477 630 90;1.500 630 90;1.477 630 90;1.410 630 90;1.299 630 90;1.149 630 90;0.964 630 90;0.750 630 90;0.513 630 90;0.260 630 90;0.000 630 90;-0.260 630 90;-0.513 630 90;-0.750 630 90;-0.964 630 90;-1.149 630 90;-1.299 630 90;-1.410 630 90;-1.477 630 90;-1.500 630 90"/>
 
+    <!-- Ailes : biplan en perspective, ailerons, nervures, longerons -->
+    <g stroke-width="1.4"><path d="M668 107.4 L661 115.4 L718 115.4 Q721 115.4 723 113.1 L728 107.4"/><path d="M669 59 L732 59 Q735 59 737 56.7 L747 45.3 Q749 43 746 43 L683 43 Z"/></g>
+    <g stroke-width="0.8"><path d="M664.6 112.7 L721.6 112.7M666.9 110 L723.9 110M713.6 107.4 L706.6 115.4M665.1 110.8 L678.3 110.8 L674.2 115.4"/><path d="M672.3 56.8 L735 56.8M675.9 52.6 L738.6 52.6M678.7 49.4 L741.4 49.4M682.4 45.2 L745.1 45.2M719.2 59 L733.2 43M672.9 54.6 L687.4 54.6 L683.5 59M679.2 47.4 L693.7 47.4 L697.5 43"/></g>
+    <!-- Mâts, haubans -->
+    <g stroke-width="1.1"><path d="M725.8 59 L712.6 115.4 M688.8 59 L679 115.4"/><path d="M728 74.7 L726.2 51 M692 73.6 L697.8 51"/></g>
+    <g stroke-width="0.8"><path d="M688.8 59 L712.6 115.4"/></g>
+
     <!-- Silhouette principale (1.4) -->
     <g stroke-width="1.4">
       <path d="M722 74 L668 73.2 M596 71.5 L490 85 L487.5 88 L490 91 L552 98.5 C580 103 610 108 650 108 L722 106 Q748 106 748 90 Q748 74 722 74"/>
-      <path d="M668 73.2 C664 79 656 79.5 648 79.5 L614 79.5 C606 79.5 600 77 596 71.5"/>
-      <path d="M664 54 C668 49 716 47 730 51 C736 53 732 57 724 57 C708 57 680 57 664 54 Z"/>
+     <path d="M668 73.2 C664 79 656 79.5 648 79.5 L614 79.5 C606 79.5 600 77 596 71.5"/>
       <path d="M536 79.1 C524 70 510 60 498 56 L486 54.5 C485 62 486 74 488.3 85.2"/>
       <circle cx="703" cy="135" r="12"/>
     </g>
 
-    <!-- Structure, haubans, train (1.1) -->
+    <!-- Structure, train (1.1) -->
     <g stroke-width="1.1">
-      <path d="M722 75.2 L718.5 57 M684 73.4 L677 56.7"/>
       <path d="M690 107 L701.5 133.5 M716 106 L704.5 133.5 M698 135 L708 135"/>
       <path d="M668 73.2 L662 62.5 L654.5 62.8 L656.5 79.3"/>
       <path d="M748 83.5 C757 84 759 87.5 759 90 C759 92.5 757 96 748 96.5"/>
       <path d="M504 92.8 L498 102"/>
-      <circle cx="484.6" cy="89.2" r="1.8"/>
-      <!-- Pilote -->
-      <circle cx="632" cy="63" r="6"/>
-      <path d="M626.2 61 C627 55.8 637 55.8 638 61 M626 61 L625.6 66.5"/>
-      <circle cx="637.3" cy="62.3" r="2.1"/>
-      <path d="M626.2 61.7 L635.2 61.9"/>
-      <path d="M628 68.6 C627 72 623 75 621 79.5 M636 68.4 C637.5 72 641 75 643 79.5"/>
-      <path d="M640 72 C644 74 646 76 648 78"/>
-      <!-- Écharpe -->
-      <path d="M627 67.6 L622.9 68.4 L618.7 69.3 L614.6 69.6 L610.4 68.9 L606.3 67.4 L602.1 65.9 L598 65.6 L593.9 67.1 L589.7 69.9 L585.6 72.9 L581.4 74.4 L577.3 73.5 L573.1 70.4 L569 66.5 L569 68.4 L573.1 72.4 L577.3 75.7 L581.4 76.7 L585.6 75.3 L589.7 72.5 L593.9 69.8 L598 68.5 L602.1 68.9 L606.3 70.5 L610.4 72.1 L614.6 73 L618.7 72.9 L622.9 72.1 L627 71.4 Z"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M627 67.6 L622.9 68.4 L618.7 69.3 L614.6 69.6 L610.4 68.9 L606.3 67.4 L602.1 65.9 L598 65.6 L593.9 67.1 L589.7 69.9 L585.6 72.9 L581.4 74.4 L577.3 73.5 L573.1 70.4 L569 66.5 L569 68.4 L573.1 72.4 L577.3 75.7 L581.4 76.7 L585.6 75.3 L589.7 72.5 L593.9 69.8 L598 68.5 L602.1 68.9 L606.3 70.5 L610.4 72.1 L614.6 73 L618.7 72.9 L622.9 72.1 L627 71.4 Z;M627 67.4 L622.9 68.1 L618.7 69.2 L614.6 69.9 L610.4 69.6 L606.3 68.2 L602.1 66.5 L598 65.5 L593.9 66.1 L589.7 68.5 L585.6 71.7 L581.4 74.2 L577.3 74.6 L573.1 72.3 L569 68.4 L569 70.3 L573.1 74.3 L577.3 76.7 L581.4 76.5 L585.6 74.2 L589.7 71.1 L593.9 68.8 L598 68.3 L602.1 69.5 L606.3 71.3 L610.4 72.8 L614.6 73.2 L618.7 72.7 L622.9 71.8 L627 71.2 Z;M627 67.2 L622.9 67.8 L618.7 68.9 L614.6 69.9 L610.4 70.1 L606.3 69.1 L602.1 67.3 L598 65.7 L593.9 65.5 L589.7 67.1 L585.6 70.2 L581.4 73.4 L577.3 75 L573.1 73.9 L569 70.5 L569 72.4 L573.1 76 L577.3 77.2 L581.4 75.7 L585.6 72.7 L589.7 69.7 L593.9 68.2 L598 68.6 L602.1 70.3 L606.3 72.2 L610.4 73.3 L614.6 73.3 L618.7 72.4 L622.9 71.5 L627 71 Z;M627 67.1 L622.9 67.5 L618.7 68.5 L614.6 69.7 L610.4 70.4 L606.3 69.9 L602.1 68.3 L598 66.3 L593.9 65.3 L589.7 66 L585.6 68.7 L581.4 72.2 L577.3 74.8 L573.1 75.1 L569 72.5 L569 74.4 L573.1 77.1 L577.3 77 L581.4 74.5 L585.6 71.1 L589.7 68.6 L593.9 68 L598 69.2 L602.1 71.3 L606.3 73 L610.4 73.7 L614.6 73.1 L618.7 72 L622.9 71.1 L627 70.9 Z;M627 67 L622.9 67.2 L618.7 68 L614.6 69.3 L610.4 70.5 L606.3 70.6 L602.1 69.3 L598 67.3 L593.9 65.5 L589.7 65.3 L585.6 67.2 L581.4 70.6 L577.3 74 L573.1 75.6 L569 74.3 L569 76.2 L573.1 77.6 L577.3 76.2 L581.4 72.9 L585.6 69.6 L589.7 67.9 L593.9 68.2 L598 70.1 L602.1 72.3 L606.3 73.7 L610.4 73.7 L614.6 72.7 L618.7 71.5 L622.9 70.8 L627 70.8 Z;M627 67 L622.9 66.9 L618.7 67.5 L614.6 68.8 L610.4 70.3 L606.3 70.9 L602.1 70.3 L598 68.4 L593.9 66.2 L589.7 65 L585.6 66 L581.4 68.9 L577.3 72.6 L573.1 75.4 L569 75.5 L569 77.4 L573.1 77.4 L577.3 74.8 L581.4 71.2 L585.6 68.4 L589.7 67.6 L593.9 68.9 L598 71.2 L602.1 73.3 L606.3 74.1 L610.4 73.5 L614.6 72.2 L618.7 71.1 L622.9 70.6 L627 70.8 Z;M627 67.1 L622.9 66.8 L618.7 67.1 L614.6 68.2 L610.4 69.8 L606.3 71 L602.1 71 L598 69.5 L593.9 67.2 L589.7 65.3 L585.6 65.1 L581.4 67.3 L577.3 71 L573.1 74.5 L569 76.1 L569 78 L573.1 76.6 L577.3 73.1 L581.4 69.6 L585.6 67.6 L589.7 67.9 L593.9 69.9 L598 72.4 L602.1 74 L606.3 74.2 L610.4 73.1 L614.6 71.6 L618.7 70.6 L622.9 70.5 L627 70.9 Z;M627 67.2 L622.9 66.8 L618.7 66.8 L614.6 67.6 L610.4 69.2 L606.3 70.8 L602.1 71.5 L598 70.6 L593.9 68.4 L589.7 66 L585.6 64.8 L581.4 65.9 L577.3 69.1 L573.1 73.1 L569 76 L569 77.9 L573.1 75.2 L577.3 71.3 L581.4 68.2 L585.6 67.3 L589.7 68.6 L593.9 71.1 L598 73.5 L602.1 74.5 L606.3 73.9 L610.4 72.5 L614.6 71 L618.7 70.3 L622.9 70.5 L627 71 Z;M627 67.4 L622.9 66.9 L618.7 66.6 L614.6 67.1 L610.4 68.5 L606.3 70.3 L602.1 71.6 L598 71.5 L593.9 69.7 L589.7 67.1 L585.6 65.1 L581.4 65 L577.3 67.3 L573.1 71.3 L569 75.1 L569 77 L573.1 73.4 L577.3 69.5 L581.4 67.3 L585.6 67.5 L589.7 69.7 L593.9 72.4 L598 74.3 L602.1 74.6 L606.3 73.4 L610.4 71.7 L614.6 70.5 L618.7 70.1 L622.9 70.6 L627 71.2 Z;M627 67.6 L622.9 67.1 L618.7 66.6 L614.6 66.6 L610.4 67.7 L606.3 69.6 L602.1 71.4 L598 72 L593.9 70.9 L589.7 68.4 L585.6 65.8 L581.4 64.6 L577.3 65.9 L573.1 69.4 L569 73.6 L569 75.5 L573.1 71.4 L577.3 68 L581.4 66.9 L585.6 68.3 L589.7 71 L593.9 73.6 L598 74.9 L602.1 74.4 L606.3 72.7 L610.4 71 L614.6 70 L618.7 70.1 L622.9 70.8 L627 71.4 Z;M627 67.8 L622.9 67.4 L618.7 66.7 L614.6 66.4 L610.4 67 L606.3 68.7 L602.1 70.8 L598 72.2 L593.9 71.9 L589.7 69.9 L585.6 67 L581.4 64.8 L577.3 64.8 L573.1 67.5 L569 71.7 L569 73.6 L573.1 69.5 L577.3 67 L581.4 67.1 L585.6 69.4 L589.7 72.5 L593.9 74.6 L598 75 L602.1 73.8 L606.3 71.9 L610.4 70.3 L614.6 69.8 L618.7 70.3 L622.9 71.1 L627 71.6 Z;M627 68 L622.9 67.8 L618.7 67 L614.6 66.4 L610.4 66.5 L606.3 67.8 L602.1 70 L598 71.9 L593.9 72.5 L589.7 71.2 L585.6 68.5 L581.4 65.6 L577.3 64.4 L573.1 65.8 L569 69.6 L569 71.5 L573.1 67.9 L577.3 66.6 L581.4 67.9 L585.6 70.9 L589.7 73.8 L593.9 75.3 L598 74.8 L602.1 73 L606.3 71 L610.4 69.8 L614.6 69.8 L618.7 70.5 L622.9 71.4 L627 71.8 Z;M627 68.1 L622.9 68.1 L618.7 67.4 L614.6 66.5 L610.4 66.2 L606.3 67 L602.1 69 L598 71.3 L593.9 72.7 L589.7 72.3 L585.6 70 L581.4 66.9 L577.3 64.6 L573.1 64.7 L569 67.6 L569 69.5 L573.1 66.7 L577.3 66.8 L581.4 69.2 L585.6 72.5 L589.7 74.9 L593.9 75.5 L598 74.2 L602.1 72 L606.3 70.2 L610.4 69.5 L614.6 69.9 L618.7 71 L622.9 71.8 L627 71.9 Z;M627 68.2 L622.9 68.4 L618.7 67.9 L614.6 66.9 L610.4 66.1 L606.3 66.4 L602.1 68 L598 70.4 L593.9 72.5 L589.7 73.1 L585.6 71.5 L581.4 68.5 L577.3 65.4 L573.1 64.2 L569 65.8 L569 67.7 L573.1 66.2 L577.3 67.6 L581.4 70.8 L585.6 74 L589.7 75.6 L593.9 75.2 L598 73.2 L602.1 71 L606.3 69.5 L610.4 69.4 L614.6 70.3 L618.7 71.4 L622.9 72.1 L627 72 Z;M627 68.2 L622.9 68.6 L618.7 68.4 L614.6 67.4 L610.4 66.3 L606.3 66 L602.1 67 L598 69.3 L593.9 71.8 L589.7 73.3 L585.6 72.7 L581.4 70.2 L577.3 66.8 L573.1 64.4 L569 64.6 L569 66.5 L573.1 66.4 L577.3 68.9 L581.4 72.5 L585.6 75.2 L589.7 75.9 L593.9 74.5 L598 72.1 L602.1 70 L606.3 69.1 L610.4 69.6 L614.6 70.8 L618.7 71.9 L622.9 72.3 L627 72 Z;M627 68.1 L622.9 68.7 L618.7 68.8 L614.6 68 L610.4 66.8 L606.3 65.9 L602.1 66.3 L598 68.1 L593.9 70.8 L589.7 73.1 L585.6 73.6 L581.4 71.8 L577.3 68.4 L573.1 65.2 L569 64 L569 65.9 L573.1 67.2 L577.3 70.6 L581.4 74.1 L585.6 76 L589.7 75.6 L593.9 73.5 L598 71 L602.1 69.3 L606.3 69 L610.4 70 L614.6 71.4 L618.7 72.3 L622.9 72.4 L627 71.9 Z;M627 68 L622.9 68.8 L618.7 69.1 L614.6 68.6 L610.4 67.4 L606.3 66.1 L602.1 65.8 L598 67 L593.9 69.6 L589.7 72.4 L585.6 73.9 L581.4 73.1 L577.3 70.3 L573.1 66.6 L569 64.1 L569 66 L573.1 68.6 L577.3 72.5 L581.4 75.5 L585.6 76.3 L589.7 74.9 L593.9 72.3 L598 69.9 L602.1 68.8 L606.3 69.3 L610.4 70.7 L614.6 72 L618.7 72.7 L622.9 72.4 L627 71.8 Z;M627 67.8 L622.9 68.6 L618.7 69.3 L614.6 69.2 L610.4 68.1 L606.3 66.6 L602.1 65.7 L598 66.2 L593.9 68.3 L589.7 71.3 L585.6 73.6 L581.4 74.1 L577.3 72.1 L573.1 68.4 L569 65 L569 66.9 L573.1 70.4 L577.3 74.2 L581.4 76.4 L585.6 76.1 L589.7 73.8 L593.9 71 L598 69 L602.1 68.7 L606.3 69.8 L610.4 71.4 L614.6 72.6 L618.7 72.8 L622.9 72.3 L627 71.6 Z;M627 67.6 L622.9 68.4 L618.7 69.3 L614.6 69.6 L610.4 68.9 L606.3 67.4 L602.1 65.9 L598 65.6 L593.9 67.1 L589.7 69.9 L585.6 72.9 L581.4 74.4 L577.3 73.5 L573.1 70.4 L569 66.5 L569 68.4 L573.1 72.4 L577.3 75.7 L581.4 76.7 L585.6 75.3 L589.7 72.5 L593.9 69.8 L598 68.5 L602.1 68.9 L606.3 70.5 L610.4 72.1 L614.6 73 L618.7 72.9 L622.9 72.1 L627 71.4 Z;M627 67.4 L622.9 68.1 L618.7 69.2 L614.6 69.9 L610.4 69.6 L606.3 68.2 L602.1 66.5 L598 65.5 L593.9 66.1 L589.7 68.5 L585.6 71.7 L581.4 74.2 L577.3 74.6 L573.1 72.3 L569 68.4 L569 70.3 L573.1 74.3 L577.3 76.7 L581.4 76.5 L585.6 74.2 L589.7 71.1 L593.9 68.8 L598 68.3 L602.1 69.5 L606.3 71.3 L610.4 72.8 L614.6 73.2 L618.7 72.7 L622.9 71.8 L627 71.2 Z;M627 67.2 L622.9 67.8 L618.7 68.9 L614.6 69.9 L610.4 70.1 L606.3 69.1 L602.1 67.3 L598 65.7 L593.9 65.5 L589.7 67.1 L585.6 70.2 L581.4 73.4 L577.3 75 L573.1 73.9 L569 70.5 L569 72.4 L573.1 76 L577.3 77.2 L581.4 75.7 L585.6 72.7 L589.7 69.7 L593.9 68.2 L598 68.6 L602.1 70.3 L606.3 72.2 L610.4 73.3 L614.6 73.3 L618.7 72.4 L622.9 71.5 L627 71 Z;M627 67.1 L622.9 67.5 L618.7 68.5 L614.6 69.7 L610.4 70.4 L606.3 69.9 L602.1 68.3 L598 66.3 L593.9 65.3 L589.7 66 L585.6 68.7 L581.4 72.2 L577.3 74.8 L573.1 75.1 L569 72.5 L569 74.4 L573.1 77.1 L577.3 77 L581.4 74.5 L585.6 71.1 L589.7 68.6 L593.9 68 L598 69.2 L602.1 71.3 L606.3 73 L610.4 73.7 L614.6 73.1 L618.7 72 L622.9 71.1 L627 70.9 Z;M627 67 L622.9 67.2 L618.7 68 L614.6 69.3 L610.4 70.5 L606.3 70.6 L602.1 69.3 L598 67.3 L593.9 65.5 L589.7 65.3 L585.6 67.2 L581.4 70.6 L577.3 74 L573.1 75.6 L569 74.3 L569 76.2 L573.1 77.6 L577.3 76.2 L581.4 72.9 L585.6 69.6 L589.7 67.9 L593.9 68.2 L598 70.1 L602.1 72.3 L606.3 73.7 L610.4 73.7 L614.6 72.7 L618.7 71.5 L622.9 70.8 L627 70.8 Z;M627 67 L622.9 66.9 L618.7 67.5 L614.6 68.8 L610.4 70.3 L606.3 70.9 L602.1 70.3 L598 68.4 L593.9 66.2 L589.7 65 L585.6 66 L581.4 68.9 L577.3 72.6 L573.1 75.4 L569 75.5 L569 77.4 L573.1 77.4 L577.3 74.8 L581.4 71.2 L585.6 68.4 L589.7 67.6 L593.9 68.9 L598 71.2 L602.1 73.3 L606.3 74.1 L610.4 73.5 L614.6 72.2 L618.7 71.1 L622.9 70.6 L627 70.8 Z;M627 67.1 L622.9 66.8 L618.7 67.1 L614.6 68.2 L610.4 69.8 L606.3 71 L602.1 71 L598 69.5 L593.9 67.2 L589.7 65.3 L585.6 65.1 L581.4 67.3 L577.3 71 L573.1 74.5 L569 76.1 L569 78 L573.1 76.6 L577.3 73.1 L581.4 69.6 L585.6 67.6 L589.7 67.9 L593.9 69.9 L598 72.4 L602.1 74 L606.3 74.2 L610.4 73.1 L614.6 71.6 L618.7 70.6 L622.9 70.5 L627 70.9 Z;M627 67.2 L622.9 66.8 L618.7 66.8 L614.6 67.6 L610.4 69.2 L606.3 70.8 L602.1 71.5 L598 70.6 L593.9 68.4 L589.7 66 L585.6 64.8 L581.4 65.9 L577.3 69.1 L573.1 73.1 L569 76 L569 77.9 L573.1 75.2 L577.3 71.3 L581.4 68.2 L585.6 67.3 L589.7 68.6 L593.9 71.1 L598 73.5 L602.1 74.5 L606.3 73.9 L610.4 72.5 L614.6 71 L618.7 70.3 L622.9 70.5 L627 71 Z;M627 67.4 L622.9 66.9 L618.7 66.6 L614.6 67.1 L610.4 68.5 L606.3 70.3 L602.1 71.6 L598 71.5 L593.9 69.7 L589.7 67.1 L585.6 65.1 L581.4 65 L577.3 67.3 L573.1 71.3 L569 75.1 L569 77 L573.1 73.4 L577.3 69.5 L581.4 67.3 L585.6 67.5 L589.7 69.7 L593.9 72.4 L598 74.3 L602.1 74.6 L606.3 73.4 L610.4 71.7 L614.6 70.5 L618.7 70.1 L622.9 70.6 L627 71.2 Z;M627 67.6 L622.9 67.1 L618.7 66.6 L614.6 66.6 L610.4 67.7 L606.3 69.6 L602.1 71.4 L598 72 L593.9 70.9 L589.7 68.4 L585.6 65.8 L581.4 64.6 L577.3 65.9 L573.1 69.4 L569 73.6 L569 75.5 L573.1 71.4 L577.3 68 L581.4 66.9 L585.6 68.3 L589.7 71 L593.9 73.6 L598 74.9 L602.1 74.4 L606.3 72.7 L610.4 71 L614.6 70 L618.7 70.1 L622.9 70.8 L627 71.4 Z;M627 67.8 L622.9 67.4 L618.7 66.7 L614.6 66.4 L610.4 67 L606.3 68.7 L602.1 70.8 L598 72.2 L593.9 71.9 L589.7 69.9 L585.6 67 L581.4 64.8 L577.3 64.8 L573.1 67.5 L569 71.7 L569 73.6 L573.1 69.5 L577.3 67 L581.4 67.1 L585.6 69.4 L589.7 72.5 L593.9 74.6 L598 75 L602.1 73.8 L606.3 71.9 L610.4 70.3 L614.6 69.8 L618.7 70.3 L622.9 71.1 L627 71.6 Z;M627 68 L622.9 67.8 L618.7 67 L614.6 66.4 L610.4 66.5 L606.3 67.8 L602.1 70 L598 71.9 L593.9 72.5 L589.7 71.2 L585.6 68.5 L581.4 65.6 L577.3 64.4 L573.1 65.8 L569 69.6 L569 71.5 L573.1 67.9 L577.3 66.6 L581.4 67.9 L585.6 70.9 L589.7 73.8 L593.9 75.3 L598 74.8 L602.1 73 L606.3 71 L610.4 69.8 L614.6 69.8 L618.7 70.5 L622.9 71.4 L627 71.8 Z;M627 68.1 L622.9 68.1 L618.7 67.4 L614.6 66.5 L610.4 66.2 L606.3 67 L602.1 69 L598 71.3 L593.9 72.7 L589.7 72.3 L585.6 70 L581.4 66.9 L577.3 64.6 L573.1 64.7 L569 67.6 L569 69.5 L573.1 66.7 L577.3 66.8 L581.4 69.2 L585.6 72.5 L589.7 74.9 L593.9 75.5 L598 74.2 L602.1 72 L606.3 70.2 L610.4 69.5 L614.6 69.9 L618.7 71 L622.9 71.8 L627 71.9 Z;M627 68.2 L622.9 68.4 L618.7 67.9 L614.6 66.9 L610.4 66.1 L606.3 66.4 L602.1 68 L598 70.4 L593.9 72.5 L589.7 73.1 L585.6 71.5 L581.4 68.5 L577.3 65.4 L573.1 64.2 L569 65.8 L569 67.7 L573.1 66.2 L577.3 67.6 L581.4 70.8 L585.6 74 L589.7 75.6 L593.9 75.2 L598 73.2 L602.1 71 L606.3 69.5 L610.4 69.4 L614.6 70.3 L618.7 71.4 L622.9 72.1 L627 72 Z;M627 68.2 L622.9 68.6 L618.7 68.4 L614.6 67.4 L610.4 66.3 L606.3 66 L602.1 67 L598 69.3 L593.9 71.8 L589.7 73.3 L585.6 72.7 L581.4 70.2 L577.3 66.8 L573.1 64.4 L569 64.6 L569 66.5 L573.1 66.4 L577.3 68.9 L581.4 72.5 L585.6 75.2 L589.7 75.9 L593.9 74.5 L598 72.1 L602.1 70 L606.3 69.1 L610.4 69.6 L614.6 70.8 L618.7 71.9 L622.9 72.3 L627 72 Z;M627 68.1 L622.9 68.7 L618.7 68.8 L614.6 68 L610.4 66.8 L606.3 65.9 L602.1 66.3 L598 68.1 L593.9 70.8 L589.7 73.1 L585.6 73.6 L581.4 71.8 L577.3 68.4 L573.1 65.2 L569 64 L569 65.9 L573.1 67.2 L577.3 70.6 L581.4 74.1 L585.6 76 L589.7 75.6 L593.9 73.5 L598 71 L602.1 69.3 L606.3 69 L610.4 70 L614.6 71.4 L618.7 72.3 L622.9 72.4 L627 71.9 Z;M627 68 L622.9 68.8 L618.7 69.1 L614.6 68.6 L610.4 67.4 L606.3 66.1 L602.1 65.8 L598 67 L593.9 69.6 L589.7 72.4 L585.6 73.9 L581.4 73.1 L577.3 70.3 L573.1 66.6 L569 64.1 L569 66 L573.1 68.6 L577.3 72.5 L581.4 75.5 L585.6 76.3 L589.7 74.9 L593.9 72.3 L598 69.9 L602.1 68.8 L606.3 69.3 L610.4 70.7 L614.6 72 L618.7 72.7 L622.9 72.4 L627 71.8 Z;M627 67.8 L622.9 68.6 L618.7 69.3 L614.6 69.2 L610.4 68.1 L606.3 66.6 L602.1 65.7 L598 66.2 L593.9 68.3 L589.7 71.3 L585.6 73.6 L581.4 74.1 L577.3 72.1 L573.1 68.4 L569 65 L569 66.9 L573.1 70.4 L577.3 74.2 L581.4 76.4 L585.6 76.1 L589.7 73.8 L593.9 71 L598 69 L602.1 68.7 L606.3 69.8 L610.4 71.4 L614.6 72.6 L618.7 72.8 L622.9 72.3 L627 71.6 Z;M627 67.6 L622.9 68.4 L618.7 69.3 L614.6 69.6 L610.4 68.9 L606.3 67.4 L602.1 65.9 L598 65.6 L593.9 67.1 L589.7 69.9 L585.6 72.9 L581.4 74.4 L577.3 73.5 L573.1 70.4 L569 66.5 L569 68.4 L573.1 72.4 L577.3 75.7 L581.4 76.7 L585.6 75.3 L589.7 72.5 L593.9 69.8 L598 68.5 L602.1 68.9 L606.3 70.5 L610.4 72.1 L614.6 73 L618.7 72.9 L622.9 72.1 L627 71.4 Z"/></path>
+ <circle cx="484.6" cy="89.2" r="1.8"/>
+     
     </g>
 
+    <!-- Aviateur -->
+    <g transform="translate(0 -3)">
+
+               <!-- buste, col blouson aviateur, bras naturel et gant -->
+      <g stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Col en peau lainée du blouson d'aviateur -->
+        <path fill="#efe6d5" stroke-width="0.95" d="M625.6 70.6 C624.2 71.8 624.8 74.6 627.8 75.2 C630.2 75.6 632.8 74.8 634.8 73.6 L633.2 71.2 C630.6 71.6 627.8 71.4 625.6 70.6 Z"/>
+        <path fill="#e3d5be" stroke-width="0.95" d="M635 71.2 C636.8 70.6 639.2 71.2 639.6 73.2 C639.8 74.6 637.6 75.6 635.2 75 C634 74.6 633.8 72.4 635 71.2 Z"/>
+        <path fill="none" stroke-width="0.85" d="M627.8 75.2 L629.6 78.4 M635.2 75 L633.8 78.4"/>
+        <path fill="none" stroke-width="0.6" opacity="0.65" d="M626.8 72.8 Q629.5 73.6 632.5 72.8 M636 73.2 Q637.5 73.8 638.5 73"/>
+
+        <!-- Épaule gauche & dos du blouson -->
+        <path fill="none" d="M626.8 74.8 C625.2 77.6 623.6 80 622.4 82.6"/>
+        
+        <!-- Bras droit plié naturellement vers l'avant (dessus + dessous de la manche) -->
+        <path fill="none" d="M637.2 74.8 C640.5 76.2 644.8 78.2 648.6 79.8"/>
+        <path fill="none" d="M634.2 78.2 C638.2 79.6 643 81 647.4 82.1"/>
+        <!-- Pli du coude -->
+        <path fill="none" stroke-width="0.75" d="M640.8 77.6 Q641.6 78.8 640.4 79.6"/>
+        
+        <!-- Poignet & gant d'aviateur -->
+        <path fill="#e3d5be" stroke-width="0.95" d="M648.4 79.5 C650.8 78.8 652.6 80 652.2 81.6 C651.8 83 649.6 83.2 647.8 82.3 Z"/>
+      </g>
+
+      <!-- tête : casque, rabat d'oreille, lunettes -->
+      <g stroke-width="1.1">
+        <path d="M625.2 67 C622.8 60.6 626.4 54.6 632.6 54.4 C637.8 54.2 641.2 57.8 641.2 61.8"/>
+        <path d="M625.2 67 C626 69.6 628.4 71 631 71 C633.6 71 635.8 70.4 636.6 70.6 C637.2 68 637 65.6 636.2 63.4"/>
+        <path d="M640.6 64.2 C642 64.8 643.6 65.6 644 66.4 C644 66.9 643.2 67 642.2 67.1 C642.8 67.8 642.8 68.4 641.9 68.8 C642.4 69.8 641.9 70.9 640.2 71.1 L636.6 70.6"/>
+        <path d="M636.4 62.3 C632.4 61.2 628.2 61.4 624.4 62.8"/>
+        <circle cx="639.2" cy="62.3" r="2.8"/>
+      </g>
+      <g stroke-width="0.8">
+        <circle cx="639.2" cy="62.3" r="1.8"/>
+        <path d="M638.2 61.4 C638.6 60.8 639.4 60.7 640 61.1"/>
+        <path d="M632.6 54.5 C634.6 57.4 635.2 60 634.4 62.1 M628.4 55.8 C630 58.6 630.2 60.4 629.4 62.2"/>
+        <circle cx="636.3" cy="59.4" r=".45"/><circle cx="628" cy="60.2" r=".45"/>
+      </g>
+    </g>
+
+    <!-- Passagère : cheveux blonds, foulard, lunettes cœur -->
+ <g transform="translate(0, 2.5)">
+    <g id="femme">
+      <!-- cheveux (volent vers l'arrière) -->
+      <g id="cheveux">
+        <path fill="#f2c14e" stroke="#cf9c33" stroke-width="0.9" d="M609.4 56.5 C609.6 51.6 606.2 48.2 601.4 48.2 C596.6 48.2 593.2 51.4 592.6 55.8 C592.2 58.8 592.6 61.4 591.4 64.2 C590.2 67 587.8 69 584.8 70.4 C588 70.9 591.2 69.9 593.6 67.9 C595.2 66.5 596.2 64.9 596.6 63.4 L596.8 60.4 C597 55.9 599.2 53 602.4 52.6 C605.8 52.2 608.6 54.2 609.4 56.5 Z">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M609.4 56.5 C609.6 51.6 606.2 48.2 601.4 48.2 C596.6 48.2 593.2 51.4 592.6 55.8 C592.2 58.8 592.6 61.4 591.4 64.2 C590.2 67 587.8 69 584.8 70.4 C588 70.9 591.2 69.9 593.6 67.9 C595.2 66.5 596.2 64.9 596.6 63.4 L596.8 60.4 C597 55.9 599.2 53 602.4 52.6 C605.8 52.2 608.6 54.2 609.4 56.5 Z;M609.4 56.3 C609.6 51.4 606.2 48 601.4 48 C596.6 48 593.2 51.2 592.6 55.6 C592.2 58.6 592.6 61.2 591.2 64 C590 66.9 587.4 69.1 584 70.8 C587.4 71.1 590.8 69.9 593.2 67.7 C594.8 66.2 595.8 64.7 596.4 63.2 L596.8 60.2 C597 55.7 599.2 52.8 602.4 52.4 C605.8 52 608.6 54 609.4 56.3 Z;M609.4 56.7 C609.6 51.8 606.2 48.4 601.4 48.4 C596.6 48.4 593.2 51.6 592.6 56 C592.2 59 592.6 61.6 591.6 64.4 C590.4 67.1 588.2 68.9 585.6 70 C588.6 70.7 591.6 69.9 594 67.9 C595.4 66.7 596.4 65.1 596.8 63.6 L596.8 60.6 C597 56.1 599.2 53.2 602.4 52.8 C605.8 52.4 608.6 54.4 609.4 56.7 Z;M609.4 56.5 C609.6 51.6 606.2 48.2 601.4 48.2 C596.6 48.2 593.2 51.4 592.6 55.8 C592.2 58.8 592.6 61.4 591.4 64.2 C590.2 67 587.8 69 584.8 70.4 C588 70.9 591.2 69.9 593.6 67.9 C595.2 66.5 596.2 64.9 596.6 63.4 L596.8 60.4 C597 55.9 599.2 53 602.4 52.6 C605.8 52.2 608.6 54.2 609.4 56.5 Z"/>
+        </path>
+        <path fill="none" stroke="#cf9c33" stroke-width="0.8" d="M594.8 60.6 C593.4 63.2 591.6 65.2 589 66.6 C591.2 66.6 593.4 65.8 595 64.2">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M594.8 60.6 C593.4 63.2 591.6 65.2 589 66.6 C591.2 66.6 593.4 65.8 595 64.2;M594.8 60.4 C593.2 63 591.2 65.4 588.2 67.2 C590.6 67 593 66 594.8 64.2;M594.8 60.8 C593.6 63.4 592 65 589.8 66 C591.8 66.2 593.8 65.6 595.2 64.2;M594.8 60.6 C593.4 63.2 591.6 65.2 589 66.6 C591.2 66.6 593.4 65.8 595 64.2"/>
+        </path>
+        <path fill="none" stroke="#cf9c33" stroke-width="0.7" d="M593.2 62.4 C591.2 64.6 588.8 66 585.8 66.8 C588.4 67.4 591.2 66.8 593.4 65.2">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M593.2 62.4 C591.2 64.6 588.8 66 585.8 66.8 C588.4 67.4 591.2 66.8 593.4 65.2;M593.2 62.2 C591 64.2 588.2 65.4 585 65.8 C587.8 66.8 590.8 66.4 593.2 65;M593.2 62.6 C591.4 65 589.4 66.6 586.6 67.8 C589 68 591.6 67.2 593.6 65.4;M593.2 62.4 C591.2 64.6 588.8 66 585.8 66.8 C588.4 67.4 591.2 66.8 593.4 65.2"/>
+        </path>
+        <path fill="none" stroke="#f2c14e" stroke-width="0.9" d="M609.6 52.4 C610.8 53.8 611.2 55.4 611 57.2"/>
+      </g>
+      <g id="teteFemme">
+      <!-- tête : profil par défaut -->
+      <g id="teteProfil" stroke-width="0.9">
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M595.2 60 C594 53.6 597 50 601.2 50 C605.6 50 608.4 53 608.2 57.2 C608.1 59 609 60 609.7 60.8 C608.9 61.3 608.1 61.4 607.5 61.5 C607.8 62.7 607.1 63.7 606.1 64.2 C604.4 65.4 601.8 65.8 599.8 65"/>
+        <path fill="none" stroke="currentColor" stroke-width="0.8" d="M606.2 58.1 C607 57.7 607.8 57.8 608.4 58.2"/>
+        <path fill="#e08a97" stroke="none" d="M607.4 61.9 C607.9 61.8 608.4 62 608.6 62.4 C608.2 62.7 607.6 62.7 607.2 62.5 Z"/>
+        <!-- lunettes cœur (profil) -->
+        <path fill="#2b6cb0" stroke="none" d="M606.4 57.9 C604.9 56.8 604.2 55.6 604.9 54.7 C605.5 53.9 606.4 54.2 606.4 55 C606.4 54.2 607.3 53.9 607.9 54.7 C608.6 55.6 607.9 56.8 606.4 57.9 Z"/>
+      </g>
+      <!-- tête : face au spectateur (apparait au centre de l'écran) -->
+      <g id="teteFace" opacity="0" stroke-width="0.9">
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M595.6 57 C595.6 52.2 598.2 49.4 601.8 49.4 C605.4 49.4 608 52.2 608 57 C608 61.6 605.4 64.8 601.8 64.8 C598.2 64.8 595.6 61.6 595.6 57"/>
+                <!-- lunettes en cœur bleues -->
+        <g fill="#2b6cb0" stroke="#1e4e8c" stroke-width="0.5">
+          <path d="M599.2 59 C596.8 57.3 595.9 55.5 597 54.2 C597.9 53.2 599.2 53.7 599.2 54.8 C599.2 53.7 600.5 53.2 601.4 54.2 C602.5 55.5 601.6 57.3 599.2 59 Z"/>
+          <path d="M604.8 59 C602.4 57.3 601.5 55.5 602.6 54.2 C603.5 53.2 604.8 53.7 604.8 54.8 C604.8 53.7 606.1 53.2 607 54.2 C608.1 55.5 607.2 57.3 604.8 59 Z"/>
+        </g>
+        <path fill="none" stroke="currentColor" stroke-width="0.8" d="M601.5 55.4 C601.9 55 602.4 55 602.8 55.4"/>
+        <path fill="none" stroke="currentColor" stroke-width="0.8" d="M595.7 55.6 L593.9 56.4 M607.9 55.6 L609.7 56.4"/>
+        <path fill="#e08a97" stroke="none" d="M600.2 62.2 C601 63 602.6 63 603.4 62.2 C603.2 63.2 602.4 63.8 601.8 63.8 C601.2 63.8 600.4 63.2 600.2 62.2 Z"/>
+      </g>
+      </g>
+
+                 <!-- cou, buste habillé (proportions normales) -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#f3d2b3" stroke="currentColor" stroke-width="0.9" d="M600.4 64.8 C601.2 67.2 601.5 69.2 600.8 70.6 L605.4 70.6 C605 69 605.2 67 605.8 64.6 Z" />
+        <path fill="#5a9bd4" stroke="currentColor" stroke-width="1" d="M594.2 74.5 C594.6 70.8 597 69.2 600.8 69.6 Q603.1 71.2 605.4 69.6 C608 69.4 609.4 71.2 609.2 74.8 Z" />
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M594.6 72.4 C592.2 69.8 592.4 66.8 595.4 64.8" />
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M608.6 71.6 C609.4 73.2 608.4 74.6 606.8 75" />
+        <ellipse cx="606.2" cy="75.1" rx="1.6" ry="1.1" fill="#f3d2b3" stroke="currentColor" stroke-width="0.85" />
+      </g>
+
+                <!-- Cou raccourci (proportion naturelle) -->
+        <path fill="#f3d2b3" stroke="currentColor" stroke-width="0.9" d="M600.4 64.8 C601.1 66.5 601.3 67.8 600.8 68.8 L605.4 68.8 C605 67.6 605.2 66.3 605.8 64.6 Z" />
+        
+        <!-- Haut d'été bleu ciel remonté de 1.5px pour rejoindre le cou -->
+        <path fill="#5a9bd4" stroke="currentColor" stroke-width="1" d="M594.2 74.5 C594.6 69.2 597 67.6 600.8 68.0 Q603.1 69.6 605.4 68.0 C608 67.8 609.4 69.6 609.2 74.8 Z" />
+
+        
+        <!-- Bras droit & petite main posée sur le rebord de l'habitacle -->
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M608.6 71.6 C609.4 73.2 608.4 74.6 606.8 75" />
+        <ellipse cx="606.2" cy="75.1" rx="1.6" ry="1.1" fill="#f3d2b3" stroke="currentColor" stroke-width="0.85" />
+
+        <!-- Rebord du cockpit qui passe PAR-DESSUS le bas de son buste (effet assis à l'intérieur) -->
+        <path fill="none" stroke="currentColor" stroke-width="1.35" d="M591.5 73.8 C596 76.2 604 76.6 610.5 74.5" />
+      </g>
+
+                 <!-- Bras gauche posé -->
+      <path fill="none" stroke="currentColor" stroke-width="1.1" d="M594.6 72.4 C592.2 69.8 592.4 66.8 595.4 64.8" />
+
+      <!-- bras qui fait coucou (IDs restaurés pour que le script fonctionne à 100%) -->
+      <g id="brasCoucou" opacity="0">
+        <path fill="none" stroke="currentColor" stroke-width="1.1" d="M606.4 65.6 C609.4 63.4 610.8 60.2 610.9 56.8 C611 54.2 610.6 51.6 609.7 49.4"/>
+        <g id="mainCoucou">
+          <path fill="none" stroke="currentColor" stroke-width="0.9" d="M608.4 48.2 C607.9 46.8 608.2 45.5 609.2 44.8 M610 47.8 C610 46.4 610.6 45.3 611.7 44.8 M611.6 48.4 C612 47.2 612.9 46.4 614 46.2 M608.9 49.8 C609.9 50.1 611 49.8 611.8 49"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.1" d="M609.7 49.4 C610.5 49.9 611.4 50 612.2 49.7"/>
+          <animateTransform attributeName="transform" type="rotate" begin="indefinite" dur="2.2s" repeatCount="1" calcMode="linear" values="0 610 49;-18 610 49;14 610 49;-18 610 49;14 610 49;0 610 49"/>
+        </g>
+      </g>
+
+
+      <!-- foulard (nœud + queue flottante) -->
+      <path fill="none" stroke="#e2574c" stroke-width="1.3" d="M598.2 65.8 C600.2 67.4 603.6 67.4 605.8 65.8"/>
+      <path fill="#e2574c" stroke="#c43f3f" stroke-width="0.6" d="M598.8 66.6 C595.6 68.2 592.8 70.2 589.8 70.4 C586.8 70.6 584.2 69 581.2 68.8 C578.4 68.6 575.8 69.6 573 69.4 C575.4 70.8 578.2 71.4 581 71.2 C583.8 71 586.4 69.8 589.2 69.7 C592 69.6 594.8 68 597.8 67.2 C598.2 67 598.6 66.8 598.8 66.6 Z">
+        <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M598.8 66.6 C595.6 68.2 592.8 70.2 589.8 70.4 C586.8 70.6 584.2 69 581.2 68.8 C578.4 68.6 575.8 69.6 573 69.4 C575.4 70.8 578.2 71.4 581 71.2 C583.8 71 586.4 69.8 589.2 69.7 C592 69.6 594.8 68 597.8 67.2 C598.2 67 598.6 66.8 598.8 66.6 Z;M598.8 66.6 C595.6 68 592.8 69.8 589.8 69.8 C586.8 69.8 584.2 68.4 581.2 68 C578.4 67.6 575.6 68.4 572.8 68 C575.4 69.6 578.2 70.6 581 70.6 C583.8 70.6 586.4 69 589.2 68.7 C592 68.4 594.8 67.6 597.8 67.2 C598.2 67 598.6 66.8 598.8 66.6 Z;M598.8 66.6 C595.6 68.4 592.8 70.6 589.8 71 C586.8 71.4 584.2 69.6 581.2 69.6 C578.4 69.6 575.8 70.8 573.2 70.8 C575.4 72 578.2 72.2 581 71.8 C583.8 71.4 586.4 70.6 589.2 70.7 C592 70.8 594.8 68.4 597.8 67.2 C598.2 67 598.6 66.8 598.8 66.6 Z;M598.8 66.6 C595.6 68.2 592.8 70.2 589.8 70.4 C586.8 70.6 584.2 69 581.2 68.8 C578.4 68.6 575.8 69.6 573 69.4 C575.4 70.8 578.2 71.4 581 71.2 C583.8 71 586.4 69.8 589.2 69.7 C592 69.6 594.8 68 597.8 67.2 C598.2 67 598.6 66.8 598.8 66.6 Z"/>
+      </path>
+      <!-- petits cœurs pendant le coucou -->
+      <g id="coeurs" opacity="0" fill="#e2574c" stroke="none">
+        <path d="M617 44.5 C615.4 43.3 614.7 42 615.5 41 C616.2 40.2 617.1 40.6 617.1 41.4 C617.1 40.6 618 40.2 618.7 41 C619.5 42 618.8 43.3 617.2 44.5 Z">
+          <animateTransform attributeName="transform" type="translate" dur="2.2s" begin="indefinite" repeatCount="1" values="0 0;1.5 -5" fill="freeze"/>
+        </path>
+        <path d="M622 50.5 C621 49.7 620.5 48.8 621.1 48.1 C621.6 47.5 622.2 47.8 622.2 48.4 C622.2 47.8 622.8 47.5 623.3 48.1 C623.9 48.8 623.4 49.7 622 50.5 Z">
+          <animateTransform attributeName="transform" type="translate" dur="2.2s" begin="indefinite" repeatCount="1" values="0 0;-1 -6" fill="freeze"/>
+        </path>
+      </g>
+    </g>
     <!-- Détails fins (0.8) -->
     <g stroke-width="0.8">
-      <path d="M678 49.2 L678.5 56.8 M692 48.4 L692.5 57 M706 48.2 L706.5 57 M718 49.2 L718.5 56.7"/>
-      <path d="M722 75.2 L684 73.4 M718.5 57 L677 56.7 M684 73.4 L718.5 57 M722 75.2 L677 56.7"/>
+      <path d="M659.4 65 L657.9 72.6"/>
       <path d="M504 59 C505 66 506 74 506 83 M505 64 L486.6 62 M506 71 L486.2 70 M506 78 L487.5 78"/>
       <path d="M724 74 L724 106 M737 75 Q741 90 737 105"/>
       <path d="M724 95 C640 93 560 91.5 489 88.8"/>
       <path d="M560 76.1 L560 99.4"/>
-      <path d="M611.5 79.5 C610 75 611.5 72 616 71 M649.5 79.5 L648 73.5"/>
+      <path d="M649.5 79.5 L648 73.5"/>
       <circle cx="703" cy="135" r="8"/><circle cx="703" cy="135" r="2"/>
       <circle cx="556" cy="79.5" r=".5"/><circle cx="564" cy="79.5" r=".5"/><circle cx="556" cy="84" r=".5"/><circle cx="564" cy="84" r=".5"/><circle cx="556" cy="88.5" r=".5"/><circle cx="564" cy="88.5" r=".5"/><circle cx="556" cy="93" r=".5"/><circle cx="564" cy="93" r=".5"/><circle cx="556" cy="97.5" r=".5"/><circle cx="564" cy="97.5" r=".5"/><circle cx="738" cy="80" r=".5"/><circle cx="738" cy="85" r=".5"/><circle cx="738" cy="90" r=".5"/><circle cx="738" cy="95" r=".5"/><circle cx="738" cy="100" r=".5"/>
     </g>
@@ -94,6 +1197,19 @@ const DUREE_TRAVERSEE = 14;
         <animateTransform attributeName="transform" type="scale" values="1 1;1 0.08;1 1" keyTimes="0;.5;1" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1" dur="0.2s" begin="-0.07s" repeatCount="indefinite"/>
         <line x1="2" x2="2" y1="-24" y2="24"/>
       </g>
+    </g>
+  </g>
+</g>
+<g id="oiseau">
+  <animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" values="549.9 46.2;550.1 46.5;550.2 46.8;550.3 47;550.5 47.2;550.6 47.2;550.7 47.1;550.7 46.9;550.8 46.6;550.9 46.2;550.9 45.7;551 45.2;551 44.6;551 44.1;551 43.6;551 43.1;551 42.7;550.9 42.5;550.9 42.3;550.8 42.3;550.7 42.3;550.6 42.5;550.5 42.7;550.4 43;550.3 43.2;550.2 43.5;550 43.8;549.9 44;549.7 44.1;549.6 44.1;549.4 44;549.2 43.8;549 43.5;548.8 43.1;548.6 42.7;548.5 42.3;548.3 41.8;548.1 41.3;547.9 40.9;547.7 40.6;547.5 40.4;547.3 40.2;547.1 40.2;546.9 40.3;546.7 40.5;546.6 40.8;546.4 41.2;546.2 41.7;546.1 42.2;545.9 42.6;545.8 43.1;545.7 43.5;545.5 43.8;545.4 44;545.3 44.1;545.3 44.1;545.2 44;545.1 43.9;545.1 43.6;545 43.4;545 43.1;545 42.8;545 42.6;545 42.4;545 42.3;545.1 42.4;545.1 42.5;545.2 42.7;545.3 43.1;545.4 43.5;545.5 44;545.6 44.5;545.7 45.1;545.8 45.6;546 46.1;546.1 46.5;546.3 46.9;546.4 47.1;546.6 47.2;546.8 47.2;547 47.1;547.2 46.9;547.4 46.6;547.5 46.3;547.7 45.9;547.9 45.5;548.1 45.2;548.3 44.9;548.5 44.7;548.7 44.6;548.9 44.6;549.1 44.7;549.3 44.9;549.4 45.1;549.6 45.4;549.8 45.8;549.9 46.2"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" dur="3s" repeatCount="indefinite" values="2.38 0 0;2.22 0 0;1.91 0 0;1.46 0 0;0.92 0 0;0.32 0 0;-0.31 0 0;-0.91 0 0;-1.46 0 0;-1.9 0 0;-2.22 0 0;-2.38 0 0;-2.38 0 0;-2.22 0 0;-1.91 0 0;-1.46 0 0;-0.92 0 0;-0.32 0 0;0.31 0 0;0.91 0 0;1.46 0 0;1.9 0 0;2.22 0 0;2.38 0 0;2.38 0 0;2.22 0 0;1.91 0 0;1.46 0 0;0.92 0 0;0.32 0 0;-0.31 0 0;-0.91 0 0;-1.46 0 0;-1.9 0 0;-2.22 0 0;-2.38 0 0;-2.38 0 0;-2.22 0 0;-1.91 0 0;-1.46 0 0;-0.92 0 0;-0.32 0 0;0.31 0 0;0.91 0 0;1.46 0 0;1.9 0 0;2.22 0 0;2.38 0 0;2.38 0 0;2.22 0 0;1.91 0 0;1.46 0 0;0.92 0 0;0.32 0 0;-0.31 0 0;-0.91 0 0;-1.46 0 0;-1.9 0 0;-2.22 0 0;-2.38 0 0;-2.38 0 0;-2.22 0 0;-1.91 0 0;-1.46 0 0;-0.92 0 0;-0.32 0 0;0.31 0 0;0.91 0 0;1.46 0 0;1.9 0 0;2.22 0 0;2.38 0 0;2.38 0 0;2.22 0 0;1.91 0 0;1.46 0 0;0.92 0 0;0.32 0 0;-0.31 0 0;-0.91 0 0;-1.46 0 0;-1.9 0 0;-2.22 0 0;-2.38 0 0;-2.38 0 0;-2.22 0 0;-1.91 0 0;-1.46 0 0;-0.92 0 0;-0.32 0 0;0.31 0 0;0.91 0 0;1.46 0 0;1.9 0 0;2.22 0 0;2.38 0 0;2.38 0 0"/>
+    <g transform="scale(1.1)">
+      <path stroke-width="1.1" d="M6.8 -4.8 C3 -6.2 -5 -4.8 -10.6 -1.8 L-16.6 -2.8 L-14.4 -0.7 L-17.4 1.1 L-13.2 1.6 L-10.2 2.4 C-5 5.6 3.4 6.4 8.2 1.8 C9.4 1.4 10.6 0.9 11.4 0.5 L15.8 -1 L11.9 -2.6 C11.5 -4 10.2 -5.2 8.8 -5.2 C8 -5.2 7.4 -5.1 6.8 -4.8 Z"/>
+      <path stroke-width="0.8" d="M11.6 -0.9 L14.4 -1 M1.6 3.6 C3.6 3.8 5.6 3.2 7 2.2 M-3.4 5.2 L-8 6.2 M-12.6 -0.2 L-15 -0.6"/>
+      <circle cx="10" cy="-2.7" r=".6" fill="currentColor" stroke="none"/>
+      <path stroke-width="1.1" d="M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.5 -10.7 -5 -6.6 L-5.5 -6.7 Q-7.4 -8 -6.8 -8.7 Q-8.8 -9.7 -8.3 -10 Q-9.8 -10.6 -8.7 -10.5 Q-9.5 -10.5 -7.7 -9.8 Q-7.7 -9.4 -5.3 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -10.4 -4.5 -11.1 L-4.9 -11.2 Q-6.9 -11.8 -6.3 -11.8 Q-8.4 -12.2 -8 -12 Q-9.5 -12.1 -8.5 -11.5 Q-9.3 -11.2 -7.5 -10.3 Q-7.6 -9.6 -5.2 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -9.6 -3.8 -14.8 L-4.3 -14.9 Q-6.3 -14.8 -5.9 -14.1 Q-8.1 -14.1 -7.7 -13.3 Q-9.3 -13.1 -8.4 -12.1 Q-9.2 -11.6 -7.4 -10.4 Q-7.6 -9.7 -5.2 -8.2 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.4 -8.5 -3.3 -17.3 L-3.7 -17.4 Q-5.9 -16.8 -5.6 -15.6 Q-7.8 -15.2 -7.5 -14 Q-9.2 -13.5 -8.3 -12.3 Q-9.2 -11.6 -7.5 -10.2 Q-7.6 -9.4 -5.2 -8 Q-4.5 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.1 -7.2 -2.9 -18.6 L-3.4 -18.7 Q-5.7 -17.8 -5.4 -16.2 Q-7.7 -15.5 -7.5 -14.1 Q-9.2 -13.3 -8.4 -12 Q-9.3 -11.2 -7.6 -9.8 Q-7.7 -9 -5.3 -7.6 Q-4.5 -6.7 -1.2 -5.1;M4.6 -3.6 Q1.7 -5.5 -2.9 -18.7 L-3.3 -18.9 Q-5.6 -17.7 -5.5 -15.8 Q-7.8 -14.9 -7.7 -13.4 Q-9.4 -12.6 -8.6 -11.2 Q-9.5 -10.4 -7.8 -9 Q-7.9 -8.4 -5.5 -7.1 Q-4.6 -6.4 -1.2 -5.1;M4.6 -3.6 Q1.3 -3.6 -3 -17.7 L-3.5 -17.8 Q-5.9 -16.5 -5.7 -14.6 Q-8.1 -13.6 -7.9 -12.1 Q-9.7 -11.3 -8.9 -9.9 Q-9.7 -9.3 -8 -8 Q-8.1 -7.6 -5.6 -6.4 Q-4.7 -6.1 -1.2 -5.1;M4.6 -3.6 Q0.9 -1.4 -3.5 -15.6 L-3.9 -15.7 Q-6.3 -14.4 -6.1 -12.5 Q-8.4 -11.6 -8.3 -10.1 Q-10 -9.5 -9.1 -8.2 Q-9.9 -7.8 -8.2 -6.7 Q-8.2 -6.5 -5.7 -5.7 Q-4.7 -5.7 -1.2 -5.1;M4.6 -3.6 Q0.8 0.8 -4 -12.4 L-4.5 -12.5 Q-6.8 -11.4 -6.5 -9.7 Q-8.8 -9 -8.6 -7.7 Q-10.2 -7.3 -9.3 -6.3 Q-10.1 -6.1 -8.3 -5.3 Q-8.3 -5.4 -5.8 -4.8 Q-4.8 -5.3 -1.2 -5.1;M4.6 -3.6 Q0.9 2.8 -4.7 -8.4 L-5.1 -8.5 Q-7.3 -7.7 -7 -6.3 Q-9.2 -6 -8.9 -5 Q-10.4 -4.9 -9.5 -4.2 Q-10.2 -4.4 -8.4 -3.9 Q-8.3 -4.3 -5.8 -4 Q-4.8 -4.9 -1.2 -5.1;M4.6 -3.6 Q1.1 4.2 -5.2 -3.7 L-5.6 -3.8 Q-7.7 -3.5 -7.3 -2.6 Q-9.4 -2.7 -9 -2.2 Q-10.5 -2.5 -9.5 -2.2 Q-10.2 -2.7 -8.3 -2.6 Q-8.3 -3.3 -5.7 -3.4 Q-4.7 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 4.9 -5.5 1.3 L-6 1.2 Q-8 0.8 -7.4 1.1 Q-9.5 0.4 -9 0.4 Q-10.5 -0.4 -9.4 -0.5 Q-10.1 -1.4 -8.2 -1.6 Q-8.2 -2.6 -5.6 -3 Q-4.7 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.8 5 -5.7 6.1 L-6.1 5.9 Q-8 4.9 -7.4 4.5 Q-9.4 3.2 -8.9 2.6 Q-10.4 1.4 -9.3 0.8 Q-10 -0.4 -8.1 -1 Q-8.1 -2.2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 4.5 -5.5 10.2 L-6 10.1 Q-7.9 8.4 -7.3 7.3 Q-9.3 5.5 -8.8 4.4 Q-10.2 2.7 -9.2 1.7 Q-9.8 0.2 -8 -0.7 Q-8 -2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 3.7 -5.3 13.4 L-5.7 13.3 Q-7.6 11 -7.1 9.4 Q-9.1 7.1 -8.6 5.5 Q-10.1 3.5 -9.1 2.2 Q-9.8 0.5 -7.9 -0.6 Q-8 -2.1 -5.5 -2.8 Q-4.6 -4.3 -1.2 -5.1;M4.6 -3.6 Q1.9 2.8 -4.9 15.6 L-5.4 15.5 Q-7.4 12.7 -6.9 10.6 Q-9 8 -8.6 6.1 Q-10.1 3.9 -9.1 2.3 Q-9.8 0.4 -8 -0.8 Q-8 -2.2 -5.5 -3.1 Q-4.6 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.6 1.7 -4.7 16.6 L-5.2 16.5 Q-7.2 13.5 -6.8 11.1 Q-8.9 8.3 -8.5 6.1 Q-10.1 3.8 -9.1 2 Q-9.8 0.1 -8 -1.1 Q-8.1 -2.6 -5.6 -3.4 Q-4.6 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 0.4 -4.6 16.7 L-5.1 16.5 Q-7.2 13.3 -6.8 10.7 Q-9 7.8 -8.6 5.6 Q-10.2 3.2 -9.2 1.4 Q-9.9 -0.5 -8.2 -1.7 Q-8.2 -3.1 -5.6 -3.8 Q-4.7 -4.8 -1.2 -5.1;M4.6 -3.6 Q1.1 -1.2 -4.7 15.7 L-5.2 15.6 Q-7.3 12.3 -6.9 9.7 Q-9.1 6.7 -8.8 4.4 Q-10.3 2.1 -9.4 0.3 Q-10.1 -1.5 -8.3 -2.6 Q-8.3 -3.8 -5.7 -4.3 Q-4.7 -5 -1.2 -5.1;M4.6 -3.6 Q1 -3.2 -4.9 13.9 L-5.4 13.8 Q-7.5 10.5 -7.1 7.8 Q-9.3 5 -8.9 2.7 Q-10.5 0.5 -9.5 -1.2 Q-10.2 -2.8 -8.3 -3.7 Q-8.3 -4.7 -5.8 -5 Q-4.7 -5.4 -1.2 -5.1;M4.6 -3.6 Q1.1 -5.4 -5.2 11.2 L-5.7 11 Q-7.7 7.9 -7.3 5.3 Q-9.4 2.6 -9 0.5 Q-10.5 -1.6 -9.5 -3 Q-10.2 -4.4 -8.3 -5.1 Q-8.3 -5.8 -5.7 -5.9 Q-4.7 -5.8 -1.2 -5.1;M4.6 -3.6 Q1.4 -7.5 -5.5 7.5 L-5.9 7.4 Q-7.9 4.5 -7.4 2.2 Q-9.5 -0.3 -9 -2.1 Q-10.5 -3.9 -9.4 -5 Q-10.1 -6.1 -8.2 -6.5 Q-8.2 -6.9 -5.7 -6.7 Q-4.7 -6.2 -1.2 -5.1;M4.6 -3.6 Q1.8 -9.2 -5.5 3.1 L-6 3 Q-7.9 0.5 -7.3 -1.4 Q-9.4 -3.5 -8.9 -4.9 Q-10.3 -6.3 -9.3 -7.1 Q-9.9 -7.8 -8.1 -7.9 Q-8.1 -8 -5.5 -7.4 Q-4.6 -6.6 -1.2 -5.1;M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.5 -10.7 -5 -6.6 L-5.5 -6.7 Q-7.4 -8 -6.8 -8.7 Q-8.8 -9.7 -8.3 -10 Q-9.8 -10.6 -8.7 -10.5 Q-9.5 -10.5 -7.7 -9.8 Q-7.7 -9.4 -5.3 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -10.4 -4.5 -11.1 L-4.9 -11.2 Q-6.9 -11.8 -6.3 -11.8 Q-8.4 -12.2 -8 -12 Q-9.5 -12.1 -8.5 -11.5 Q-9.3 -11.2 -7.5 -10.3 Q-7.6 -9.6 -5.2 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -9.6 -3.8 -14.8 L-4.3 -14.9 Q-6.3 -14.8 -5.9 -14.1 Q-8.1 -14.1 -7.7 -13.3 Q-9.3 -13.1 -8.4 -12.1 Q-9.2 -11.6 -7.4 -10.4 Q-7.6 -9.7 -5.2 -8.2 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.4 -8.5 -3.3 -17.3 L-3.7 -17.4 Q-5.9 -16.8 -5.6 -15.6 Q-7.8 -15.2 -7.5 -14 Q-9.2 -13.5 -8.3 -12.3 Q-9.2 -11.6 -7.5 -10.2 Q-7.6 -9.4 -5.2 -8 Q-4.5 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.1 -7.2 -2.9 -18.6 L-3.4 -18.7 Q-5.7 -17.8 -5.4 -16.2 Q-7.7 -15.5 -7.5 -14.1 Q-9.2 -13.3 -8.4 -12 Q-9.3 -11.2 -7.6 -9.8 Q-7.7 -9 -5.3 -7.6 Q-4.5 -6.7 -1.2 -5.1;M4.6 -3.6 Q1.7 -5.5 -2.9 -18.7 L-3.3 -18.9 Q-5.6 -17.7 -5.5 -15.8 Q-7.8 -14.9 -7.7 -13.4 Q-9.4 -12.6 -8.6 -11.2 Q-9.5 -10.4 -7.8 -9 Q-7.9 -8.4 -5.5 -7.1 Q-4.6 -6.4 -1.2 -5.1;M4.6 -3.6 Q1.3 -3.6 -3 -17.7 L-3.5 -17.8 Q-5.9 -16.5 -5.7 -14.6 Q-8.1 -13.6 -7.9 -12.1 Q-9.7 -11.3 -8.9 -9.9 Q-9.7 -9.3 -8 -8 Q-8.1 -7.6 -5.6 -6.4 Q-4.7 -6.1 -1.2 -5.1;M4.6 -3.6 Q0.9 -1.4 -3.5 -15.6 L-3.9 -15.7 Q-6.3 -14.4 -6.1 -12.5 Q-8.4 -11.6 -8.3 -10.1 Q-10 -9.5 -9.1 -8.2 Q-9.9 -7.8 -8.2 -6.7 Q-8.2 -6.5 -5.7 -5.7 Q-4.7 -5.7 -1.2 -5.1;M4.6 -3.6 Q0.8 0.8 -4 -12.4 L-4.5 -12.5 Q-6.8 -11.4 -6.5 -9.7 Q-8.8 -9 -8.6 -7.7 Q-10.2 -7.3 -9.3 -6.3 Q-10.1 -6.1 -8.3 -5.3 Q-8.3 -5.4 -5.8 -4.8 Q-4.8 -5.3 -1.2 -5.1;M4.6 -3.6 Q0.9 2.8 -4.7 -8.4 L-5.1 -8.5 Q-7.3 -7.7 -7 -6.3 Q-9.2 -6 -8.9 -5 Q-10.4 -4.9 -9.5 -4.2 Q-10.2 -4.4 -8.4 -3.9 Q-8.3 -4.3 -5.8 -4 Q-4.8 -4.9 -1.2 -5.1;M4.6 -3.6 Q1.1 4.2 -5.2 -3.7 L-5.6 -3.8 Q-7.7 -3.5 -7.3 -2.6 Q-9.4 -2.7 -9 -2.2 Q-10.5 -2.5 -9.5 -2.2 Q-10.2 -2.7 -8.3 -2.6 Q-8.3 -3.3 -5.7 -3.4 Q-4.7 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 4.9 -5.5 1.3 L-6 1.2 Q-8 0.8 -7.4 1.1 Q-9.5 0.4 -9 0.4 Q-10.5 -0.4 -9.4 -0.5 Q-10.1 -1.4 -8.2 -1.6 Q-8.2 -2.6 -5.6 -3 Q-4.7 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.8 5 -5.7 6.1 L-6.1 5.9 Q-8 4.9 -7.4 4.5 Q-9.4 3.2 -8.9 2.6 Q-10.4 1.4 -9.3 0.8 Q-10 -0.4 -8.1 -1 Q-8.1 -2.2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 4.5 -5.5 10.2 L-6 10.1 Q-7.9 8.4 -7.3 7.3 Q-9.3 5.5 -8.8 4.4 Q-10.2 2.7 -9.2 1.7 Q-9.8 0.2 -8 -0.7 Q-8 -2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 3.7 -5.3 13.4 L-5.7 13.3 Q-7.6 11 -7.1 9.4 Q-9.1 7.1 -8.6 5.5 Q-10.1 3.5 -9.1 2.2 Q-9.8 0.5 -7.9 -0.6 Q-8 -2.1 -5.5 -2.8 Q-4.6 -4.3 -1.2 -5.1;M4.6 -3.6 Q1.9 2.8 -4.9 15.6 L-5.4 15.5 Q-7.4 12.7 -6.9 10.6 Q-9 8 -8.6 6.1 Q-10.1 3.9 -9.1 2.3 Q-9.8 0.4 -8 -0.8 Q-8 -2.2 -5.5 -3.1 Q-4.6 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.6 1.7 -4.7 16.6 L-5.2 16.5 Q-7.2 13.5 -6.8 11.1 Q-8.9 8.3 -8.5 6.1 Q-10.1 3.8 -9.1 2 Q-9.8 0.1 -8 -1.1 Q-8.1 -2.6 -5.6 -3.4 Q-4.6 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 0.4 -4.6 16.7 L-5.1 16.5 Q-7.2 13.3 -6.8 10.7 Q-9 7.8 -8.6 5.6 Q-10.2 3.2 -9.2 1.4 Q-9.9 -0.5 -8.2 -1.7 Q-8.2 -3.1 -5.6 -3.8 Q-4.7 -4.8 -1.2 -5.1;M4.6 -3.6 Q1.1 -1.2 -4.7 15.7 L-5.2 15.6 Q-7.3 12.3 -6.9 9.7 Q-9.1 6.7 -8.8 4.4 Q-10.3 2.1 -9.4 0.3 Q-10.1 -1.5 -8.3 -2.6 Q-8.3 -3.8 -5.7 -4.3 Q-4.7 -5 -1.2 -5.1;M4.6 -3.6 Q1 -3.2 -4.9 13.9 L-5.4 13.8 Q-7.5 10.5 -7.1 7.8 Q-9.3 5 -8.9 2.7 Q-10.5 0.5 -9.5 -1.2 Q-10.2 -2.8 -8.3 -3.7 Q-8.3 -4.7 -5.8 -5 Q-4.7 -5.4 -1.2 -5.1;M4.6 -3.6 Q1.1 -5.4 -5.2 11.2 L-5.7 11 Q-7.7 7.9 -7.3 5.3 Q-9.4 2.6 -9 0.5 Q-10.5 -1.6 -9.5 -3 Q-10.2 -4.4 -8.3 -5.1 Q-8.3 -5.8 -5.7 -5.9 Q-4.7 -5.8 -1.2 -5.1;M4.6 -3.6 Q1.4 -7.5 -5.5 7.5 L-5.9 7.4 Q-7.9 4.5 -7.4 2.2 Q-9.5 -0.3 -9 -2.1 Q-10.5 -3.9 -9.4 -5 Q-10.1 -6.1 -8.2 -6.5 Q-8.2 -6.9 -5.7 -6.7 Q-4.7 -6.2 -1.2 -5.1;M4.6 -3.6 Q1.8 -9.2 -5.5 3.1 L-6 3 Q-7.9 0.5 -7.3 -1.4 Q-9.4 -3.5 -8.9 -4.9 Q-10.3 -6.3 -9.3 -7.1 Q-9.9 -7.8 -8.1 -7.9 Q-8.1 -8 -5.5 -7.4 Q-4.6 -6.6 -1.2 -5.1;M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.5 -10.7 -5 -6.6 L-5.5 -6.7 Q-7.4 -8 -6.8 -8.7 Q-8.8 -9.7 -8.3 -10 Q-9.8 -10.6 -8.7 -10.5 Q-9.5 -10.5 -7.7 -9.8 Q-7.7 -9.4 -5.3 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -10.4 -4.5 -11.1 L-4.9 -11.2 Q-6.9 -11.8 -6.3 -11.8 Q-8.4 -12.2 -8 -12 Q-9.5 -12.1 -8.5 -11.5 Q-9.3 -11.2 -7.5 -10.3 Q-7.6 -9.6 -5.2 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -9.6 -3.8 -14.8 L-4.3 -14.9 Q-6.3 -14.8 -5.9 -14.1 Q-8.1 -14.1 -7.7 -13.3 Q-9.3 -13.1 -8.4 -12.1 Q-9.2 -11.6 -7.4 -10.4 Q-7.6 -9.7 -5.2 -8.2 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.4 -8.5 -3.3 -17.3 L-3.7 -17.4 Q-5.9 -16.8 -5.6 -15.6 Q-7.8 -15.2 -7.5 -14 Q-9.2 -13.5 -8.3 -12.3 Q-9.2 -11.6 -7.5 -10.2 Q-7.6 -9.4 -5.2 -8 Q-4.5 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.1 -7.2 -2.9 -18.6 L-3.4 -18.7 Q-5.7 -17.8 -5.4 -16.2 Q-7.7 -15.5 -7.5 -14.1 Q-9.2 -13.3 -8.4 -12 Q-9.3 -11.2 -7.6 -9.8 Q-7.7 -9 -5.3 -7.6 Q-4.5 -6.7 -1.2 -5.1;M4.6 -3.6 Q1.7 -5.5 -2.9 -18.7 L-3.3 -18.9 Q-5.6 -17.7 -5.5 -15.8 Q-7.8 -14.9 -7.7 -13.4 Q-9.4 -12.6 -8.6 -11.2 Q-9.5 -10.4 -7.8 -9 Q-7.9 -8.4 -5.5 -7.1 Q-4.6 -6.4 -1.2 -5.1;M4.6 -3.6 Q1.3 -3.6 -3 -17.7 L-3.5 -17.8 Q-5.9 -16.5 -5.7 -14.6 Q-8.1 -13.6 -7.9 -12.1 Q-9.7 -11.3 -8.9 -9.9 Q-9.7 -9.3 -8 -8 Q-8.1 -7.6 -5.6 -6.4 Q-4.7 -6.1 -1.2 -5.1;M4.6 -3.6 Q0.9 -1.4 -3.5 -15.6 L-3.9 -15.7 Q-6.3 -14.4 -6.1 -12.5 Q-8.4 -11.6 -8.3 -10.1 Q-10 -9.5 -9.1 -8.2 Q-9.9 -7.8 -8.2 -6.7 Q-8.2 -6.5 -5.7 -5.7 Q-4.7 -5.7 -1.2 -5.1;M4.6 -3.6 Q0.8 0.8 -4 -12.4 L-4.5 -12.5 Q-6.8 -11.4 -6.5 -9.7 Q-8.8 -9 -8.6 -7.7 Q-10.2 -7.3 -9.3 -6.3 Q-10.1 -6.1 -8.3 -5.3 Q-8.3 -5.4 -5.8 -4.8 Q-4.8 -5.3 -1.2 -5.1;M4.6 -3.6 Q0.9 2.8 -4.7 -8.4 L-5.1 -8.5 Q-7.3 -7.7 -7 -6.3 Q-9.2 -6 -8.9 -5 Q-10.4 -4.9 -9.5 -4.2 Q-10.2 -4.4 -8.4 -3.9 Q-8.3 -4.3 -5.8 -4 Q-4.8 -4.9 -1.2 -5.1;M4.6 -3.6 Q1.1 4.2 -5.2 -3.7 L-5.6 -3.8 Q-7.7 -3.5 -7.3 -2.6 Q-9.4 -2.7 -9 -2.2 Q-10.5 -2.5 -9.5 -2.2 Q-10.2 -2.7 -8.3 -2.6 Q-8.3 -3.3 -5.7 -3.4 Q-4.7 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 4.9 -5.5 1.3 L-6 1.2 Q-8 0.8 -7.4 1.1 Q-9.5 0.4 -9 0.4 Q-10.5 -0.4 -9.4 -0.5 Q-10.1 -1.4 -8.2 -1.6 Q-8.2 -2.6 -5.6 -3 Q-4.7 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.8 5 -5.7 6.1 L-6.1 5.9 Q-8 4.9 -7.4 4.5 Q-9.4 3.2 -8.9 2.6 Q-10.4 1.4 -9.3 0.8 Q-10 -0.4 -8.1 -1 Q-8.1 -2.2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 4.5 -5.5 10.2 L-6 10.1 Q-7.9 8.4 -7.3 7.3 Q-9.3 5.5 -8.8 4.4 Q-10.2 2.7 -9.2 1.7 Q-9.8 0.2 -8 -0.7 Q-8 -2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 3.7 -5.3 13.4 L-5.7 13.3 Q-7.6 11 -7.1 9.4 Q-9.1 7.1 -8.6 5.5 Q-10.1 3.5 -9.1 2.2 Q-9.8 0.5 -7.9 -0.6 Q-8 -2.1 -5.5 -2.8 Q-4.6 -4.3 -1.2 -5.1;M4.6 -3.6 Q1.9 2.8 -4.9 15.6 L-5.4 15.5 Q-7.4 12.7 -6.9 10.6 Q-9 8 -8.6 6.1 Q-10.1 3.9 -9.1 2.3 Q-9.8 0.4 -8 -0.8 Q-8 -2.2 -5.5 -3.1 Q-4.6 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.6 1.7 -4.7 16.6 L-5.2 16.5 Q-7.2 13.5 -6.8 11.1 Q-8.9 8.3 -8.5 6.1 Q-10.1 3.8 -9.1 2 Q-9.8 0.1 -8 -1.1 Q-8.1 -2.6 -5.6 -3.4 Q-4.6 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 0.4 -4.6 16.7 L-5.1 16.5 Q-7.2 13.3 -6.8 10.7 Q-9 7.8 -8.6 5.6 Q-10.2 3.2 -9.2 1.4 Q-9.9 -0.5 -8.2 -1.7 Q-8.2 -3.1 -5.6 -3.8 Q-4.7 -4.8 -1.2 -5.1;M4.6 -3.6 Q1.1 -1.2 -4.7 15.7 L-5.2 15.6 Q-7.3 12.3 -6.9 9.7 Q-9.1 6.7 -8.8 4.4 Q-10.3 2.1 -9.4 0.3 Q-10.1 -1.5 -8.3 -2.6 Q-8.3 -3.8 -5.7 -4.3 Q-4.7 -5 -1.2 -5.1;M4.6 -3.6 Q1 -3.2 -4.9 13.9 L-5.4 13.8 Q-7.5 10.5 -7.1 7.8 Q-9.3 5 -8.9 2.7 Q-10.5 0.5 -9.5 -1.2 Q-10.2 -2.8 -8.3 -3.7 Q-8.3 -4.7 -5.8 -5 Q-4.7 -5.4 -1.2 -5.1;M4.6 -3.6 Q1.1 -5.4 -5.2 11.2 L-5.7 11 Q-7.7 7.9 -7.3 5.3 Q-9.4 2.6 -9 0.5 Q-10.5 -1.6 -9.5 -3 Q-10.2 -4.4 -8.3 -5.1 Q-8.3 -5.8 -5.7 -5.9 Q-4.7 -5.8 -1.2 -5.1;M4.6 -3.6 Q1.4 -7.5 -5.5 7.5 L-5.9 7.4 Q-7.9 4.5 -7.4 2.2 Q-9.5 -0.3 -9 -2.1 Q-10.5 -3.9 -9.4 -5 Q-10.1 -6.1 -8.2 -6.5 Q-8.2 -6.9 -5.7 -6.7 Q-4.7 -6.2 -1.2 -5.1;M4.6 -3.6 Q1.8 -9.2 -5.5 3.1 L-6 3 Q-7.9 0.5 -7.3 -1.4 Q-9.4 -3.5 -8.9 -4.9 Q-10.3 -6.3 -9.3 -7.1 Q-9.9 -7.8 -8.1 -7.9 Q-8.1 -8 -5.5 -7.4 Q-4.6 -6.6 -1.2 -5.1;M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.5 -10.7 -5 -6.6 L-5.5 -6.7 Q-7.4 -8 -6.8 -8.7 Q-8.8 -9.7 -8.3 -10 Q-9.8 -10.6 -8.7 -10.5 Q-9.5 -10.5 -7.7 -9.8 Q-7.7 -9.4 -5.3 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -10.4 -4.5 -11.1 L-4.9 -11.2 Q-6.9 -11.8 -6.3 -11.8 Q-8.4 -12.2 -8 -12 Q-9.5 -12.1 -8.5 -11.5 Q-9.3 -11.2 -7.5 -10.3 Q-7.6 -9.6 -5.2 -8.3 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.7 -9.6 -3.8 -14.8 L-4.3 -14.9 Q-6.3 -14.8 -5.9 -14.1 Q-8.1 -14.1 -7.7 -13.3 Q-9.3 -13.1 -8.4 -12.1 Q-9.2 -11.6 -7.4 -10.4 Q-7.6 -9.7 -5.2 -8.2 Q-4.5 -7 -1.2 -5.1;M4.6 -3.6 Q2.4 -8.5 -3.3 -17.3 L-3.7 -17.4 Q-5.9 -16.8 -5.6 -15.6 Q-7.8 -15.2 -7.5 -14 Q-9.2 -13.5 -8.3 -12.3 Q-9.2 -11.6 -7.5 -10.2 Q-7.6 -9.4 -5.2 -8 Q-4.5 -6.9 -1.2 -5.1;M4.6 -3.6 Q2.1 -7.2 -2.9 -18.6 L-3.4 -18.7 Q-5.7 -17.8 -5.4 -16.2 Q-7.7 -15.5 -7.5 -14.1 Q-9.2 -13.3 -8.4 -12 Q-9.3 -11.2 -7.6 -9.8 Q-7.7 -9 -5.3 -7.6 Q-4.5 -6.7 -1.2 -5.1;M4.6 -3.6 Q1.7 -5.5 -2.9 -18.7 L-3.3 -18.9 Q-5.6 -17.7 -5.5 -15.8 Q-7.8 -14.9 -7.7 -13.4 Q-9.4 -12.6 -8.6 -11.2 Q-9.5 -10.4 -7.8 -9 Q-7.9 -8.4 -5.5 -7.1 Q-4.6 -6.4 -1.2 -5.1;M4.6 -3.6 Q1.3 -3.6 -3 -17.7 L-3.5 -17.8 Q-5.9 -16.5 -5.7 -14.6 Q-8.1 -13.6 -7.9 -12.1 Q-9.7 -11.3 -8.9 -9.9 Q-9.7 -9.3 -8 -8 Q-8.1 -7.6 -5.6 -6.4 Q-4.7 -6.1 -1.2 -5.1;M4.6 -3.6 Q0.9 -1.4 -3.5 -15.6 L-3.9 -15.7 Q-6.3 -14.4 -6.1 -12.5 Q-8.4 -11.6 -8.3 -10.1 Q-10 -9.5 -9.1 -8.2 Q-9.9 -7.8 -8.2 -6.7 Q-8.2 -6.5 -5.7 -5.7 Q-4.7 -5.7 -1.2 -5.1;M4.6 -3.6 Q0.8 0.8 -4 -12.4 L-4.5 -12.5 Q-6.8 -11.4 -6.5 -9.7 Q-8.8 -9 -8.6 -7.7 Q-10.2 -7.3 -9.3 -6.3 Q-10.1 -6.1 -8.3 -5.3 Q-8.3 -5.4 -5.8 -4.8 Q-4.8 -5.3 -1.2 -5.1;M4.6 -3.6 Q0.9 2.8 -4.7 -8.4 L-5.1 -8.5 Q-7.3 -7.7 -7 -6.3 Q-9.2 -6 -8.9 -5 Q-10.4 -4.9 -9.5 -4.2 Q-10.2 -4.4 -8.4 -3.9 Q-8.3 -4.3 -5.8 -4 Q-4.8 -4.9 -1.2 -5.1;M4.6 -3.6 Q1.1 4.2 -5.2 -3.7 L-5.6 -3.8 Q-7.7 -3.5 -7.3 -2.6 Q-9.4 -2.7 -9 -2.2 Q-10.5 -2.5 -9.5 -2.2 Q-10.2 -2.7 -8.3 -2.6 Q-8.3 -3.3 -5.7 -3.4 Q-4.7 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 4.9 -5.5 1.3 L-6 1.2 Q-8 0.8 -7.4 1.1 Q-9.5 0.4 -9 0.4 Q-10.5 -0.4 -9.4 -0.5 Q-10.1 -1.4 -8.2 -1.6 Q-8.2 -2.6 -5.6 -3 Q-4.7 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.8 5 -5.7 6.1 L-6.1 5.9 Q-8 4.9 -7.4 4.5 Q-9.4 3.2 -8.9 2.6 Q-10.4 1.4 -9.3 0.8 Q-10 -0.4 -8.1 -1 Q-8.1 -2.2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 4.5 -5.5 10.2 L-6 10.1 Q-7.9 8.4 -7.3 7.3 Q-9.3 5.5 -8.8 4.4 Q-10.2 2.7 -9.2 1.7 Q-9.8 0.2 -8 -0.7 Q-8 -2 -5.5 -2.7 Q-4.6 -4.2 -1.2 -5.1;M4.6 -3.6 Q2 3.7 -5.3 13.4 L-5.7 13.3 Q-7.6 11 -7.1 9.4 Q-9.1 7.1 -8.6 5.5 Q-10.1 3.5 -9.1 2.2 Q-9.8 0.5 -7.9 -0.6 Q-8 -2.1 -5.5 -2.8 Q-4.6 -4.3 -1.2 -5.1;M4.6 -3.6 Q1.9 2.8 -4.9 15.6 L-5.4 15.5 Q-7.4 12.7 -6.9 10.6 Q-9 8 -8.6 6.1 Q-10.1 3.9 -9.1 2.3 Q-9.8 0.4 -8 -0.8 Q-8 -2.2 -5.5 -3.1 Q-4.6 -4.4 -1.2 -5.1;M4.6 -3.6 Q1.6 1.7 -4.7 16.6 L-5.2 16.5 Q-7.2 13.5 -6.8 11.1 Q-8.9 8.3 -8.5 6.1 Q-10.1 3.8 -9.1 2 Q-9.8 0.1 -8 -1.1 Q-8.1 -2.6 -5.6 -3.4 Q-4.6 -4.6 -1.2 -5.1;M4.6 -3.6 Q1.4 0.4 -4.6 16.7 L-5.1 16.5 Q-7.2 13.3 -6.8 10.7 Q-9 7.8 -8.6 5.6 Q-10.2 3.2 -9.2 1.4 Q-9.9 -0.5 -8.2 -1.7 Q-8.2 -3.1 -5.6 -3.8 Q-4.7 -4.8 -1.2 -5.1;M4.6 -3.6 Q1.1 -1.2 -4.7 15.7 L-5.2 15.6 Q-7.3 12.3 -6.9 9.7 Q-9.1 6.7 -8.8 4.4 Q-10.3 2.1 -9.4 0.3 Q-10.1 -1.5 -8.3 -2.6 Q-8.3 -3.8 -5.7 -4.3 Q-4.7 -5 -1.2 -5.1;M4.6 -3.6 Q1 -3.2 -4.9 13.9 L-5.4 13.8 Q-7.5 10.5 -7.1 7.8 Q-9.3 5 -8.9 2.7 Q-10.5 0.5 -9.5 -1.2 Q-10.2 -2.8 -8.3 -3.7 Q-8.3 -4.7 -5.8 -5 Q-4.7 -5.4 -1.2 -5.1;M4.6 -3.6 Q1.1 -5.4 -5.2 11.2 L-5.7 11 Q-7.7 7.9 -7.3 5.3 Q-9.4 2.6 -9 0.5 Q-10.5 -1.6 -9.5 -3 Q-10.2 -4.4 -8.3 -5.1 Q-8.3 -5.8 -5.7 -5.9 Q-4.7 -5.8 -1.2 -5.1;M4.6 -3.6 Q1.4 -7.5 -5.5 7.5 L-5.9 7.4 Q-7.9 4.5 -7.4 2.2 Q-9.5 -0.3 -9 -2.1 Q-10.5 -3.9 -9.4 -5 Q-10.1 -6.1 -8.2 -6.5 Q-8.2 -6.9 -5.7 -6.7 Q-4.7 -6.2 -1.2 -5.1;M4.6 -3.6 Q1.8 -9.2 -5.5 3.1 L-6 3 Q-7.9 0.5 -7.3 -1.4 Q-9.4 -3.5 -8.9 -4.9 Q-10.3 -6.3 -9.3 -7.1 Q-9.9 -7.8 -8.1 -7.9 Q-8.1 -8 -5.5 -7.4 Q-4.6 -6.6 -1.2 -5.1;M4.6 -3.6 Q2.2 -10.3 -5.4 -1.7 L-5.8 -1.8 Q-7.7 -3.8 -7.1 -5.1 Q-9.1 -6.7 -8.6 -7.6 Q-10.1 -8.6 -9 -8.9 Q-9.7 -9.3 -7.9 -9 Q-7.9 -8.8 -5.4 -8 Q-4.6 -6.9 -1.2 -5.1"/></path>
+      <path stroke-width="0.8" d="M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2"><animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="linear" values="M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2;M0.4 -5.9 Q-3.9 -10.2 -4.6 -8.9;M0.4 -5.9 Q-3.8 -10.3 -4.2 -11.1;M0.4 -5.8 Q-3.7 -9.9 -3.9 -12.7;M0.4 -5.6 Q-3.9 -9.4 -3.7 -13.6;M0.3 -5.4 Q-4.1 -8.5 -3.7 -13.7;M0.3 -5.1 Q-4.4 -7.4 -3.8 -13.1;M0.2 -4.7 Q-4.6 -6.1 -4.1 -11.8;M0.1 -4.3 Q-4.9 -4.5 -4.4 -9.8;M0.1 -3.9 Q-5 -2.8 -4.8 -7.3;M0.1 -3.5 Q-5 -1.3 -5.1 -4.4;M0.1 -3.2 Q-4.9 -0.1 -5.3 -1.4;M0.2 -3 Q-4.7 0.7 -5.3 1.5;M0.2 -2.9 Q-4.5 1 -5.2 4;M0.3 -3 Q-4.3 0.9 -5.1 6;M0.3 -3.1 Q-4.3 0.6 -4.9 7.3;M0.3 -3.2 Q-4.3 0.1 -4.8 8.1;M0.2 -3.4 Q-4.5 -0.6 -4.8 8.2;M0.2 -3.6 Q-4.7 -1.5 -4.9 7.7;M0.1 -3.9 Q-4.8 -2.6 -5 6.5;M0.1 -4.3 Q-4.9 -4 -5.2 4.8;M0.1 -4.7 Q-4.9 -5.7 -5.3 2.5;M0.2 -5.2 Q-4.7 -7.3 -5.3 -0.3;M0.3 -5.5 Q-4.4 -8.7 -5.2 -3.2;M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2;M0.4 -5.9 Q-3.9 -10.2 -4.6 -8.9;M0.4 -5.9 Q-3.8 -10.3 -4.2 -11.1;M0.4 -5.8 Q-3.7 -9.9 -3.9 -12.7;M0.4 -5.6 Q-3.9 -9.4 -3.7 -13.6;M0.3 -5.4 Q-4.1 -8.5 -3.7 -13.7;M0.3 -5.1 Q-4.4 -7.4 -3.8 -13.1;M0.2 -4.7 Q-4.6 -6.1 -4.1 -11.8;M0.1 -4.3 Q-4.9 -4.5 -4.4 -9.8;M0.1 -3.9 Q-5 -2.8 -4.8 -7.3;M0.1 -3.5 Q-5 -1.3 -5.1 -4.4;M0.1 -3.2 Q-4.9 -0.1 -5.3 -1.4;M0.2 -3 Q-4.7 0.7 -5.3 1.5;M0.2 -2.9 Q-4.5 1 -5.2 4;M0.3 -3 Q-4.3 0.9 -5.1 6;M0.3 -3.1 Q-4.3 0.6 -4.9 7.3;M0.3 -3.2 Q-4.3 0.1 -4.8 8.1;M0.2 -3.4 Q-4.5 -0.6 -4.8 8.2;M0.2 -3.6 Q-4.7 -1.5 -4.9 7.7;M0.1 -3.9 Q-4.8 -2.6 -5 6.5;M0.1 -4.3 Q-4.9 -4 -5.2 4.8;M0.1 -4.7 Q-4.9 -5.7 -5.3 2.5;M0.2 -5.2 Q-4.7 -7.3 -5.3 -0.3;M0.3 -5.5 Q-4.4 -8.7 -5.2 -3.2;M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2;M0.4 -5.9 Q-3.9 -10.2 -4.6 -8.9;M0.4 -5.9 Q-3.8 -10.3 -4.2 -11.1;M0.4 -5.8 Q-3.7 -9.9 -3.9 -12.7;M0.4 -5.6 Q-3.9 -9.4 -3.7 -13.6;M0.3 -5.4 Q-4.1 -8.5 -3.7 -13.7;M0.3 -5.1 Q-4.4 -7.4 -3.8 -13.1;M0.2 -4.7 Q-4.6 -6.1 -4.1 -11.8;M0.1 -4.3 Q-4.9 -4.5 -4.4 -9.8;M0.1 -3.9 Q-5 -2.8 -4.8 -7.3;M0.1 -3.5 Q-5 -1.3 -5.1 -4.4;M0.1 -3.2 Q-4.9 -0.1 -5.3 -1.4;M0.2 -3 Q-4.7 0.7 -5.3 1.5;M0.2 -2.9 Q-4.5 1 -5.2 4;M0.3 -3 Q-4.3 0.9 -5.1 6;M0.3 -3.1 Q-4.3 0.6 -4.9 7.3;M0.3 -3.2 Q-4.3 0.1 -4.8 8.1;M0.2 -3.4 Q-4.5 -0.6 -4.8 8.2;M0.2 -3.6 Q-4.7 -1.5 -4.9 7.7;M0.1 -3.9 Q-4.8 -2.6 -5 6.5;M0.1 -4.3 Q-4.9 -4 -5.2 4.8;M0.1 -4.7 Q-4.9 -5.7 -5.3 2.5;M0.2 -5.2 Q-4.7 -7.3 -5.3 -0.3;M0.3 -5.5 Q-4.4 -8.7 -5.2 -3.2;M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2;M0.4 -5.9 Q-3.9 -10.2 -4.6 -8.9;M0.4 -5.9 Q-3.8 -10.3 -4.2 -11.1;M0.4 -5.8 Q-3.7 -9.9 -3.9 -12.7;M0.4 -5.6 Q-3.9 -9.4 -3.7 -13.6;M0.3 -5.4 Q-4.1 -8.5 -3.7 -13.7;M0.3 -5.1 Q-4.4 -7.4 -3.8 -13.1;M0.2 -4.7 Q-4.6 -6.1 -4.1 -11.8;M0.1 -4.3 Q-4.9 -4.5 -4.4 -9.8;M0.1 -3.9 Q-5 -2.8 -4.8 -7.3;M0.1 -3.5 Q-5 -1.3 -5.1 -4.4;M0.1 -3.2 Q-4.9 -0.1 -5.3 -1.4;M0.2 -3 Q-4.7 0.7 -5.3 1.5;M0.2 -2.9 Q-4.5 1 -5.2 4;M0.3 -3 Q-4.3 0.9 -5.1 6;M0.3 -3.1 Q-4.3 0.6 -4.9 7.3;M0.3 -3.2 Q-4.3 0.1 -4.8 8.1;M0.2 -3.4 Q-4.5 -0.6 -4.8 8.2;M0.2 -3.6 Q-4.7 -1.5 -4.9 7.7;M0.1 -3.9 Q-4.8 -2.6 -5 6.5;M0.1 -4.3 Q-4.9 -4 -5.2 4.8;M0.1 -4.7 Q-4.9 -5.7 -5.3 2.5;M0.2 -5.2 Q-4.7 -7.3 -5.3 -0.3;M0.3 -5.5 Q-4.4 -8.7 -5.2 -3.2;M0.3 -5.8 Q-4.1 -9.7 -4.9 -6.2"/></path>
     </g>
   </g>
 </g>
@@ -162,20 +1278,41 @@ function banniereFrame(theta, texte) {
   });
   return { outline: outline, innerT: poly(inT, 1, 35), innerB: poly(inB, 1, 35), cable: cable, letters: letters, fs: Math.round(fs * 10) / 10 };
 }
-function scarfFrame(theta) {
-  var N = 14, ax = 627, ay = 69.5, top = [], bot = [];
-  for (var i = 0; i <= N; i++) {
-    var s = i / N, amp = 0.6 + 5.5 * s;
-    var x = ax - 58 * s, y = ay + 1.5 * s + amp * Math.sin(TAU * 1.6 * s - 2 * theta);
-    var w = 3.8 * (1 - 0.5 * s);
-    top.push({ x: x, y: y - w / 2 }); bot.push({ x: x, y: y + w / 2 });
-  }
-  return poly(top, 0, N) + ' ' + poly(bot.slice().reverse(), 0, N).replace('M', 'L') + ' Z';
-}
 
 (function () {
   document.querySelector('.vol').style.animationDuration = DUREE_TRAVERSEE + 's';
   var svg = document.getElementById('scene'), NS = 'http://www.w3.org/2000/svg';
+  // --- Passagère : synchronisation avec la traversée ---
+  var DUR = DUREE_TRAVERSEE, t0 = performance.now(), etaitDansFenetre = false;
+  var teteFemme = document.getElementById('teteFemme'),
+      teteProfil = document.getElementById('teteProfil'),
+      teteFace = document.getElementById('teteFace'),
+      brasCoucou = document.getElementById('brasCoucou'),
+      mainCoucou = document.getElementById('mainCoucou'),
+      coeurs = document.getElementById('coeurs');
+  var animMain = mainCoucou.querySelector('animateTransform');
+  var animCoeurs = coeurs.querySelectorAll('animateTransform');
+  var DUREE_FENETRE = Math.min(3.2, 0.24 * DUR);
+  animMain.setAttribute('dur', DUREE_FENETRE + 's');
+  animCoeurs.forEach(function (a) { a.setAttribute('dur', DUREE_FENETRE + 's'); });
+  function majFemme() {
+    var p = ((performance.now() - t0) / 1000 % DUR) / DUR;
+    var q = (p >= 0.40 && p <= 0.64) ? (p - 0.40) / 0.24 : null;
+    var turn = 0;
+    if (q !== null) turn = Math.min(1, Math.min(q, 1 - q) / 0.12);
+    teteProfil.setAttribute('opacity', (1 - turn).toFixed(3));
+    teteFace.setAttribute('opacity', turn.toFixed(3));
+    teteFemme.setAttribute('transform', 'rotate(' + (-10 * turn).toFixed(2) + ' 601 64)');
+    brasCoucou.setAttribute('opacity', turn.toFixed(3));
+    var dansFenetre = q !== null;
+    if (dansFenetre && !etaitDansFenetre) {
+      try { animMain.beginElement(); } catch (e) {}
+      animCoeurs.forEach(function (a) { try { a.beginElement(); } catch (e) {} });
+      coeurs.setAttribute('opacity', 1);
+      setTimeout(function () { coeurs.setAttribute('opacity', 0); }, DUREE_FENETRE * 1000);
+    }
+    etaitDansFenetre = dansFenetre;
+  }
   var banPath = document.getElementById('banPath'), banInT = document.getElementById('banInT'),
       banInB = document.getElementById('banInB'), banCable = document.getElementById('banCable'),
       gLet = document.getElementById('banLetters');
@@ -192,10 +1329,15 @@ function scarfFrame(theta) {
     banPath.setAttribute('d', fr.outline); banInT.setAttribute('d', fr.innerT);
     banInB.setAttribute('d', fr.innerB); banCable.setAttribute('d', fr.cable);
     fr.letters.forEach(function (l, i) { nodes[i].setAttribute('transform', 'translate(' + l.x + ' ' + l.y + ') rotate(' + l.rot + ')'); });
+    majFemme();
     requestAnimationFrame(maj);
+
+ 
   }
   maj();
 })();
+
+
 </script>
 </body>
 </html>
