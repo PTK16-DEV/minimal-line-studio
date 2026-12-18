@@ -1278,9 +1278,21 @@ z-index: 20;
       <path fill="#d97b5c" stroke="none" d="M722 74.6 Q747 74.8 747 90 Q747 105.2 722 105.4 L722 74.6 Z"/>
       <!-- Bande décorative latérale Corail doux -->
       <path fill="#d97b5c" stroke="none" opacity="0.88" d="M722 89 L552 88 L489.5 87.5 L489.5 89.2 L552 91.5 L722 93 Z"/>
-      <!-- Dérive / Gouvernail arrière en Ivoire chaud avec pointe Corail -->
-      <path fill="#f8f4ec" d="M536 79.1 C524 70 510 60 498 56 L486 54.5 C485 62 486 74 488.3 85.2 Z"/>
-      <path fill="#d97b5c" stroke="none" opacity="0.85" d="M498 56 L486 54.5 C485.6 58 485.7 61 486 64 L504 63 Z"/>
+           <!-- Masque exact de la dérive arrière pour zéro débordement -->
+      <defs>
+        <clipPath id="derive-avion-clip">
+          <path d="M536 79.1 C524 70 510 60 498 56 L486 54.5 C485 62 486 74 488.3 85.2 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Dérive / Gouvernail arrière en Ivoire chaud avec pointe Corail découpée au millimètre -->
+      <g clip-path="url(#derive-avion-clip)">
+        <rect x="480" y="50" width="65" height="40" fill="#f8f4ec" stroke="none"/>
+        <polygon points="480,50 510,50 505,64 480,64" fill="#d97b5c" stroke="none" opacity="0.88"/>
+      </g>
+      <!-- Contour net de la dérive par-dessus -->
+      <path fill="none" d="M536 79.1 C524 70 510 60 498 56 L486 54.5 C485 62 486 74 488.3 85.2 Z"/>
+
       <!-- Pneu de train d'atterrissage gris ardoise -->
       <circle fill="#464d5c" cx="703" cy="135" r="12"/>
     </g>
