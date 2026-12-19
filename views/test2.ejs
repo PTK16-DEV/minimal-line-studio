@@ -575,16 +575,17 @@ z-index: 20;
          GLACIER BEATNIK SUR SON TRIPORTEUR (BOUCLE SUR LA PLAGE - 100% SVG)
          ========================================================= -->
     <g>
-      <!-- 1. Trajectoire en boucle : arrive de la droite, descend vers le centre et repart à droite -->
+           <!-- 1. Trajectoire en boucle : à l'aller passe bien derrière le bois flotté (y=644 -> 662) -->
       <animateTransform
         attributeName="transform"
         type="translate"
         calcMode="spline"
         keySplines="0.2 0 0.8 1; 0.3 0 0.7 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.3 0 0.7 1; 0.2 0 0.8 1"
-        values="1560,656; 1120,664; 685,676; 685,692; 1120,698; 1560,702; 1560,656"
+        values="1560,642; 1120,650; 685,668; 685,692; 1120,698; 1560,702; 1560,642"
         keyTimes="0; 0.24; 0.46; 0.52; 0.76; 0.99; 1"
         dur="44s"
         repeatCount="indefinite" />
+
 
       <!-- 2. Échelle calibrée pour le décor (1.28) + demi-tour souple vers la droite à 49% -->
       <g>
@@ -598,7 +599,7 @@ z-index: 20;
  <g id="triporteur-glacier-v2" stroke="#1d2433" stroke-linecap="round" stroke-linejoin="round">
 
       <!-- 1. Ombre portée -->
-      <ellipse cx="-14" cy="2" rx="88" ry="8" fill="#dfd6c5" stroke="none" />
+     <ellipse cx="-14" cy="1.5" rx="82" ry="5.5" fill="#1d2433" opacity="0.11" stroke="none" />
 
       <!-- 2. Roue avant gauche -->
       <g transform="translate(-58, -14) scale(0.9)">
