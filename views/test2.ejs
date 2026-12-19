@@ -1281,33 +1281,39 @@ z-index: 20;
         <path d="M10 -2.5 L13 -3" fill="none" stroke-width="0.6" opacity="0.6" />
       </g>
 
-      <!-- 3. Jean bleu délavé un peu trop grand sur une silhouette mince et grande -->
+     <!-- 3. Jean bleu délavé avec poches arrière remontées à hauteur naturelle -->
       <g>
         <!-- Jambes longues et fluides -->
         <path d="M-15 -82 L13 -82 L15 -40 L16 -4 L3 -4 L0 -50 L-2 -50 L-4 -4 L-16 -4 L-15.5 -40 Z" fill="#6b859e" stroke-width="1.05" />
-        <!-- Plis souples du jean ample qui casse légèrement sur les baskets fines -->
+        <!-- Plis souples du jean ample qui casse sur les baskets fines -->
         <path d="M-15.5 -42 Q-9.5 -39 -4.5 -43 M-16 -18 Q-10 -14 -4.5 -18.5 M-16.2 -9.5 Q-10 -6.5 -4.5 -10" fill="none" stroke-width="0.75" opacity="0.6" />
         <path d="M3.5 -43 Q9 -39 14.5 -42 M3.5 -18.5 Q9.5 -14 15 -18 M3.5 -10 Q9.5 -6.5 15.5 -9.5" fill="none" stroke-width="0.75" opacity="0.6" />
-        <!-- Couture centrale & poches arrière fines -->
+        <!-- Couture centrale -->
         <path d="M-1 -81 L-1 -51" fill="none" stroke-width="0.75" opacity="0.55" />
-        <path d="M-11.5 -76 L-5 -76 L-5.3 -67 L-8.2 -64.8 L-11.2 -67 Z" fill="#5e778f" stroke-width="0.65" />
-        <path d="M4 -76 L10.5 -76 L10.2 -67 L7.2 -64.8 L4.3 -67 Z" fill="#5e778f" stroke-width="0.65" />
+        
+        <!-- Poches arrière remontées juste sous le bord du pull (y=-79 à -69) -->
+        <path d="M-12 -79 L-5 -79 L-5.3 -70 L-8.5 -67.8 L-11.7 -70 Z" fill="#5e778f" stroke-width="0.7" />
+        <path d="M4 -79 L11 -79 L10.7 -70 L7.5 -67.8 L4.3 -70 Z" fill="#5e778f" stroke-width="0.7" />
       </g>
 
-      <!-- 4. Pull léger bleu ardoise (coupe élancée & mince) -->
+      <!-- 4. Pull léger bleu ardoise & bras avec mains glissées DANS les poches arrière -->
       <g>
-        <!-- Buste plus fin et allongé -->
-        <path d="M-16.5 -134 Q-1 -138 14.5 -134 L14 -80 Q-1 -78 -16 -80 Z" fill="#4d738a" stroke-width="1.1" />
+        <!-- Buste élancé (bas du pull légèrement remonté à y=-82 pour laisser voir le haut des poches) -->
+        <path d="M-16.5 -134 Q-1 -138 14.5 -134 L14 -82 Q-1 -80 -16 -82 Z" fill="#4d738a" stroke-width="1.1" />
         <!-- Bord-côte souple en bas du pull -->
-        <path d="M-16 -84.5 Q-1 -82.8 14 -84.5" fill="none" stroke-width="0.65" opacity="0.5" />
+        <path d="M-16 -86 Q-1 -84.2 14 -86" fill="none" stroke-width="0.65" opacity="0.5" />
 
-        <!-- Bras gauche mince (main dans la poche du jean) -->
-        <path d="M-16 -133 Q-23 -115 -20 -96 L-13 -83 L-10 -85.5 L-15 -98 Q-16 -112 -12 -123" fill="#4d738a" stroke-width="1.0" />
-        <path d="M-14.2 -88.5 L-11 -90" fill="none" stroke-width="0.65" opacity="0.55" />
+        <!-- Bras gauche plié vers l'arrière : poignet et main entrent dans la poche gauche (-8.5, -78) -->
+        <path d="M-16 -133 Q-24 -114 -19 -95 L-11 -79.5 L-7 -80.5 L-14 -97 Q-16 -112 -12 -123" fill="#4d738a" stroke-width="1.0" />
+        <path d="M-11.8 -82.5 L-8.2 -83.2" fill="none" stroke-width="0.65" opacity="0.55" />
+        <!-- Haut de la main gauche glissée dans l'ouverture de la poche -->
+        <path d="M-10.8 -79.5 L-7.2 -79.5 L-7.5 -77.2 L-10.5 -77.2 Z" fill="#f3d2b3" stroke-width="0.7" />
 
-        <!-- Bras droit mince (main dans la poche avant en regardant la scène) -->
-        <path d="M14 -133 Q21 -115 18 -96 L12 -83 L9 -85.5 L13 -98 Q14 -112 10 -123" fill="#4d738a" stroke-width="1.0" />
-        <path d="M13 -88.5 L9.8 -90" fill="none" stroke-width="0.65" opacity="0.55" />
+        <!-- Bras droit plié vers l'arrière : poignet et main entrent dans la poche droite (7.5, -78) -->
+        <path d="M14 -133 Q22 -114 17 -95 L10 -79.5 L6 -80.5 L12 -97 Q14 -112 10 -123" fill="#4d738a" stroke-width="1.0" />
+        <path d="M10.8 -82.5 L7.2 -83.2" fill="none" stroke-width="0.65" opacity="0.55" />
+        <!-- Haut de la main droite glissée dans l'ouverture de la poche -->
+        <path d="M6.2 -79.5 L9.8 -79.5 L9.5 -77.2 L6.5 -77.2 Z" fill="#f3d2b3" stroke-width="0.7" />
       </g>
 
       <!-- 5. Grand Sac à dos d'aventure (ajusté sur son dos élancé) -->
@@ -1339,13 +1345,14 @@ z-index: 20;
         <line x1="-7" y1="26" x2="5" y2="26" stroke-width="0.6" opacity="0.65" />
       </g>
 
-      <!-- 6. Tête élancée de 55 ans, front dégagé & cheveux roux coiffés-décoiffés (~8cm, SANS contour noir) -->
-      <g transform="translate(0.5, -141)">
-        <!-- Col du pull & cou fin -->
-        <path d="M-5 -1 Q0 1.2 5 -1 L4.5 3.5 Q0 5.2 -4.5 3.5 Z" fill="#3f6175" stroke-width="0.85" />
-        <path d="M-3.6 -8.5 L3.6 -8.5 L4 -1 L-4 -1 Z" fill="#f3d2b3" stroke-width="0.85" />
+      <!-- 6. Tête de 55 ans avec cou raccourci (sans col montant), front dégagé & cheveux roux -->
+      <g transform="translate(0.5, -137.5)">
+        <!-- Encolure ronde simple du pull (plus de col montant) -->
+        <path d="M-4.8 0.5 Q0 2.5 4.8 0.5" fill="none" stroke="#365566" stroke-width="0.85" />
+        <!-- Cou raccourci et naturel -->
+        <path d="M-3.5 -6.5 L3.5 -6.5 L3.8 1 L-3.8 1 Z" fill="#f3d2b3" stroke-width="0.85" />
 
-        <!-- Crâne & profil avec FRONT BIEN DÉGAGÉ tourné vers la scène -->
+        <!-- Crâne & profil avec front bien dégagé tourné vers la scène -->
         <path d="M-9.5 -12 C-10 -20 -4.5 -24.5 2.5 -24 C7.5 -23.5 10.5 -20.5 10.8 -16.8 C11 -14.8 11.2 -13 11 -11.6 C12.4 -10.6 12.4 -9.5 10.9 -8.9 C10.6 -6.2 8.2 -4.5 3.8 -4.5 C-2 -4.5 -8.5 -7 -9.5 -12 Z" fill="#f3d2b3" stroke-width="0.9" />
 
         <!-- Traits sereins d'un homme de 55 ans qui contemple la mer -->
@@ -1354,27 +1361,24 @@ z-index: 20;
         <path d="M6.4 -13.2 L7.3 -13.3 M7.8 -9.4 Q7.3 -8.2 7.8 -7.2" fill="none" stroke-width="0.5" opacity="0.45" />
         <path d="M8.3 -7.2 Q9.6 -6.8 10.5 -7.4" fill="none" stroke-width="0.7" />
 
-        <!-- Cheveux roux coiffés-décoiffés sur ~8cm (SANS contour noir, front dégagé à droite) -->
+        <!-- Cheveux roux coiffés-décoiffés sur ~8cm (sans contour noir, front dégagé à droite) -->
         <g stroke="none">
-          <!-- Masse principale souple et aérienne (implantée en arrière du front) -->
           <path d="M-10.8 -11.5 C-12.5 -16 -11.5 -22 -7.5 -24.8 C-5.5 -27.2 -1 -28 2.8 -26.5 C5.8 -27.5 8.8 -25.2 9.2 -22.5 C7.5 -22.8 6.2 -21.8 5.8 -20.2 C4.8 -18.5 4.2 -16 3.8 -13.5 C2.8 -10 1.2 -7.2 -2.2 -7.2 C-6.5 -7.2 -9.5 -8.5 -10.8 -11.5 Z" fill="#c86428" />
-          <!-- Mèches folles coiffées-décoiffées sur le dessus et l'arrière (sans contour) -->
           <path d="M-8.5 -23.5 Q-6.5 -28.2 -2.5 -26.5 Q0.5 -29.2 4.2 -26.2 Q7.8 -27.8 9.8 -23.5 Q7.2 -23.8 5.2 -22 Z" fill="#d97436" />
           <path d="M-11.2 -15 Q-13.2 -18.5 -10.2 -21.2 Q-11.5 -17.5 -9.5 -14.5 Z" fill="#b8561e" />
           <path d="M-6.5 -9 Q-8 -6.5 -5.5 -7.2 Q-3.5 -6.2 -2 -7.5 Z" fill="#b8561e" />
         </g>
 
-        <!-- Oreille dégagée (par-dessus la patte) -->
+        <!-- Oreille dégagée -->
         <path d="M2.4 -14.6 C0.6 -15 0.3 -11.2 2.4 -10.8" fill="#f3d2b3" stroke-width="0.8" />
 
-        <!-- Reflets et mouvements internes subtils dans la chevelure (sans contour extérieur) -->
+        <!-- Reflets et mouvements internes subtils dans la chevelure -->
         <path d="M-7.5 -21.5 Q-2.5 -24.5 3.8 -22.8 M-8.5 -16.5 Q-3.5 -18.8 1.5 -17.2 M-7.5 -12 Q-4 -13 -0.8 -12" fill="none" stroke="#8f4519" stroke-width="0.65" opacity="0.6" />
         <path d="M-4.5 -25 Q0.5 -26.5 5.5 -24 M-2 -20.5 Q2.5 -21.5 6.2 -20" fill="none" stroke="#eb965b" stroke-width="0.7" opacity="0.75" />
         <!-- Touche argentée subtile sur la tempe (55 ans) -->
         <path d="M3.6 -16.2 Q4.2 -14.5 3.8 -12.6" fill="none" stroke="#d9dfe3" stroke-width="0.7" opacity="0.75" />
       </g>
 
-    </g>
 
   
      
