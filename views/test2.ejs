@@ -575,25 +575,27 @@ z-index: 20;
          GLACIER BEATNIK SUR SON TRIPORTEUR (BOUCLE SUR LA PLAGE - 100% SVG)
          ========================================================= -->
     <g>
-           <!-- 1. Trajectoire en boucle : à l'aller passe bien derrière le bois flotté (y=644 -> 662) -->
-       <animateTransform
+          <!-- 1. Grande boucle fluide avec vrai virage arrondi à gauche (x=645) -->
+      <animateTransform
         attributeName="transform"
         type="translate"
         calcMode="spline"
-        keySplines="0.2 0 0.8 1; 0.3 0 0.7 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.3 0 0.7 1; 0.2 0 0.8 1"
-        values="1560,632; 1120,632; 685,664; 685,692; 1120,698; 1560,702; 1560,632"
-        keyTimes="0; 0.24; 0.46; 0.52; 0.76; 0.99; 1"
+        keySplines="0.25 0 0.75 1; 0.35 0 0.65 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.35 0 0.65 1; 0.25 0 0.75 1"
+        values="1560,632; 1120,632; 700,656; 642,676; 700,694; 1120,698; 1560,702"
+        keyTimes="0; 0.23; 0.43; 0.49; 0.55; 0.77; 1"
         dur="44s"
         repeatCount="indefinite" />
 
 
-      <!-- 2. Échelle calibrée pour le décor (1.28) + demi-tour souple vers la droite à 49% -->
+       <!-- 2. Léger effet de profondeur (1.36 au fond -> 1.46 au premier plan) + bascule directionnelle douce -->
       <g>
         <animateTransform
           attributeName="transform"
           type="scale"
-          values="1.36 1.36; 1.36 1.36; 0.15 1.40; -1.46 1.46; -1.46 1.46; 1.36 1.36"
-          keyTimes="0; 0.46; 0.49; 0.52; 0.99; 1"
+          calcMode="spline"
+          keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+          values="1.36 1.36; 1.36 1.36; 0.35 1.40; -1.44 1.44; -1.46 1.46; -1.46 1.46"
+          keyTimes="0; 0.44; 0.49; 0.54; 0.77; 1"
           dur="44s"
           repeatCount="indefinite" />
  <g id="triporteur-glacier-v2" stroke="#1d2433" stroke-linecap="round" stroke-linejoin="round">
